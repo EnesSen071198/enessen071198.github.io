@@ -128,7 +128,7 @@ h2{font:600 14px/1 Inter,sans-serif;color:var(--mute);margin:26px 0 12px;display
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;align-items:center}
 .tags button.chip{border:1px solid transparent;background:transparent;color:var(--mute)}
 .tags button.chip.on{background:var(--soft);color:var(--ink);border-color:var(--line)}
-.tags input{border:0;background:transparent;outline:0;font-size:12px;width:90px;padding:3px 4px}
+.tags input{border:0;background:transparent;outline:0;font-size:12px;min-width:118px;width:118px;padding:3px 4px}
 .blk{position:relative;margin:0 0 14px}
 .bctl{position:absolute;right:0;top:-2px;display:flex;gap:2px;opacity:0;transition:opacity .15s;z-index:2}
 .blk:hover .bctl,.blk:focus-within .bctl{opacity:1}.blk:has(.cks) .bctl{position:static;justify-content:flex-end;margin-bottom:4px}
@@ -226,7 +226,7 @@ textarea.tx{width:100%;border:0;outline:0;background:transparent;resize:none;fon
 .card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .card.press{transform:scale(.97)}
 /* sheets (bottom on phone, centred on desktop) */
-.sheetbg{position:fixed;inset:0;background:rgb(0 0 0/.38);z-index:60;display:flex;align-items:center;justify-content:center;animation:fade .15s}
+.sheetbg{position:fixed;inset:0;background:rgb(0 0 0/.42);z-index:80;display:flex;align-items:center;justify-content:center;animation:fade .14s}
 .sheet{background:var(--card);border-radius:18px;width:min(440px,94vw);max-height:86vh;overflow-y:auto;padding:10px 14px 16px;box-shadow:0 20px 50px -20px rgb(0 0 0/.5)}
 .sheet h4{font:800 18px/1.2 Manrope,sans-serif;margin:8px 4px 12px;letter-spacing:-.01em}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:2px auto 6px}
@@ -255,7 +255,7 @@ textarea.tx{width:100%;border:0;outline:0;background:transparent;resize:none;fon
 .sheet #side{display:flex;position:static;border:0;background:none;padding:0;overflow:visible;transform:none;width:auto}
 .sheet #side .brand{display:none}
 @keyframes fade{from{opacity:0}}
-@keyframes up{from{transform:translateY(40px);opacity:.5}}
+@keyframes up{from{transform:translateY(32px)}}
 .draw.fs{position:fixed;inset:0;z-index:50;border-radius:0;border:0;overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .draw.fs .dtb{position:sticky;top:0;background:var(--card);z-index:2}
 .dpanel{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
@@ -311,7 +311,7 @@ aside{display:none}
 .new{display:none}
 .search input{padding:11px 0}
 .home{padding:0 0 calc(110px + env(safe-area-inset-bottom,0px))}
-.home>h1,.home>.sub,.home>.subrow,.home>h2,.home>.grid,.home>.empty{margin-left:16px;margin-right:16px}
+.home>h1,.home>.sub,.home>.subrow,.home>h2,.home>.grid,.home>.secwrap>.grid,.home>.empty{margin-left:16px;margin-right:16px}
 h1{font-size:30px;margin-top:6px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;scrollbar-width:none;scroll-snap-type:x proximity}
 .chips::-webkit-scrollbar{display:none}
@@ -434,6 +434,283 @@ h1{font-size:30px;margin-top:6px}
 .hab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:14px;background:linear-gradient(135deg,var(--pas),var(--pas2));border-left:4px solid var(--tint);text-align:left;color:var(--ink)}
 .hab b{font:800 28px/1 Manrope,sans-serif}.hab b::after{content:" 🔥";font-size:18px}.hab span{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.hab small{font-size:11.5px;opacity:.7}
 @media(min-width:781px){.home>.tday{margin:0}.tprog{margin-left:0}}
+/* v2: rich blocks, note links, focus timer, heatmap, summary, location */
+.card{box-shadow:0 2px 10px -8px rgb(0 0 0/.22)}
+.tags input{min-width:124px;width:auto}
+.nlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.nlink{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--hot) 15%,var(--soft));color:var(--ink);font-size:12.5px;font-weight:600;border:1px solid color-mix(in srgb,var(--hot) 32%,var(--line))}
+.nlink:hover{background:color-mix(in srgb,var(--hot) 24%,var(--soft))}
+.nlink svg.i{width:13px;height:13px;color:var(--hot)}
+.blinks{margin-top:24px;padding-top:14px;border-top:1px dashed var(--line)}
+.blinks h5{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--mute);display:flex;align-items:center;gap:6px}
+.blinks h5 svg.i{width:14px;height:14px}
+.linkpop{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 24px));max-height:220px;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;z-index:35;box-shadow:0 14px 36px -14px rgb(0 0 0/.45)}
+.linkpop button{display:flex;align-items:center;gap:8px;width:100%;padding:9px 10px;border-radius:9px;text-align:left;font-size:14px;font-weight:500}
+.linkpop button:hover{background:var(--soft)}
+/* rich blocks */
+.tblw{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.tblsc{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;min-width:260px}
+.tbl td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:0}
+.tbl td:last-child{border-right:0}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr:first-child td{background:color-mix(in srgb,var(--soft) 70%,transparent);font-weight:600}
+.tbl input{width:100%;border:0;outline:0;background:transparent;padding:9px 10px;font-size:14.5px;min-width:90px}
+.tblctl{display:flex;gap:6px;flex-wrap:wrap;padding:6px 8px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--soft) 45%,transparent)}
+.tblctl button{font-size:12px;font-weight:600;color:var(--mute);padding:4px 9px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.tblctl button:hover{color:var(--ink);background:var(--soft)}
+.tog{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.togh{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.togbtn{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--mute);flex:none;transition:transform .15s}
+.togbtn:hover{background:var(--soft);color:var(--ink)}
+.tog.open .togbtn{transform:rotate(90deg)}
+.togh input{flex:1;border:0;outline:0;background:transparent;font:700 16px/1.3 Manrope,sans-serif}
+.togb{padding:0 14px 12px 48px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);padding-top:10px}
+.tog:not(.open) .togb{display:none}
+.togb textarea{width:100%;border:0;outline:0;background:transparent;resize:none;font-size:15px;line-height:1.6;min-height:2.4em;overflow:hidden}
+.codeb{border:1px solid var(--line);border-radius:14px;background:light-dark(#f3f1ec,#1c1e26);overflow:hidden}
+.codeh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+.codeh input{border:0;outline:0;background:transparent;font-size:12px;font-weight:600;color:var(--mute);width:110px}
+.codecopy{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:7px;font-size:12px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line)}
+.codecopy svg.i{width:13px;height:13px}
+.codeb textarea{width:100%;border:0;outline:0;background:transparent;resize:none;padding:12px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow:hidden;min-height:4em;tab-size:2}
+/* today actions & focus button */
+.tacts{display:flex;gap:8px;flex-wrap:wrap;margin:0 16px 14px}
+@media(min-width:781px){.tacts{margin-left:0;margin-right:0}}
+.tact{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:600;box-shadow:0 2px 8px -6px rgb(0 0 0/.2)}
+.tact:hover{background:var(--soft)}
+.tact.hot{background:var(--grad);color:#fff;border-color:transparent}
+.tact svg.i{width:16px;height:16px}
+.dfoc{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
+.dfoc:hover{background:var(--grad);color:#fff}
+.dfoc svg.i{width:15px;height:15px}
+/* pomodoro modal */
+.pomo{display:flex;flex-direction:column;align-items:center;padding:8px 6px 4px;text-align:center}
+.pring{position:relative;width:210px;height:210px;margin:8px 0 14px;display:grid;place-items:center}
+.pring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.pring circle{fill:none;stroke-width:10}
+.pring .bgc{stroke:var(--soft)}
+.pring .fgc{stroke:var(--hot);stroke-linecap:round;transition:stroke-dashoffset .4s linear}
+.ptime{font:800 44px/1 Manrope,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.psub{font-size:13px;color:var(--mute);margin-top:4px;max-width:155px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ppres{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.ppres button{padding:6px 12px;border-radius:99px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mute)}
+.ppres button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pctrl{display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:8px}
+.pctrl .pbtn{min-width:130px;padding:12px 20px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px}
+.pctrl .sbtn{padding:11px 16px;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:14px}
+/* habit heatmap & stats */
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+.hstat{background:var(--soft);border-radius:12px;padding:10px 8px;text-align:center}
+.hstat b{display:block;font:800 22px/1.1 Manrope,sans-serif}
+.hstat span{font-size:11.5px;color:var(--mute);font-weight:600}
+.hmap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:10px;background:var(--soft);border-radius:14px;margin-bottom:12px}
+.hmap .hd{font-size:10px;font-weight:700;color:var(--mute);text-align:center;padding-bottom:2px}
+.hcell{aspect-ratio:1;border-radius:7px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--mute)}
+.hcell.done{background:var(--grad);color:#fff;border-color:transparent}
+.hcell.frz{background:linear-gradient(135deg,#5bb8d6,#4f88d8);color:#fff;border-color:transparent}
+.hcell.tod{box-shadow:0 0 0 2px var(--ink)}
+/* summary report */
+.sumgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.sumcard{background:var(--soft);border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.sumcard b{display:block;font:800 26px/1.1 Manrope,sans-serif}
+.sumcard span{font-size:12.5px;color:var(--mute);font-weight:500}
+.sumbars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:110px;padding:12px 10px 8px;background:var(--soft);border-radius:14px;margin-bottom:12px}
+.sumcol{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.sumcol i{display:block;width:100%;max-width:24px;border-radius:6px 6px 3px 3px;background:var(--grad);min-height:4px;transition:height .25s}
+.sumcol span{font-size:11px;color:var(--mute);font-weight:600}
+/* version history & location */
+.vrow{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin-bottom:8px}
+.vrow .vm{flex:1;min-width:0}
+.vrow b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vrow small{color:var(--mute);font-size:12px}
+.chip.locc{background:color-mix(in srgb,#43ab8b 22%,var(--soft))}
+.cchip.ext{border-left-style:dashed;opacity:.92}
+/* ---------- redesigned modern app UI (v2.1) ---------- */
+.search{flex:1;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 14px;max-width:560px;box-shadow:0 4px 14px -10px rgb(0 0 0/.18);transition:border-color .15s,box-shadow .15s}
+.search:focus-within{border-color:color-mix(in srgb,var(--hot) 65%,var(--line));box-shadow:0 6px 20px -10px color-mix(in srgb,var(--hot) 45%,transparent)}
+.search svg.i{color:var(--mute)}
+.home-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 14px;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--hot) 14%,var(--card)),color-mix(in srgb,var(--hot2) 12%,var(--card)));border:1px solid color-mix(in srgb,var(--hot) 22%,var(--line));box-shadow:0 8px 24px -16px rgb(0 0 0/.22),inset 0 1px 0 rgb(255 255 255/.5)}
+:root[data-theme=dark] .home-hero{box-shadow:0 10px 26px -16px rgb(0 0 0/.55),inset 0 1px 0 rgb(255 255 255/.06)}
+.home-hero h1{font:800 clamp(24px,3.6vw,34px)/1.08 Manrope,sans-serif;margin:0 0 4px;letter-spacing:-.03em}
+.home-hero .hsub{font-size:13px;color:var(--mute);margin:0;font-weight:500}
+.hero-kpis{display:flex;gap:8px;flex-shrink:0}
+.hkpi{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;padding:8px 10px;border-radius:14px;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);backdrop-filter:blur(8px);transition:transform .12s}
+.hkpi:active{transform:scale(.95)}
+.hkpi b{font:800 17px/1.1 Manrope,sans-serif;color:var(--ink)}
+.hkpi span{font-size:10.5px;font-weight:600;color:var(--mute);margin-top:2px}
+.hkpi.hot b{color:var(--hot)}
+.toolbar{display:flex;align-items:center;gap:8px;margin:0 0 14px}
+.toolbar .sub{margin:0;font-size:13px;font-weight:600;color:var(--mute)}
+.vtoggle{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink);box-shadow:0 2px 8px -6px rgb(0 0 0/.18)}
+.vtoggle svg.i{width:15px;height:15px;color:var(--mute)}
+.grid.list{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+.card{border-radius:18px;padding:15px 16px 13px;gap:9px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);box-shadow:0 6px 20px -14px rgb(0 0 0/.28),inset 0 1px 0 rgb(255 255 255/.55)}
+:root[data-theme=dark] .card{box-shadow:0 8px 22px -14px rgb(0 0 0/.6),inset 0 1px 0 rgb(255 255 255/.06)}
+.card h3{font:800 16px/1.25 Manrope,sans-serif;letter-spacing:-.015em}
+.card p{font-size:13.5px;line-height:1.5}
+.ckprev{display:flex;flex-direction:column;gap:4px;margin:2px 0}
+.ckprev span{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink);line-height:1.35;min-width:0}
+.ckprev em{font-style:normal;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1;min-width:0}
+.ckprev span.d{color:var(--mute);text-decoration:line-through;opacity:.75}
+.ckprev i{width:14px;height:14px;border-radius:4px;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent);flex:none;display:grid;place-items:center;font-style:normal;font-size:10px;line-height:1}
+.ckprev span.d i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.card .pin{top:13px;right:13px;width:24px;height:24px;border-radius:8px;background:color-mix(in srgb,var(--card) 70%,transparent);display:grid;place-items:center}
+.card .pin svg.i{width:14px;height:14px;color:var(--hot)}
+.card .meta{margin-top:2px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+/* redesigned menu / sidebar */
+.mhead{display:flex;align-items:center;gap:12px;padding:10px 12px 14px;margin-bottom:10px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--hot) 14%,var(--card)),color-mix(in srgb,var(--hot2) 10%,var(--card)));border:1px solid color-mix(in srgb,var(--hot) 22%,var(--line))}
+.mhead b{width:38px;height:38px;border-radius:12px;background:url("icons/icon.svg") center/cover,var(--grad);flex:none;box-shadow:0 6px 14px -8px color-mix(in srgb,var(--hot) 70%,transparent)}
+.mhead .mt{display:flex;flex-direction:column;min-width:0}
+.mhead strong{font:800 18px/1.1 Manrope,sans-serif;letter-spacing:-.02em}
+.mhead small{font-size:12px;color:var(--mute);margin-top:2px}
+.mtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.mtile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left;transition:transform .12s,border-color .15s;box-shadow:0 3px 10px -8px rgb(0 0 0/.2)}
+.mtile:active{transform:scale(.97)}
+.mtile.on{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 12%,var(--card))}
+.mtile .mtop{display:flex;align-items:center;justify-content:space-between;width:100%}
+.mtile .mico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
+.mtile.on .mico{background:var(--grad);color:#fff}
+.mtile .mcnt{font:800 18px/1 Manrope,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.mtile span.mlbl{font-size:13px;font-weight:700;color:var(--ink)}
+.navgrp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:10px;display:flex;flex-direction:column;gap:2px}
+.navgrp .nav{padding:9px 10px;border-radius:11px;font-size:14px}
+.navgrp .nav .nico{width:28px;height:28px;border-radius:8px;background:var(--soft);display:grid;place-items:center;flex:none;color:var(--ink)}
+.navgrp .nav.on .nico{background:var(--grad);color:#fff}
+.navgrp .nav .nico svg.i{width:15px;height:15px}
+.navgrp .nav .n{background:var(--soft);padding:2px 8px;border-radius:99px;font-weight:700;font-size:11.5px}
+.navgrp .nav.on .n{background:color-mix(in srgb,var(--hot) 22%,var(--card));color:var(--hot);opacity:1}
+.navh{padding:10px 6px 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:520px){.home-hero{flex-direction:column;align-items:stretch;gap:12px}.hero-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.hkpi{min-width:0}}
+/* floating rich bottom tabbar on mobile */
+@media(max-width:780px){
+.home>.home-hero,.home>.toolbar,.home>.spbar{margin-left:16px;margin-right:16px}
+.chips{gap:7px;padding:4px 16px 12px}
+.chips button{padding:8px 14px;border-radius:13px;background:var(--card);border:1px solid var(--line);font-size:13.5px;box-shadow:0 2px 8px -6px rgb(0 0 0/.18)}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 6px 14px -8px rgb(0 0 0/.45)}
+.tabbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:24px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);padding:6px 8px;box-shadow:0 14px 36px -14px rgb(0 0 0/.38),inset 0 1px 0 rgb(255 255 255/.5)}
+:root[data-theme=dark] .tabbar{box-shadow:0 16px 40px -14px rgb(0 0 0/.75),inset 0 1px 0 rgb(255 255 255/.08)}
+.tabbar button{min-height:48px;border-radius:16px;padding:5px 2px;transition:background .15s,color .15s,transform .12s;gap:2px}
+.tabbar button:active{transform:scale(.94)}
+.tabbar button.on{color:var(--hot);background:color-mix(in srgb,var(--hot) 14%,transparent)}
+.tabbar button.on svg.i{stroke-width:2.2}
+.tabbar .fab{width:54px;height:54px;border-radius:18px;margin:-18px auto 0;background:var(--grad);color:#fff;box-shadow:0 10px 24px -6px color-mix(in srgb,var(--hot) 75%,transparent),inset 0 1px 0 rgb(255 255 255/.4);border:2px solid var(--card)}
+.tabbar .fab:active{transform:scale(.92)}
+.home{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}
+}
+/* v2.2: luminous ambient bg, interactive date strip, proactive home, richer bottom bar & + hub */
+body{background:radial-gradient(circle at 12% 8%,color-mix(in srgb,var(--hot) 16%,transparent) 0%,transparent 48%),radial-gradient(circle at 88% 18%,color-mix(in srgb,var(--hot2) 15%,transparent) 0%,transparent 46%),radial-gradient(circle at 50% 92%,color-mix(in srgb,var(--hot) 10%,transparent) 0%,transparent 52%),linear-gradient(165deg,var(--bg) 0%,var(--bg2) 100%) fixed}
+:root[data-theme=dark] body{background:radial-gradient(circle at 12% 6%,color-mix(in srgb,var(--hot) 20%,transparent) 0%,transparent 46%),radial-gradient(circle at 90% 20%,color-mix(in srgb,var(--hot2) 16%,transparent) 0%,transparent 44%),radial-gradient(circle at 50% 94%,color-mix(in srgb,var(--hot) 12%,transparent) 0%,transparent 50%),linear-gradient(165deg,var(--bg) 0%,var(--bg2) 100%) fixed}
+@media(prefers-color-scheme:dark){:root:not([data-theme]) body{background:radial-gradient(circle at 12% 6%,color-mix(in srgb,var(--hot) 20%,transparent) 0%,transparent 46%),radial-gradient(circle at 90% 20%,color-mix(in srgb,var(--hot2) 16%,transparent) 0%,transparent 44%),radial-gradient(circle at 50% 94%,color-mix(in srgb,var(--hot) 12%,transparent) 0%,transparent 50%),linear-gradient(165deg,var(--bg) 0%,var(--bg2) 100%) fixed}}
+/* interactive horizontal date strip */
+.dstrip-wrap{margin:0 16px 12px}
+@media(min-width:781px){.dstrip-wrap{margin:0 0 14px}}
+.dstrip-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;padding:0 2px}
+.dstrip-head b{font:700 12.5px/1 Inter,sans-serif;color:var(--mute);text-transform:capitalize;display:flex;align-items:center;gap:6px}
+.dstrip-head button{font-size:12px;font-weight:600;color:var(--hot);padding:3px 8px;border-radius:99px;background:color-mix(in srgb,var(--hot) 12%,transparent)}
+.dstrip{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
+.dstrip::-webkit-scrollbar{display:none}
+.dpill{flex:none;width:52px;padding:9px 4px 8px;border-radius:16px;background:color-mix(in srgb,var(--card) 86%,transparent);border:1px solid color-mix(in srgb,var(--line) 90%,transparent);display:flex;flex-direction:column;align-items:center;gap:3px;scroll-snap-align:center;position:relative;transition:transform .12s,background .15s,border-color .15s;box-shadow:0 3px 10px -8px rgb(0 0 0/.22)}
+.dpill:active{transform:scale(.94)}
+.dpill small{font-size:10.5px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.02em}
+.dpill b{font:800 17px/1.1 Manrope,sans-serif;color:var(--ink)}
+.dpill i{width:5px;height:5px;border-radius:50%;background:transparent;display:block;margin-top:1px}
+.dpill.has i{background:var(--hot)}
+.dpill.tod{border-color:color-mix(in srgb,var(--hot) 65%,var(--line));background:color-mix(in srgb,var(--hot) 12%,var(--card))}
+.dpill.tod small{color:var(--hot)}
+.dpill.on{background:var(--grad);border-color:transparent;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--hot) 75%,transparent)}
+.dpill.on small,.dpill.on b{color:#fff}
+.dpill.on.has i{background:#fff}
+/* proactive assistant card on home */
+.assist{margin:0 0 14px;padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid color-mix(in srgb,var(--hot) 28%,var(--line));box-shadow:0 10px 26px -18px rgb(0 0 0/.3),inset 0 1px 0 rgb(255 255 255/.4);display:flex;flex-direction:column;gap:10px}
+@media(max-width:780px){.assist{margin:0 16px 14px}}
+:root[data-theme=dark] .assist{box-shadow:0 10px 28px -16px rgb(0 0 0/.65),inset 0 1px 0 rgb(255 255 255/.06)}
+.assist-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.assist-tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--hot);background:color-mix(in srgb,var(--hot) 14%,transparent);padding:4px 10px;border-radius:99px}
+.assist-row{display:flex;align-items:center;gap:10px}
+.assist-row .atxt{flex:1;min-width:0}
+.assist-row b{display:block;font:700 15px/1.25 Manrope,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.assist-row small{font-size:12.5px;color:var(--mute)}
+.assist-acts{display:flex;gap:6px;flex-shrink:0}
+.abtn{padding:7px 12px;border-radius:11px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px;background:var(--soft);color:var(--ink)}
+.abtn.hot{background:var(--grad);color:#fff}
+.abtn svg.i{width:14px;height:14px}
+/* richer bottom tabbar */
+@media(max-width:780px){
+.tabbar{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:26px;border:1px solid color-mix(in srgb,var(--hot) 22%,var(--line));background:color-mix(in srgb,var(--card) 92%,var(--bg2));backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);padding:7px 8px;box-shadow:0 16px 40px -12px rgb(0 0 0/.45),0 0 0 1px color-mix(in srgb,var(--hot) 10%,transparent),inset 0 1px 0 rgb(255 255 255/.35)}
+:root[data-theme=dark] .tabbar{box-shadow:0 18px 44px -10px rgb(0 0 0/.8),0 0 24px -10px color-mix(in srgb,var(--hot) 28%,transparent),inset 0 1px 0 rgb(255 255 255/.1)}
+.tabbar button{color:color-mix(in srgb,var(--ink) 72%,var(--mute));min-height:50px;border-radius:18px;font-size:11.5px;font-weight:700;position:relative}
+.tabbar button.on{color:var(--hot);background:color-mix(in srgb,var(--hot) 18%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hot) 25%,transparent)}
+.tabbar button.on::after{content:"";position:absolute;bottom:4px;width:16px;height:3px;border-radius:99px;background:var(--grad)}
+.tabbar .fab{width:56px;height:56px;border-radius:20px;margin:-20px auto 0;background:var(--grad);color:#fff;box-shadow:0 12px 28px -6px color-mix(in srgb,var(--hot) 85%,transparent),0 0 0 3px var(--card)}
+}
+/* richer + quick sheet */
+.qchips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;margin-top:4px}
+.qchips::-webkit-scrollbar{display:none}
+.qchip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+.qchip:active{transform:scale(.96)}
+.qchip svg.i{width:15px;height:15px;color:var(--hot)}
+.qsec{font-size:11.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin:12px 4px 6px}
+/* v2.3: accent themes, border styles, notebooks shelf, 6-tab bottom bar, date strip controls */
+:root[data-acc=mercan] body{--hot:#ff6b4a;--hot2:#ff9a62}
+:root[data-acc=zumrut] body{--hot:#10b981;--hot2:#34d399}
+:root[data-acc=safir] body{--hot:#3b82f6;--hot2:#60a5fa}
+:root[data-acc=mor] body{--hot:#8b5cf6;--hot2:#c084fc}
+:root[data-acc=altin] body{--hot:#f59e0b;--hot2:#fbbf24}
+:root[data-acc=pembe] body{--hot:#ec4899;--hot2:#f472b6}
+:root[data-bdr=bold] .card,:root[data-bdr=bold] .home-hero,:root[data-bdr=bold] .assist,:root[data-bdr=bold] .nbcard,:root[data-bdr=bold] .dpill,:root[data-bdr=bold] .navgrp,:root[data-bdr=bold] .mtile{border-width:1.8px;border-color:color-mix(in srgb,var(--hot) 45%,var(--line))}
+:root[data-bdr=glow] .card,:root[data-bdr=glow] .home-hero,:root[data-bdr=glow] .assist,:root[data-bdr=glow] .nbcard{border-color:color-mix(in srgb,var(--hot) 60%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--hot) 25%,transparent),0 10px 26px -14px color-mix(in srgb,var(--hot) 45%,transparent)}
+.dstrip-ctl{display:flex;align-items:center;gap:5px}
+.dstrip-ctl button.darr{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.dstrip-ctl button.darr svg.i{width:14px;height:14px}
+.dstrip-ctl button.darr.nxt svg.i{transform:scaleX(-1)}
+.dstrip-ctl button.dtod{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;background:var(--grad);color:#fff}
+/* notebooks (defterler) shelf */
+.nbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:0 16px 20px}
+@media(min-width:781px){.nbgrid{margin:0 0 20px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+.nbcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 15px 14px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:left;overflow:hidden;box-shadow:0 8px 22px -16px rgb(0 0 0/.28);transition:transform .12s,border-color .15s}
+.nbcard:active{transform:scale(.97)}
+.nbcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--nbc,var(--hot))}
+.nbcard .nbico{width:42px;height:42px;border-radius:13px;background:color-mix(in srgb,var(--nbc,var(--hot)) 18%,var(--soft));display:grid;place-items:center;font-size:21px}
+.nbcard b{font:800 16px/1.2 Manrope,sans-serif;color:var(--ink);width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nbcard small{font-size:12px;color:var(--mute);font-weight:600}
+.nbcard .nbed{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:var(--mute);background:var(--soft)}
+.nbcard .nbed svg.i{width:14px;height:14px}
+.nbnew{border-style:dashed;border-color:color-mix(in srgb,var(--hot) 45%,var(--line));background:color-mix(in srgb,var(--hot) 6%,var(--card));align-items:center;justify-content:center;text-align:center;padding:20px 14px}
+.nbnew::before{display:none}
+.nbnew .nbico{background:var(--grad);color:#fff}
+.emo-row{display:flex;gap:6px;flex-wrap:wrap;padding:4px 6px 8px}
+.emo-row button{width:38px;height:38px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-size:19px;display:grid;place-items:center}
+.emo-row button.on{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 16%,var(--card))}
+.acgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:6px 6px 10px}
+.acgrid button{aspect-ratio:1;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;position:relative}
+.acgrid button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+@media(max-width:780px){
+.tabbar{grid-template-columns:repeat(5,minmax(0,1fr));padding:7px 8px}
+.tabbar button{font-size:11px;padding:5px 2px;min-height:50px;white-space:nowrap}
+.tabbar svg.i{width:21px;height:21px}
+.tabbar .fab{width:56px;height:56px;margin:-20px auto 0;border-radius:19px}
+.tabbar .fab svg.i{width:26px;height:26px}
+}
+/* collapsible drawer section bar for notes */
+.secbar{display:flex;align-items:center;gap:8px;width:100%;margin:18px 0 10px;padding:8px 12px;border-radius:13px;background:color-mix(in srgb,var(--card) 75%,transparent);border:1px solid var(--line);font:700 13.5px/1 Inter,sans-serif;color:var(--ink);text-align:left;transition:background .15s,border-color .15s}
+@media(max-width:780px){.secbar{width:calc(100% - 32px);margin-left:16px;margin-right:16px}}
+.secbar:hover{background:var(--soft)}
+.secbar .schv{width:16px;height:16px;color:var(--mute);transition:transform .2s;margin-left:auto}
+.secbar.open .schv{transform:rotate(90deg);color:var(--hot)}
+.secbar .scnt{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.secbar.open .scnt{background:color-mix(in srgb,var(--hot) 16%,transparent);color:var(--hot)}
+.secwrap.closed{display:none}
+.emo-add{display:flex;gap:8px;align-items:center;padding:2px 6px 8px}
+.emo-add input{width:76px;text-align:center;font-size:18px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px}
+.emo-add small{font-size:12px;color:var(--mute)}
+.nbcat-row{display:flex;gap:6px;flex-wrap:wrap;padding:2px 6px 8px;align-items:center}
+.nbcat-row button{padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:600;color:var(--ink)}
+.nbcat-row button.on{background:var(--grad);color:#fff;border-color:transparent}
+.nbcat-add{display:flex;gap:6px;padding:0 6px 8px}
+.nbcat-add input{flex:1;border:1px dashed var(--line);background:var(--card);border-radius:10px;padding:7px 10px;font-size:13.5px}
+.nbcat-add button{padding:7px 12px;border-radius:10px;background:var(--soft);font-weight:700;font-size:13px}
+.nbcard .nbcat{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,var(--nbc,var(--hot)) 16%,var(--soft));color:var(--ink)}
 </style>
 
 <div id="gate" class="gate" hidden></div>
@@ -444,7 +721,7 @@ h1{font-size:30px;margin-top:6px}
 </div>
 <nav class="tabbar" id="tabbar">
   <button data-tab="home" class="on"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Notlar</button>
-  <button data-tab="folders"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Menü</button>
+  <button data-tab="books"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 3v18M12 8h5M12 12h4"/></svg>Defterler</button>
   <button data-tab="new" class="fab" aria-label="Yeni not"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-tab="cal"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Takvim</button>
   <button data-tab="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Ayarlar</button>
@@ -459,7 +736,7 @@ const uid=()=>Math.random().toString(36).slice(2,10);
 /* ---------- dil (tr/en) ---------- */
 const LANG=(()=>{try{const l=localStorage.getItem('lang');if(l==='en'||l==='tr')return l}catch(e){}return /^tr/i.test(navigator.language||'')?'tr':'en'})(),EN=LANG==='en',LOC=EN?'en-GB':'tr-TR';
 const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return''}})();
-const EN_D={"Yok": "None", "Sarı": "Yellow", "Turuncu": "Orange", "Yeşil": "Green", "Mavi": "Blue", "Pembe": "Pink", "Mor": "Purple", "Kaydediliyor…": "Saving…", "Cihaza kaydedildi": "Saved on device", "Geçici kayıt": "Temporary save", "Noteberry’ye hoş geldin": "Welcome to Noteberry", "Birkaç ipucu, bitince bu notu silebilirsin:": "A few tips. You can delete this note when you are done:", "+ ile yazı, liste, çizim ya da sesli not ekle": "Use + to add text, a list, a drawing or a voice note", "Bir nota uzun bas: sabitle, taşı, sil": "Long press a note to pin, move or delete it", "Not ekranındaki Paylaş ile aileni ya da grubunu ekle": "Use Share on the note screen to add your family or group", "Zil simgesiyle hatırlatıcı kur, istersen Google Takvime ekle": "Set a reminder with the bell, and add it to Google Calendar if you like", "Yazmayı bitirince sağ üstteki Bitti’ye bas": "When you finish writing, tap Done at the top right", "Alışveriş": "Shopping", "Süt": "Milk", "Ekmek": "Bread", "Meyve": "Fruit", "Bir fikir": "An idea", "Kalemle, fırçayla ya da parmağınla çizebilirsin.": "You can draw with a pen, a brush or your finger.", "az önce": "just now", "dün": "yesterday", "Renk değiştir": "Change color", "Sil": "Delete", "Bugün": "Today", "Tüm notlar": "All notes", "Takvim": "Calendar", "Sabitlenenler": "Pinned", "Hatırlatıcılar": "Reminders", "Bana atananlar": "Assigned to me", "Çöp kutusu": "Trash", "Bitti": "Done", "Düzenle": "Edit", "Etiketler": "Tags", "+ Yeni ortak alan": "+ New shared space", "Yeni ortak alan adı": "New shared space name", "Klasörler": "Folders", "+ Yeni klasör": "+ New folder", "Yeni klasör adı": "New folder name", "Ortak alanlar": "Shared spaces", "+ Yeni etiket": "+ New tag", "Yeni etiket adı": "New tag name", "Silmek için tekrar bas": "Tap again to delete", "Silmek için tekrar bas. Notlar silinmez.": "Tap again to delete. Notes are not deleted.", "Kum": "Sand", "Nane": "Mint", "Lavanta": "Lavender", "Gök": "Sky", "Şeftali": "Peach", "Renk": "Color", "Kendi rengini seç": "Pick your own color", "Başlıksız not": "Untitled note", "Kilitli not": "Locked note", "silindi": "deleted", "Sabitlenmiş": "Pinned", "Diğer notlar": "Other notes", "Eşleşen not yok. Başka bir kelime dene.": "No matching notes. Try another word.", "Çöp kutusu boş. Silinen notlar 30 gün burada kalır.": "Trash is empty. Deleted notes stay here for 30 days.", "Hatırlatıcı yok. Not ekranındaki zil ile kurabilirsin.": "No reminders. Set one with the bell on the note screen.", "Sana atanmış açık görev yok. Ortak listelerde @adın yazılan maddeler burada çıkar.": "No open tasks assigned to you. Items in shared lists with @yourname show up here.", "Bu alanda henüz not yok. + ile ilk notu ekle, herkes görsün.": "No notes in this space yet. Add the first one with +, everyone will see it.", "Burada henüz not yok. + ile hemen bir not oluştur.": "No notes here yet. Create one now with +.", "Tümü": "All", "Sabitli": "Pinned", "Ailenle ve arkadaşlarınla ortak not": "Shared notes with family and friends", "Tek dokunuşla giriş yap, alışveriş listesini birlikte tutun.": "Sign in with one tap and keep the shopping list together.", "Google ile devam et": "Continue with Google", "· sadece görüntüleme": "· view only", "Ad, üyeler ve davet": "Name, members and invites", "Üyeler ve davet": "Members and invites", "Düzenle ya da sil": "Edit or delete", "Pzt": "Mon", "Sal": "Tue", "Çar": "Wed", "Per": "Thu", "Cum": "Fri", "Cmt": "Sat", "Paz": "Sun", "Tamamlandı ✓": "Completed ✓", "Başlıksız": "Untitled", "Tamamlandı": "Completed", "Bir güne dokun, görev ekle.": "Tap a day to add a task.", "Görev ekle": "Add task", "Bu güne görev ekle": "Add a task to this day", "Gün": "Day", "Hafta": "Week", "Ay": "Month", "Yıl": "Year", "Önceki": "Previous", "Sonraki": "Next", "Kimin takvimine": "Whose calendar", "Sadece ben": "Only me", "Gün görünümünde aç": "Open in day view", "Yeni görev, plan, not…": "New task, plan, note…", "Saat": "Time", "Görev": "Task", "Yapılacaklar listesi": "To-do list", "Ekle": "Add", "Önce bir başlık yaz": "Write a title first", "Eklendi:": "Added:", "İyi geceler": "Good night", "Günaydın": "Good morning", "İyi günler": "Good afternoon", "İyi akşamlar": "Good evening", "görev bitti": "tasks done", "⏰ Geciken": "⏰ Overdue", "📅 Bugün": "📅 Today", "Bugüne görev ekle": "Add a task for today", "🔥 Alışkanlıklar": "🔥 Habits", "Alışkanlık": "Habit", "· seri": "· streak", "📌 Sana atananlar": "📌 Assigned to you", "Sabitli notlar": "Pinned notes", "Notlarda ara": "Search notes", "Yeni not": "New note", "Not": "Note", "klasör": "folder", "Yazı": "Text", "Liste": "List", "Çizim": "Drawing", "Ses kaydı": "Voice note", "Sesle yaz": "Dictate", "Fotoğraftan yazı": "Text from photo", "Şablondan başla": "Start from a template", "Ortak alan oluştur ve davet et": "Create a shared space and invite", "Bu alanda sadece görüntüleme yetkin var": "You can only view in this space", "Sabitlemeyi kaldır": "Unpin", "Sabitle": "Pin", "Ortak alana paylaş": "Share to a shared space", "Klasöre taşı": "Move to folder", "Klasörsüz": "No folder", "Ana ekrana widget olarak ekle": "Add to home screen as a widget", "Kilidi kaldır": "Remove lock", "Notu kilitle": "Lock note", "Hatırlatıcı": "Reminder", "Çöp kutusuna taşı": "Move to trash", "Not silindi": "Note deleted", "Otomatik (telefona uyar)": "Automatic (follows phone)", "Açık": "On", "Koyu": "Dark", "Bildirimleri aç": "Turn on notifications", "PIN’i değiştir": "Change PIN", "Kilit PIN’i belirle": "Set a lock PIN", "Kapalı": "Off", "Parmak izi ile aç": "Unlock with fingerprint", "Çıkış yap": "Sign out", "diğer": "other", "Ana ekrana yükle": "Install on home screen", "Safari’de Paylaş → “Ana Ekrana Ekle” ile uygulama gibi kurabilirsin.": "In Safari, tap Share → “Add to Home Screen” to install it like an app.", "Chrome menüsünden “Ana ekrana ekle / Uygulamayı yükle” ile kurabilirsin.": "Install it from the Chrome menu with “Add to Home screen / Install app”.", "Ayarlar": "Settings", "Görünüm": "Appearance", "Renk teması": "Color theme", "Bildirimler": "Notifications", "Bulut eşitleme": "Cloud sync", "Not kilidi": "Note lock", "Google Takvim": "Google Calendar", "Hatırlatıcıları Google Takvime de ekle": "Also add reminders to Google Calendar", "Açıkken her hatırlatıcıda takvim dolu açılır, Kaydet’e basarsın. Tek tek eklemek için hatırlatıcı ekranındaki düğmeyi kullan.": "When on, every reminder opens a filled-in calendar event and you tap Save. To add them one by one, use the button on the reminder screen.", "Hesap ve ortak alanlar": "Account and shared spaces", "Uygulama": "App", "Tarayıcı:": "Browser:", "Kişisel notların bu cihazda saklanır. Ortak alan notları bulutta durur, her cihazdan açılır.": "Your personal notes are stored on this device. Shared space notes live in the cloud and open on any device.", "Kontrol ediliyor…": "Checking…", "Bu telefon kapalıyken bildirime kayıtlı ✓": "This phone is registered for notifications while closed ✓", "Kayıt olmadı:": "Registration failed:", "Bildirimler açıldı": "Notifications turned on", "Bildirim izni verilmedi": "Notification permission was not granted", "Hatırlatıcılar Google Takvime de eklenecek": "Reminders will also be added to Google Calendar", "Google Takvim kapatıldı": "Google Calendar turned off", "Notların, listelerin ve ailenle ortak alanların. Hepsi tek yerde, hesabına bağlı.": "Your notes, lists and spaces shared with family. All in one place, tied to your account.", "Liste, yazı, çizim ve sesle not": "Lists, text, drawings and voice notes", "Ailenle, arkadaşlarınla ortak listeler": "Lists shared with family and friends", "Hatırlatıcı ve Google Takvim": "Reminders and Google Calendar", "Notlarını sadece giriş yaptığın hesapta görürsün. Çıkış yapınca bu cihazda kimse göremez.": "You only see your notes in the account you sign in with. After you sign out, nobody on this device can see them.", "Tamam": "OK", "4 ile 6 haneli bir sayı gir": "Enter a 4 to 6 digit number", "Kilit PIN’i": "Lock PIN", "4-6 haneli bir PIN seç. Kilitli notları açmak için kullanacaksın.": "Choose a 4-6 digit PIN. You will use it to open locked notes.", "PIN’i tekrar gir": "Enter the PIN again", "Aynı PIN’i bir kez daha yaz.": "Type the same PIN once more.", "PIN’ler aynı değil, tekrar dene": "PINs do not match, try again", "PIN kaydedildi": "PIN saved", "Bu cihazda parmak izi kullanılamıyor": "Fingerprint is not available on this device", "Parmak izi ile açma hazır": "Fingerprint unlock is ready", "Parmak izi ayarlanamadı": "Fingerprint could not be set up", "Açmak için PIN’ini gir.": "Enter your PIN to open.", "PIN yanlış": "Wrong PIN", "Kilit kaldırıldı": "Lock removed", "Not kilitlendi": "Note locked", "Yazı okunuyor… ilk seferde biraz sürebilir": "Reading text… the first time may take a moment", "Resimde okunabilir yazı bulunamadı": "No readable text found in the image", "Yazı eklendi, düzenleyebilirsin": "Text added, you can edit it", "Yazı okunamadı. İnternet bağlantını kontrol et.": "Could not read the text. Check your internet connection.", "Alışveriş listesi": "Shopping list", "Yumurta": "Eggs", "Sebze": "Vegetables", "Yapılacaklar": "To-do", "Bugün yapılacaklar": "To do today", "Haftalık plan": "Weekly plan", "Bu hafta": "This week", "Pazartesi": "Monday", "Salı": "Tuesday", "Çarşamba": "Wednesday", "Perşembe": "Thursday", "Cuma": "Friday", "Hafta sonu": "Weekend", "Toplantı notu": "Meeting note", "Toplantı": "Meeting", "Tarih:": "Date:", "Katılanlar:": "Attendees:", "Gündem:": "Agenda:", "Konuşulanlar:": "Discussed:", "Kararlar:": "Decisions:", "Görev (@kişi)": "Task (@person)", "Ders notu": "Class notes", "Ders:": "Class:", "Konu:": "Topic:", "Önemli noktalar:": "Key points:", "Tekrar et": "Review", "Soru çöz": "Practice questions", "Sorular:": "Questions:", "Seyahat çantası": "Travel packing", "Çanta listesi": "Packing list", "Kimlik / pasaport": "ID / passport", "Şarj aleti": "Charger", "Kıyafet": "Clothes", "Diş fırçası": "Toothbrush", "İlaçlar": "Medicines", "Kulaklık": "Headphones", "Tarif": "Recipe", "Tarif:": "Recipe:", "Kaç kişilik:  · Süre:": "Serves:  · Time:", "Malzemeler:": "Ingredients:", "Yapılışı:\n1.": "Method:\n1.", "Hedef takibi": "Goal tracking", "Hedefim": "My goal", "Neden önemli:": "Why it matters:", "1. adım": "Step 1", "2. adım": "Step 2", "3. adım": "Step 3", "Son tarih:": "Deadline:", "Şablonlar": "Templates", "Ana ekrana ekleniyor…": "Adding to home screen…", "İleri": "Next", "Anladım": "Got it", "Yazı, liste, çizim ya da sesle not için buraya dokun.": "Tap here for text, a list, a drawing or a voice note.", "Notların": "Your notes", "Açmak için dokun. Basılı tutunca sabitle, renk ver, taşı ya da sil.": "Tap to open. Press and hold to pin, color, move or delete.", "Birlikte kullan": "Use together", "Google ile giriş yap, ailenle ya da arkadaşlarınla aynı listeyi kullan.": "Sign in with Google and use the same list with family or friends.", "Menü": "Menu", "Klasörler, hatırlatıcılar, çöp kutusu ve ortak alanlar burada.": "Folders, reminders, trash and shared spaces are here.", "Yazmayı bitirince buraya bas. Not kendiliğinden kaydedilir.": "Tap here when you finish writing. The note saves itself.", "Zamanı seç, istersen Google Takvime de ekle.": "Pick a time, and add it to Google Calendar if you like.", "Paylaş": "Share", "Notu ailene ya da grubuna gönder.": "Send the note to your family or group.", "Alttan liste, çizim, resim ve sesle yazma ekleyebilirsin.": "From the bottom bar you can add a list, drawing, image or dictation.", "Klasör": "Folder", "Sadece görüntüleme": "View only", "Ortak alanda": "In shared space", "Geri": "Back", "Diğer": "More", "Başlık": "Title", "Metin": "Text", "Dikte": "Dictate", "+ etiket ekle": "+ add tag", "Yeni etiket": "New tag", "Not rengi": "Note color", "Fotoğraftan yazı ekle": "Add text from photo", "Bloğu silmek için tekrar bas": "Tap again to delete the block", "Görevi ata": "Assign task", "Yukarı": "Up", "Aşağı": "Down", "Bloğu sil": "Delete block", "Yazmaya başla…": "Start writing…", "Madde (@isim ile ata)": "Item (assign with @name)", "Madde": "Item", "Yazıya dökülen metin burada görünür, düzenleyebilirsin.": "The transcribed text appears here and you can edit it.", "· ses dosyası bu cihazda yok": "· audio file is not on this device", "Atandı:": "Assigned:", "Atamayı kaldır": "Remove assignment", "Görevi kime atayalım?": "Who should this task go to?", "Kalem": "Pen", "Fırça": "Brush", "Fosforlu": "Highlighter", "Silgi": "Eraser", "Kalınlık": "Thickness", "Opaklık": "Opacity", "Özel renk": "Custom color", "Geri al": "Undo", "Yinele": "Redo", "Temizle": "Clear", "Sadece kalem: parmakla kaydırılır": "Pen only: finger scrolls", "Sadece kalem": "Pen only", "Tam ekran": "Full screen", "Alanı uzat": "Extend canvas", "Tümünü silmek için tekrar bas. Geri al ile dönebilirsin.": "Tap again to clear all. You can bring it back with Undo.", "Sadece kalem: parmakla sayfa kayar, kalemle çizilir": "Pen only: finger scrolls the page, the pen draws", "Parmakla da çizilebilir": "Finger drawing is on", "Dinliyor…": "Listening…", "Mikrofon izni verilmedi. Klavyeyle devam edebilirsin.": "Microphone permission was not granted. You can continue with the keyboard.", "Dikte başlatılamadı.": "Dictation could not start.", "Mikrofon izni verilmedi.": "Microphone permission was not granted.", "Dikte durdu:": "Dictation stopped:", "Bu tarayıcı yazıya dökmeyi desteklemiyor. Chrome veya Edge dene.": "This browser does not support transcription. Try Chrome or Edge.", "Ses kaydı ortak alanlarda henüz yok. Dikte ile konuşarak yazabilirsin.": "Voice recording is not available in shared spaces yet. You can write by speaking with Dictation.", "Ses kaydı için mikrofon açılamadı. Bu önizleme mikrofonu kapatıyor olabilir: uygulamayı dosya olarak tarayıcıda açınca çalışır. Yazıya dökme için Dikte’yi kullan.": "The microphone could not be opened for recording. This preview may be blocking it: it works when you open the app in the browser. Use Dictation for transcription.", "(sen)": "(you)", "Giriş tamamlanamadı:": "Sign-in could not complete:", "Ortak alan": "Shared space", "Biri": "Someone", "görevi tamamladı": "completed a task", "sana görev atadı": "assigned you a task", "tamamladı": "completed", "takvime ekledi": "added to the calendar", "not ekledi": "added a note", "Bu not başka biri tarafından silindi": "This note was deleted by someone else", "Paylaşılıyor…": "Sharing…", "Bu alanda düzenleme yetkin yok": "You do not have edit permission in this space", "Kaydedilemedi:": "Could not save:", "Silinemedi:": "Could not delete:", "Giriş yapınca notların buluta eşitlenir.": "Sign in and your notes sync to the cloud.", "Bulut henüz açılmadı (Firebase kuralları yayınlanmalı). Notlar şimdilik bu cihazda.": "The cloud is not open yet (Firebase rules must be published). Notes stay on this device for now.", "Bağlanıyor…": "Connecting…", "Açık · tüm cihazlarında aynı notlar": "On · the same notes on all your devices", "· son eşitleme": "· last sync", "Giriş yapılamadı:": "Could not sign in:", "Bağlantı kurulamadı, internetini kontrol et": "Could not connect, check your internet", "Ortak alanlar için uygulamayı kendi adresinden aç": "Open the app from its own address to use shared spaces", "Ortak alanlara bağlanılamadı. İnterneti kontrol edip sayfayı yenile.": "Could not connect to shared spaces. Check the internet and reload the page.", "Giriş yapınca ailen ya da grubunla ortak not alanı açabilirsin.": "Sign in to open a shared note space with your family or group.", "Etiket": "Tag", "klasörsüz": "without a folder", "Ad": "Name", "Kaydet": "Save", "Emin misin?": "Are you sure?", "silinsin": "will be deleted", "Kaydedildi": "Saved", "Üyeler": "Members", "Alandan ayrıl": "Leave space", "Emin misin? Alandan ayrıl": "Are you sure? Leave the space", "Olmadı:": "Failed:", "Alandan ayrıldın": "You left the space", "Alanın adı": "Space name", "Ortak alanı sil": "Delete shared space", "Silince alandaki tüm notlar herkes için silinir.": "Deleting it removes all notes in the space for everyone.", "Emin misin? Alan ve notları silinsin": "Are you sure? The space and its notes will be deleted", "Ortak alan silindi": "Shared space deleted", "Alan adı kaydedildi": "Space name saved", "Ev": "Home", "Aile": "Family", "Arkadaşlar": "Friends", "Tatil planı": "Holiday plan", "İş": "Work", "Yeni ortak alan": "New shared space", "Ailenle, arkadaşlarınla ya da ekibinle birlikte not ve liste tutacağınız alan. Sonraki adımda kişileri davet edeceksin.": "A space where you keep notes and lists together with family, friends or your team. You will invite people in the next step.", "Oluştur": "Create", "Alan adı (ör. Ev, Tatil planı)": "Space name (e.g. Home, Holiday plan)", "Alan oluşturulamadı:": "Could not create the space:", "Davet mesajı kopyalandı. WhatsApp’a yapıştırıp gönder.": "Invite message copied. Paste it into WhatsApp and send.", "Sahip": "Owner", "Düzenler": "Can edit", "Görür": "Can view", "Alanın adı (değiştirmek için dokun)": "Space name (tap to change)", "Alan adı": "Space name", "Yetki": "Permission", "Çıkar": "Remove", "E-posta ile davet et": "Invite by email", "Kişi bu e-postayla Google hesabına giriş yapınca alan onda da görünür. Sonra davet mesajını WhatsApp’tan gönder.": "When the person signs in to Google with this email, the space appears for them too. Then send the invite message on WhatsApp.", "ornek@gmail.com": "name@gmail.com", "Davet mesajını paylaş": "Share invite message", "Emin misin? Alan ve içindeki tüm notlar silinir": "Are you sure? The space and all its notes will be deleted", "Geçerli bir e-posta yaz": "Enter a valid email", "Bu kişi zaten üye": "This person is already a member", "Bir alana en fazla 20 kişi eklenebilir": "A space can have at most 20 people", "eklendi": "added", "Eklenemedi:": "Could not add:", "(kopyalanamadı)": "(could not copy)", "Notu paylaş": "Share note", "Paylaşmak için önce giriş yapmalısın.": "You need to sign in to share.", "Bir ortak alana gönder": "Send to a shared space", "Ya da yeni biriyle paylaş": "Or share with someone new", "Kiminle paylaşmak istiyorsun?": "Who do you want to share with?", "Yeni bir ortak alan açılır, not oraya kopyalanır ve kişi eklenir. Sonra davet mesajını WhatsApp’tan gönderirsin.": "A new shared space opens, the note is copied there and the person is added. Then you send the invite message on WhatsApp.", "Alan adı (ör. Ev, KPSS grubu)": "Space name (e.g. Home, Study group)", "Kişinin Gmail adresi": "Their Gmail address", "Paylaşılamadı:": "Could not share:", "Çöp kutusuna taşındı. 30 gün içinde geri getirebilirsin.": "Moved to trash. You can restore it within 30 days.", "Not geri getirildi": "Note restored", "Geri getir": "Restore", "Kalıcı olarak sil": "Delete permanently", "Emin misin? Geri alınamaz": "Are you sure? This cannot be undone", "Giriş yapılmamış": "Not signed in", "Telefonda Noteberry bildirim izni kapalı": "Noteberry notification permission is off on the phone", "Ayar eksik": "Setup missing", "Bu tarayıcı desteklemiyor": "This browser does not support it", "Bildirim izni yok": "No notification permission", "Güvenli bağlantı yok": "No secure connection", "Cihaz anahtarı alınamadı": "Could not get the device key", "Yarın": "Tomorrow", "Dün": "Yesterday", "Tekrar yok": "No repeat", "Her gün": "Every day", "Her hafta": "Every week", "Her ay": "Every month", "her gün": "every day", "her hafta": "every week", "her ay": "every month", "Tarih ya da hatırlatıcı ekle": "Add a date or reminder", "1 saat sonra": "In 1 hour", "Bu akşam 20:00": "This evening 20:00", "Yarın 09:00": "Tomorrow 09:00", "Hafta sonu 10:00": "Weekend 10:00", "Şu an:": "Now:", "Kurduğun hatırlatıcı Google Takvime de eklenir (Ayarlar’dan kapatabilirsin).": "Reminders you set are also added to Google Calendar (you can turn this off in Settings).", "Kur ve Google Takvime de ekle": "Set and add to Google Calendar", "Hatırlatıcıyı kaldır": "Remove reminder", "Tekrar": "Repeat", "Ya da tarih ve saat seç": "Or pick a date and time", "Kur": "Set", "Hatırlatıcı bu cihazda çalışır. Bildirim için uygulamanın açık ya da arka planda olması gerekir.": "Reminders run on this device. For notifications the app must be open or in the background.", "Hatırlatıcı:": "Reminder:", "Google Takvim açıldı, Kaydet’e basman yeterli": "Google Calendar opened, just tap Save", "Zamanı geldi": "It’s time", "yorum yaptı": "commented", "Yorumlar": "Comments", "Yorum yaz…": "Write a comment…", "Gönder": "Send", "Gönderilemedi:": "Could not send:", "ekleniyor…": "adding…", "PDF ·": "PDF ·", "· açmak için dokun": "· tap to open", "· dosya bulunamadı": "· file not found", "Okul": "School", "Notlar": "Notes", "Boş": "Empty", "Geç": "Skip", "Tekrar dene": "Try again", "Bağlanılamadı. İnternetini kontrol edip tekrar dene.": "Could not connect. Check your internet and try again.", "Bu gün için görev yok.": "No tasks for this day.", "Bugün için görev yok.": "No tasks for today.", "Bildirim kaydını kontrol et": "Check notification registration", "Uygulama kapalıyken bildirimi kontrol et": "Check notifications while the app is closed", "Uygulama olarak yüklü.": "Installed as an app.", "Bu tarayıcı bildirim desteklemiyor.": "This browser does not support notifications.", "Açık: bildirimler doğrudan Noteberry uygulamasına gelir (uygulama kapalıyken de).": "On: notifications come straight to the Noteberry app (even when it is closed).", "Açık: yeni ortak notlar, yorumlar ve hatırlatıcılar için bildirim gelir.": "On: you get notifications for new shared notes, comments and reminders.", "Bildirim izni kapalı. Telefonun": "Notification permission is off. Turn it on in your phone’s ", "Noteberry'nin bildirim izni kapalı. Telefonun": "Noteberry’s notification permission is off. Turn it on in your phone’s ", "Ayarlar → Uygulamalar → Noteberry → Bildirimler": "Settings → Apps → Noteberry → Notifications", "bölümünden aç, sonra uygulamayı kapatıp yeniden aç.": ", then close and reopen the app.", "bölümünden aç, sonra Noteberry'yi kapatıp yeniden aç.": ", then close and reopen Noteberry.", "Dil": "Language", "Arşiv": "Archive", "Arşivle": "Archive", "Arşivden çıkar": "Unarchive", "Arşivden çıkarıldı": "Unarchived", "Arşivlendi. Menü → Arşiv bölümünden geri alabilirsin.": "Archived. You can bring it back from Menu → Archive.", "Arşiv boş. Bir nota uzun basıp “Arşivle” dersen burada saklanır.": "Archive is empty. Long-press a note and choose “Archive” to keep it here.", "Sırala": "Sort", "Elle (sürükle-bırak)": "Manual (drag & drop)", "Son düzenlenen": "Last edited", "En yeni": "Newest", "En eski": "Oldest", "Ada göre (A–Z)": "Title (A–Z)", "Renge göre": "By color", "Gül": "Rose", "Zeytin": "Olive", "Okyanus": "Ocean", "Grafit": "Graphite"};
+const EN_D={"Yok": "None", "Sarı": "Yellow", "Turuncu": "Orange", "Yeşil": "Green", "Mavi": "Blue", "Pembe": "Pink", "Mor": "Purple", "Kaydediliyor…": "Saving…", "Cihaza kaydedildi": "Saved on device", "Geçici kayıt": "Temporary save", "Noteberry’ye hoş geldin": "Welcome to Noteberry", "Birkaç ipucu, bitince bu notu silebilirsin:": "A few tips. You can delete this note when you are done:", "+ ile yazı, liste, çizim ya da sesli not ekle": "Use + to add text, a list, a drawing or a voice note", "Bir nota uzun bas: sabitle, taşı, sil": "Long press a note to pin, move or delete it", "Not ekranındaki Paylaş ile aileni ya da grubunu ekle": "Use Share on the note screen to add your family or group", "Zil simgesiyle hatırlatıcı kur, istersen Google Takvime ekle": "Set a reminder with the bell, and add it to Google Calendar if you like", "Yazmayı bitirince sağ üstteki Bitti’ye bas": "When you finish writing, tap Done at the top right", "Alışveriş": "Shopping", "Süt": "Milk", "Ekmek": "Bread", "Meyve": "Fruit", "Bir fikir": "An idea", "Kalemle, fırçayla ya da parmağınla çizebilirsin.": "You can draw with a pen, a brush or your finger.", "az önce": "just now", "dün": "yesterday", "Renk değiştir": "Change color", "Sil": "Delete", "Bugün": "Today", "Tüm notlar": "All notes", "Takvim": "Calendar", "Sabitlenenler": "Pinned", "Hatırlatıcılar": "Reminders", "Bana atananlar": "Assigned to me", "Çöp kutusu": "Trash", "Bitti": "Done", "Düzenle": "Edit", "Etiketler": "Tags", "+ Yeni ortak alan": "+ New shared space", "Yeni ortak alan adı": "New shared space name", "Klasörler": "Folders", "+ Yeni klasör": "+ New folder", "Yeni klasör adı": "New folder name", "Ortak alanlar": "Shared spaces", "+ Yeni etiket": "+ New tag", "Yeni etiket adı": "New tag name", "Silmek için tekrar bas": "Tap again to delete", "Silmek için tekrar bas. Notlar silinmez.": "Tap again to delete. Notes are not deleted.", "Kum": "Sand", "Nane": "Mint", "Lavanta": "Lavender", "Gök": "Sky", "Şeftali": "Peach", "Renk": "Color", "Kendi rengini seç": "Pick your own color", "Başlıksız not": "Untitled note", "Kilitli not": "Locked note", "silindi": "deleted", "Sabitlenmiş": "Pinned", "Diğer notlar": "Other notes", "Eşleşen not yok. Başka bir kelime dene.": "No matching notes. Try another word.", "Çöp kutusu boş. Silinen notlar 30 gün burada kalır.": "Trash is empty. Deleted notes stay here for 30 days.", "Hatırlatıcı yok. Not ekranındaki zil ile kurabilirsin.": "No reminders. Set one with the bell on the note screen.", "Sana atanmış açık görev yok. Ortak listelerde @adın yazılan maddeler burada çıkar.": "No open tasks assigned to you. Items in shared lists with @yourname show up here.", "Bu alanda henüz not yok. + ile ilk notu ekle, herkes görsün.": "No notes in this space yet. Add the first one with +, everyone will see it.", "Burada henüz not yok. + ile hemen bir not oluştur.": "No notes here yet. Create one now with +.", "Tümü": "All", "Sabitli": "Pinned", "Ailenle ve arkadaşlarınla ortak not": "Shared notes with family and friends", "Tek dokunuşla giriş yap, alışveriş listesini birlikte tutun.": "Sign in with one tap and keep the shopping list together.", "Google ile devam et": "Continue with Google", "· sadece görüntüleme": "· view only", "Ad, üyeler ve davet": "Name, members and invites", "Üyeler ve davet": "Members and invites", "Düzenle ya da sil": "Edit or delete", "Pzt": "Mon", "Sal": "Tue", "Çar": "Wed", "Per": "Thu", "Cum": "Fri", "Cmt": "Sat", "Paz": "Sun", "Tamamlandı ✓": "Completed ✓", "Başlıksız": "Untitled", "Tamamlandı": "Completed", "Bir güne dokun, görev ekle.": "Tap a day to add a task.", "Görev ekle": "Add task", "Bu güne görev ekle": "Add a task to this day", "Gün": "Day", "Hafta": "Week", "Ay": "Month", "Yıl": "Year", "Önceki": "Previous", "Sonraki": "Next", "Kimin takvimine": "Whose calendar", "Sadece ben": "Only me", "Gün görünümünde aç": "Open in day view", "Yeni görev, plan, not…": "New task, plan, note…", "Saat": "Time", "Görev": "Task", "Yapılacaklar listesi": "To-do list", "Ekle": "Add", "Önce bir başlık yaz": "Write a title first", "Eklendi:": "Added:", "İyi geceler": "Good night", "Günaydın": "Good morning", "İyi günler": "Good afternoon", "İyi akşamlar": "Good evening", "görev bitti": "tasks done", "⏰ Geciken": "⏰ Overdue", "📅 Bugün": "📅 Today", "Bugüne görev ekle": "Add a task for today", "🔥 Alışkanlıklar": "🔥 Habits", "Alışkanlık": "Habit", "· seri": "· streak", "📌 Sana atananlar": "📌 Assigned to you", "Sabitli notlar": "Pinned notes", "Notlarda ara": "Search notes", "Yeni not": "New note", "Not": "Note", "klasör": "folder", "Yazı": "Text", "Liste": "List", "Çizim": "Drawing", "Ses kaydı": "Voice note", "Sesle yaz": "Dictate", "Fotoğraftan yazı": "Text from photo", "Şablondan başla": "Start from a template", "Ortak alan oluştur ve davet et": "Create a shared space and invite", "Bu alanda sadece görüntüleme yetkin var": "You can only view in this space", "Sabitlemeyi kaldır": "Unpin", "Sabitle": "Pin", "Ortak alana paylaş": "Share to a shared space", "Klasöre taşı": "Move to folder", "Klasörsüz": "No folder", "Ana ekrana widget olarak ekle": "Add to home screen as a widget", "Kilidi kaldır": "Remove lock", "Notu kilitle": "Lock note", "Hatırlatıcı": "Reminder", "Çöp kutusuna taşı": "Move to trash", "Not silindi": "Note deleted", "Otomatik (telefona uyar)": "Automatic (follows phone)", "Açık": "On", "Koyu": "Dark", "Bildirimleri aç": "Turn on notifications", "PIN’i değiştir": "Change PIN", "Kilit PIN’i belirle": "Set a lock PIN", "Kapalı": "Off", "Parmak izi ile aç": "Unlock with fingerprint", "Çıkış yap": "Sign out", "diğer": "other", "Ana ekrana yükle": "Install on home screen", "Safari’de Paylaş → “Ana Ekrana Ekle” ile uygulama gibi kurabilirsin.": "In Safari, tap Share → “Add to Home Screen” to install it like an app.", "Chrome menüsünden “Ana ekrana ekle / Uygulamayı yükle” ile kurabilirsin.": "Install it from the Chrome menu with “Add to Home screen / Install app”.", "Ayarlar": "Settings", "Görünüm": "Appearance", "Renk teması": "Color theme", "Bildirimler": "Notifications", "Bulut eşitleme": "Cloud sync", "Not kilidi": "Note lock", "Google Takvim": "Google Calendar", "Hatırlatıcıları Google Takvime de ekle": "Also add reminders to Google Calendar", "Açıkken her hatırlatıcıda takvim dolu açılır, Kaydet’e basarsın. Tek tek eklemek için hatırlatıcı ekranındaki düğmeyi kullan.": "When on, every reminder opens a filled-in calendar event and you tap Save. To add them one by one, use the button on the reminder screen.", "Hesap ve ortak alanlar": "Account and shared spaces", "Uygulama": "App", "Tarayıcı:": "Browser:", "Kişisel notların bu cihazda saklanır. Ortak alan notları bulutta durur, her cihazdan açılır.": "Your personal notes are stored on this device. Shared space notes live in the cloud and open on any device.", "Kontrol ediliyor…": "Checking…", "Bu telefon kapalıyken bildirime kayıtlı ✓": "This phone is registered for notifications while closed ✓", "Kayıt olmadı:": "Registration failed:", "Bildirimler açıldı": "Notifications turned on", "Bildirim izni verilmedi": "Notification permission was not granted", "Hatırlatıcılar Google Takvime de eklenecek": "Reminders will also be added to Google Calendar", "Google Takvim kapatıldı": "Google Calendar turned off", "Notların, listelerin ve ailenle ortak alanların. Hepsi tek yerde, hesabına bağlı.": "Your notes, lists and spaces shared with family. All in one place, tied to your account.", "Liste, yazı, çizim ve sesle not": "Lists, text, drawings and voice notes", "Ailenle, arkadaşlarınla ortak listeler": "Lists shared with family and friends", "Hatırlatıcı ve Google Takvim": "Reminders and Google Calendar", "Notlarını sadece giriş yaptığın hesapta görürsün. Çıkış yapınca bu cihazda kimse göremez.": "You only see your notes in the account you sign in with. After you sign out, nobody on this device can see them.", "Tamam": "OK", "4 ile 6 haneli bir sayı gir": "Enter a 4 to 6 digit number", "Kilit PIN’i": "Lock PIN", "4-6 haneli bir PIN seç. Kilitli notları açmak için kullanacaksın.": "Choose a 4-6 digit PIN. You will use it to open locked notes.", "PIN’i tekrar gir": "Enter the PIN again", "Aynı PIN’i bir kez daha yaz.": "Type the same PIN once more.", "PIN’ler aynı değil, tekrar dene": "PINs do not match, try again", "PIN kaydedildi": "PIN saved", "Bu cihazda parmak izi kullanılamıyor": "Fingerprint is not available on this device", "Parmak izi ile açma hazır": "Fingerprint unlock is ready", "Parmak izi ayarlanamadı": "Fingerprint could not be set up", "Açmak için PIN’ini gir.": "Enter your PIN to open.", "PIN yanlış": "Wrong PIN", "Kilit kaldırıldı": "Lock removed", "Not kilitlendi": "Note locked", "Yazı okunuyor… ilk seferde biraz sürebilir": "Reading text… the first time may take a moment", "Resimde okunabilir yazı bulunamadı": "No readable text found in the image", "Yazı eklendi, düzenleyebilirsin": "Text added, you can edit it", "Yazı okunamadı. İnternet bağlantını kontrol et.": "Could not read the text. Check your internet connection.", "Alışveriş listesi": "Shopping list", "Yumurta": "Eggs", "Sebze": "Vegetables", "Yapılacaklar": "To-do", "Bugün yapılacaklar": "To do today", "Haftalık plan": "Weekly plan", "Bu hafta": "This week", "Pazartesi": "Monday", "Salı": "Tuesday", "Çarşamba": "Wednesday", "Perşembe": "Thursday", "Cuma": "Friday", "Hafta sonu": "Weekend", "Toplantı notu": "Meeting note", "Toplantı": "Meeting", "Tarih:": "Date:", "Katılanlar:": "Attendees:", "Gündem:": "Agenda:", "Konuşulanlar:": "Discussed:", "Kararlar:": "Decisions:", "Görev (@kişi)": "Task (@person)", "Ders notu": "Class notes", "Ders:": "Class:", "Konu:": "Topic:", "Önemli noktalar:": "Key points:", "Tekrar et": "Review", "Soru çöz": "Practice questions", "Sorular:": "Questions:", "Seyahat çantası": "Travel packing", "Çanta listesi": "Packing list", "Kimlik / pasaport": "ID / passport", "Şarj aleti": "Charger", "Kıyafet": "Clothes", "Diş fırçası": "Toothbrush", "İlaçlar": "Medicines", "Kulaklık": "Headphones", "Tarif": "Recipe", "Tarif:": "Recipe:", "Kaç kişilik:  · Süre:": "Serves:  · Time:", "Malzemeler:": "Ingredients:", "Yapılışı:\n1.": "Method:\n1.", "Hedef takibi": "Goal tracking", "Hedefim": "My goal", "Neden önemli:": "Why it matters:", "1. adım": "Step 1", "2. adım": "Step 2", "3. adım": "Step 3", "Son tarih:": "Deadline:", "Şablonlar": "Templates", "Ana ekrana ekleniyor…": "Adding to home screen…", "İleri": "Next", "Anladım": "Got it", "Yazı, liste, çizim ya da sesle not için buraya dokun.": "Tap here for text, a list, a drawing or a voice note.", "Notların": "Your notes", "Açmak için dokun. Basılı tutunca sabitle, renk ver, taşı ya da sil.": "Tap to open. Press and hold to pin, color, move or delete.", "Birlikte kullan": "Use together", "Google ile giriş yap, ailenle ya da arkadaşlarınla aynı listeyi kullan.": "Sign in with Google and use the same list with family or friends.", "Menü": "Menu", "Klasörler, hatırlatıcılar, çöp kutusu ve ortak alanlar burada.": "Folders, reminders, trash and shared spaces are here.", "Yazmayı bitirince buraya bas. Not kendiliğinden kaydedilir.": "Tap here when you finish writing. The note saves itself.", "Zamanı seç, istersen Google Takvime de ekle.": "Pick a time, and add it to Google Calendar if you like.", "Paylaş": "Share", "Notu ailene ya da grubuna gönder.": "Send the note to your family or group.", "Alttan liste, çizim, resim ve sesle yazma ekleyebilirsin.": "From the bottom bar you can add a list, drawing, image or dictation.", "Klasör": "Folder", "Sadece görüntüleme": "View only", "Ortak alanda": "In shared space", "Geri": "Back", "Diğer": "More", "Başlık": "Title", "Metin": "Text", "Dikte": "Dictate", "+ etiket ekle": "+ add tag", "Yeni etiket": "New tag", "Not rengi": "Note color", "Fotoğraftan yazı ekle": "Add text from photo", "Bloğu silmek için tekrar bas": "Tap again to delete the block", "Görevi ata": "Assign task", "Yukarı": "Up", "Aşağı": "Down", "Bloğu sil": "Delete block", "Yazmaya başla…": "Start writing…", "Madde (@isim ile ata)": "Item (assign with @name)", "Madde": "Item", "Yazıya dökülen metin burada görünür, düzenleyebilirsin.": "The transcribed text appears here and you can edit it.", "· ses dosyası bu cihazda yok": "· audio file is not on this device", "Atandı:": "Assigned:", "Atamayı kaldır": "Remove assignment", "Görevi kime atayalım?": "Who should this task go to?", "Kalem": "Pen", "Fırça": "Brush", "Fosforlu": "Highlighter", "Silgi": "Eraser", "Kalınlık": "Thickness", "Opaklık": "Opacity", "Özel renk": "Custom color", "Geri al": "Undo", "Yinele": "Redo", "Temizle": "Clear", "Sadece kalem: parmakla kaydırılır": "Pen only: finger scrolls", "Sadece kalem": "Pen only", "Tam ekran": "Full screen", "Alanı uzat": "Extend canvas", "Tümünü silmek için tekrar bas. Geri al ile dönebilirsin.": "Tap again to clear all. You can bring it back with Undo.", "Sadece kalem: parmakla sayfa kayar, kalemle çizilir": "Pen only: finger scrolls the page, the pen draws", "Parmakla da çizilebilir": "Finger drawing is on", "Dinliyor…": "Listening…", "Mikrofon izni verilmedi. Klavyeyle devam edebilirsin.": "Microphone permission was not granted. You can continue with the keyboard.", "Dikte başlatılamadı.": "Dictation could not start.", "Mikrofon izni verilmedi.": "Microphone permission was not granted.", "Dikte durdu:": "Dictation stopped:", "Bu tarayıcı yazıya dökmeyi desteklemiyor. Chrome veya Edge dene.": "This browser does not support transcription. Try Chrome or Edge.", "Ses kaydı ortak alanlarda henüz yok. Dikte ile konuşarak yazabilirsin.": "Voice recording is not available in shared spaces yet. You can write by speaking with Dictation.", "Ses kaydı için mikrofon açılamadı. Bu önizleme mikrofonu kapatıyor olabilir: uygulamayı dosya olarak tarayıcıda açınca çalışır. Yazıya dökme için Dikte’yi kullan.": "The microphone could not be opened for recording. This preview may be blocking it: it works when you open the app in the browser. Use Dictation for transcription.", "(sen)": "(you)", "Giriş tamamlanamadı:": "Sign-in could not complete:", "Ortak alan": "Shared space", "Biri": "Someone", "görevi tamamladı": "completed a task", "sana görev atadı": "assigned you a task", "tamamladı": "completed", "takvime ekledi": "added to the calendar", "not ekledi": "added a note", "Bu not başka biri tarafından silindi": "This note was deleted by someone else", "Paylaşılıyor…": "Sharing…", "Bu alanda düzenleme yetkin yok": "You do not have edit permission in this space", "Kaydedilemedi:": "Could not save:", "Silinemedi:": "Could not delete:", "Giriş yapınca notların buluta eşitlenir.": "Sign in and your notes sync to the cloud.", "Bulut henüz açılmadı (Firebase kuralları yayınlanmalı). Notlar şimdilik bu cihazda.": "The cloud is not open yet (Firebase rules must be published). Notes stay on this device for now.", "Bağlanıyor…": "Connecting…", "Açık · tüm cihazlarında aynı notlar": "On · the same notes on all your devices", "· son eşitleme": "· last sync", "Giriş yapılamadı:": "Could not sign in:", "Bağlantı kurulamadı, internetini kontrol et": "Could not connect, check your internet", "Ortak alanlar için uygulamayı kendi adresinden aç": "Open the app from its own address to use shared spaces", "Ortak alanlara bağlanılamadı. İnterneti kontrol edip sayfayı yenile.": "Could not connect to shared spaces. Check the internet and reload the page.", "Giriş yapınca ailen ya da grubunla ortak not alanı açabilirsin.": "Sign in to open a shared note space with your family or group.", "Etiket": "Tag", "klasörsüz": "without a folder", "Ad": "Name", "Kaydet": "Save", "Emin misin?": "Are you sure?", "silinsin": "will be deleted", "Kaydedildi": "Saved", "Üyeler": "Members", "Alandan ayrıl": "Leave space", "Emin misin? Alandan ayrıl": "Are you sure? Leave the space", "Olmadı:": "Failed:", "Alandan ayrıldın": "You left the space", "Alanın adı": "Space name", "Ortak alanı sil": "Delete shared space", "Silince alandaki tüm notlar herkes için silinir.": "Deleting it removes all notes in the space for everyone.", "Emin misin? Alan ve notları silinsin": "Are you sure? The space and its notes will be deleted", "Ortak alan silindi": "Shared space deleted", "Alan adı kaydedildi": "Space name saved", "Ev": "Home", "Aile": "Family", "Arkadaşlar": "Friends", "Tatil planı": "Holiday plan", "İş": "Work", "Yeni ortak alan": "New shared space", "Ailenle, arkadaşlarınla ya da ekibinle birlikte not ve liste tutacağınız alan. Sonraki adımda kişileri davet edeceksin.": "A space where you keep notes and lists together with family, friends or your team. You will invite people in the next step.", "Oluştur": "Create", "Alan adı (ör. Ev, Tatil planı)": "Space name (e.g. Home, Holiday plan)", "Alan oluşturulamadı:": "Could not create the space:", "Davet mesajı kopyalandı. WhatsApp’a yapıştırıp gönder.": "Invite message copied. Paste it into WhatsApp and send.", "Sahip": "Owner", "Düzenler": "Can edit", "Görür": "Can view", "Alanın adı (değiştirmek için dokun)": "Space name (tap to change)", "Alan adı": "Space name", "Yetki": "Permission", "Çıkar": "Remove", "E-posta ile davet et": "Invite by email", "Kişi bu e-postayla Google hesabına giriş yapınca alan onda da görünür. Sonra davet mesajını WhatsApp’tan gönder.": "When the person signs in to Google with this email, the space appears for them too. Then send the invite message on WhatsApp.", "ornek@gmail.com": "name@gmail.com", "Davet mesajını paylaş": "Share invite message", "Emin misin? Alan ve içindeki tüm notlar silinir": "Are you sure? The space and all its notes will be deleted", "Geçerli bir e-posta yaz": "Enter a valid email", "Bu kişi zaten üye": "This person is already a member", "Bir alana en fazla 20 kişi eklenebilir": "A space can have at most 20 people", "eklendi": "added", "Eklenemedi:": "Could not add:", "(kopyalanamadı)": "(could not copy)", "Notu paylaş": "Share note", "Paylaşmak için önce giriş yapmalısın.": "You need to sign in to share.", "Bir ortak alana gönder": "Send to a shared space", "Ya da yeni biriyle paylaş": "Or share with someone new", "Kiminle paylaşmak istiyorsun?": "Who do you want to share with?", "Yeni bir ortak alan açılır, not oraya kopyalanır ve kişi eklenir. Sonra davet mesajını WhatsApp’tan gönderirsin.": "A new shared space opens, the note is copied there and the person is added. Then you send the invite message on WhatsApp.", "Alan adı (ör. Ev, KPSS grubu)": "Space name (e.g. Home, Study group)", "Kişinin Gmail adresi": "Their Gmail address", "Paylaşılamadı:": "Could not share:", "Çöp kutusuna taşındı. 30 gün içinde geri getirebilirsin.": "Moved to trash. You can restore it within 30 days.", "Not geri getirildi": "Note restored", "Geri getir": "Restore", "Kalıcı olarak sil": "Delete permanently", "Emin misin? Geri alınamaz": "Are you sure? This cannot be undone", "Giriş yapılmamış": "Not signed in", "Telefonda Noteberry bildirim izni kapalı": "Noteberry notification permission is off on the phone", "Ayar eksik": "Setup missing", "Bu tarayıcı desteklemiyor": "This browser does not support it", "Bildirim izni yok": "No notification permission", "Güvenli bağlantı yok": "No secure connection", "Cihaz anahtarı alınamadı": "Could not get the device key", "Yarın": "Tomorrow", "Dün": "Yesterday", "Tekrar yok": "No repeat", "Her gün": "Every day", "Her hafta": "Every week", "Her ay": "Every month", "her gün": "every day", "her hafta": "every week", "her ay": "every month", "Tarih ya da hatırlatıcı ekle": "Add a date or reminder", "1 saat sonra": "In 1 hour", "Bu akşam 20:00": "This evening 20:00", "Yarın 09:00": "Tomorrow 09:00", "Hafta sonu 10:00": "Weekend 10:00", "Şu an:": "Now:", "Kurduğun hatırlatıcı Google Takvime de eklenir (Ayarlar’dan kapatabilirsin).": "Reminders you set are also added to Google Calendar (you can turn this off in Settings).", "Kur ve Google Takvime de ekle": "Set and add to Google Calendar", "Hatırlatıcıyı kaldır": "Remove reminder", "Tekrar": "Repeat", "Ya da tarih ve saat seç": "Or pick a date and time", "Kur": "Set", "Hatırlatıcı bu cihazda çalışır. Bildirim için uygulamanın açık ya da arka planda olması gerekir.": "Reminders run on this device. For notifications the app must be open or in the background.", "Hatırlatıcı:": "Reminder:", "Google Takvim açıldı, Kaydet’e basman yeterli": "Google Calendar opened, just tap Save", "Zamanı geldi": "It’s time", "yorum yaptı": "commented", "Yorumlar": "Comments", "Yorum yaz…": "Write a comment…", "Gönder": "Send", "Gönderilemedi:": "Could not send:", "ekleniyor…": "adding…", "PDF ·": "PDF ·", "· açmak için dokun": "· tap to open", "· dosya bulunamadı": "· file not found", "Okul": "School", "Notlar": "Notes", "Boş": "Empty", "Geç": "Skip", "Tekrar dene": "Try again", "Bağlanılamadı. İnternetini kontrol edip tekrar dene.": "Could not connect. Check your internet and try again.", "Bu gün için görev yok.": "No tasks for this day.", "Bugün için görev yok.": "No tasks for today.", "Bildirim kaydını kontrol et": "Check notification registration", "Uygulama kapalıyken bildirimi kontrol et": "Check notifications while the app is closed", "Uygulama olarak yüklü.": "Installed as an app.", "Bu tarayıcı bildirim desteklemiyor.": "This browser does not support notifications.", "Açık: bildirimler doğrudan Noteberry uygulamasına gelir (uygulama kapalıyken de).": "On: notifications come straight to the Noteberry app (even when it is closed).", "Açık: yeni ortak notlar, yorumlar ve hatırlatıcılar için bildirim gelir.": "On: you get notifications for new shared notes, comments and reminders.", "Bildirim izni kapalı. Telefonun": "Notification permission is off. Turn it on in your phone’s ", "Noteberry'nin bildirim izni kapalı. Telefonun": "Noteberry’s notification permission is off. Turn it on in your phone’s ", "Ayarlar → Uygulamalar → Noteberry → Bildirimler": "Settings → Apps → Noteberry → Notifications", "bölümünden aç, sonra uygulamayı kapatıp yeniden aç.": ", then close and reopen the app.", "bölümünden aç, sonra Noteberry'yi kapatıp yeniden aç.": ", then close and reopen Noteberry.", "Dil": "Language", "Arşiv": "Archive", "Arşivle": "Archive", "Arşivden çıkar": "Unarchive", "Arşivden çıkarıldı": "Unarchived", "Arşivlendi. Menü → Arşiv bölümünden geri alabilirsin.": "Archived. You can bring it back from Menu → Archive.", "Arşiv boş. Bir nota uzun basıp “Arşivle” dersen burada saklanır.": "Archive is empty. Long-press a note and choose “Archive” to keep it here.", "Sırala": "Sort", "Elle (sürükle-bırak)": "Manual (drag & drop)", "Son düzenlenen": "Last edited", "En yeni": "Newest", "En eski": "Oldest", "Ada göre (A–Z)": "Title (A–Z)", "Renge göre": "By color", "Gül": "Rose", "Zeytin": "Olive", "Okyanus": "Ocean", "Grafit": "Graphite", "Tablo": "Table", "Akordiyon": "Toggle", "Kod": "Code", "Not bağla": "Link note", "Bloklar": "Blocks", "Şablon olarak kaydet": "Save as template", "Benim şablonlarım": "My templates", "Hazır şablonlar": "Built-in templates", "Şablon kaydedildi": "Template saved", "Şablon silindi": "Template deleted", "Sürüm geçmişi": "Version history", "Henüz kayıtlı sürüm yok. Notu düzenledikçe eski sürümler burada birikir.": "No saved versions yet. As you edit, previous versions are saved here.", "Bu sürüme dön": "Restore version", "Önceki sürüme dönüldü": "Restored to previous version", "Konum hatırlatıcısı": "Location reminder", "Mevcut konumumu kullan": "Use current location", "Yer adı (ör. Market, Ev)": "Place name (e.g. Market, Home)", "Konum hatırlatıcısı kuruldu": "Location reminder set", "Konum hatırlatıcısı kaldırıldı": "Location reminder removed", "Konum alınamadı": "Could not get location", "yakınındasın": "is nearby", "Bağlantılı notlar": "Linked notes", "Bu nota bağlananlar": "Backlinks", "Başlık…": "Heading…", "Detaylar…": "Details…", "Satır +": "Row +", "Sütun +": "Col +", "Satır −": "Row −", "Sütun −": "Col −", "Kopyala": "Copy", "Kopyalandı": "Copied", "Odaklan": "Focus", "Özet": "Summary", "Odak Modu": "Focus Mode", "Başlat": "Start", "Duraklat": "Pause", "Devam": "Resume", "Sıfırla": "Reset", "Mola": "Break", "Odak süresi tamamlandı!": "Focus session complete!", "Alışkanlık istatistikleri": "Habit stats", "Mevcut seri": "Current streak", "En uzun seri": "Best streak", "Son 35 gün": "Last 35 days", "Seriyi dondur": "Freeze streak", "Bugün donduruldu": "Frozen today", "Seri dondurma aktif ❄️": "Streak freeze active ❄️", "Bu ay dondurma hakkın doldu (2/2)": "Monthly freeze limit reached (2/2)", "Notu düzenle": "Edit note", "Özet Raporu": "Summary Report", "Bu Hafta": "This Week", "Bu Ay": "This Month", "Tamamlanan görev": "Tasks completed", "Odaklanma": "Focus time", "Düzenlenen not": "Notes edited", "Özeti paylaş": "Share summary", "Takvim eşitle (.ics)": "Sync calendar (.ics)", "Takvim içe aktar (.ics)": "Import calendar (.ics)", "Takvimi dışa aktar (.ics)": "Export calendar (.ics)", "Harici etkinlikleri temizle": "Clear imported events", "etkinlik içe aktarıldı": "events imported", "Çöp kutusunu boşalt": "Empty trash", "Çöp kutusu boşaltıldı": "Trash emptied", "Blok ekle": "Add block", "Kısa not, tablo, akordiyon veya kod bloğu": "Table, collapsible section, code block or note link"};
 const APP_NAME='Noteberry'; // uygulama adı tek yerde: T() içindeki her 'Noteberry' bununla değişir
 const T0=s=>{if(!EN)return s;const k=String(s).trim(),v=EN_D[k];if(v==null)return s;const i=s.indexOf(k);return s.slice(0,i)+v+s.slice(i+k.length)};
 const T=s=>{const r=T0(s);return APP_NAME==='Noteberry'?r:String(r).replace(/Noteberry/g,APP_NAME)};
@@ -493,10 +770,22 @@ const P={
  check:'<path d="m5 12 4 4 10-10"/>',
  arch:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',sort:'<path d="M7 4v16M4 17l3 3 3-3M13 6h8M13 12h6M13 18h4"/>',
  full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
- clear:'<path d="M6 6l12 12M18 6 6 18"/>',palette:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/><circle cx="16" cy="10" r="1.2" fill="currentColor"/>'
+ clear:'<path d="M6 6l12 12M18 6 6 18"/>',palette:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/><circle cx="16" cy="10" r="1.2" fill="currentColor"/>',
+ link:'<path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.5-1.5"/>',
+ table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/>',
+ chev:'<path d="m9 6 6 6-6 6"/>',
+ code:'<path d="m8 9-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/>',
+ hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+ loc:'<path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',
+ play:'<polygon points="7 5 19 12 7 19 7 5" fill="currentColor" stroke="none"/>',
+ pause:'<rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/>',
+ chart:'<path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/>',
+ snow:'<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/>',
+ copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+ blocks:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>'
 };
 const I=(n)=>`<svg class="i" viewBox="0 0 24 24">${P[n]}</svg>`;
-const FCOL=['#e4572e','#2a9d8f','#3a6ea5','#e9b44c','#8e5bd8','#d6457a','#5b7c3a','#6b6d73'];
+const FCOL=['#e4572e','#2a9d8f','#3a6ea5','#e9b44c','#8e5bd8','#d6457a','#5b7c3a','#6b6d73','#ff6b4a','#10b981','#3b82f6','#ec4899','#f59e0b','#06b6d4','#6366f1','#84cc16'];
 const GLOGO='<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 const NCOL=[['',T('Yok')],['y',T('Sarı')],['o',T('Turuncu')],['g',T('Yeşil')],['b',T('Mavi')],['p',T('Pembe')],['v',T('Mor')]];
 const rcol=()=>{const k=Object.keys(PAL).filter(x=>x!=='n');return k[Math.random()*k.length|0]};
@@ -540,8 +829,8 @@ let V={f:'all',q:'',edit:false};
 const note=id=>S.notes.find(n=>n.id===id)||allShared().find(n=>n.id===id);
 const folder=id=>S.folders.find(f=>f.id===id);
 const tag=id=>S.tags.find(t=>t.id===id);
-const plain=n=>n.blocks.map(b=>b.type==='text'?b.text:b.type==='check'?b.items.map(i=>i.t).join('\n'):b.type==='audio'?(b.transcript||''):b.type==='file'?b.name:'').join('\n').trim();
-const isEmpty=n=>!n.title.trim()&&!plain(n)&&!n.blocks.some(b=>(b.type==='draw'&&b.strokes.length)||b.type==='audio');
+const plain=n=>n.blocks.map(b=>b.type==='text'?b.text:b.type==='check'?b.items.map(i=>i.t).join('\n'):b.type==='audio'?(b.transcript||''):b.type==='file'?b.name:b.type==='toggle'?((b.title||'')+'\n'+(b.body||'')):b.type==='code'?(b.code||''):b.type==='table'?(b.rows||[]).map(r=>r.join(' · ')).join('\n'):'').join('\n').trim();
+const isEmpty=n=>!n.title.trim()&&!plain(n)&&!n.blocks.some(b=>(b.type==='draw'&&b.strokes.length)||b.type==='audio'||b.type==='table'||b.type==='toggle'||b.type==='code');
 const ago=t=>{const d=(Date.now()-t)/1000;if(d<60)return T('az önce');if(d<3600)return Math.floor(d/60)+(EN?' min ago':' dk önce');if(d<86400)return Math.floor(d/3600)+(EN?' h ago':' sa önce');if(d<172800)return T('dün');return new Date(t).toLocaleDateString(LOC,{day:'numeric',month:'short'})};
 const fmtDur=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const inkOf=c=>c==='auto'?getComputedStyle(document.body).color:c;
@@ -549,23 +838,27 @@ const inkOf=c=>c==='auto'?getComputedStyle(document.body).color:c;
 /* ---------- sidebar ---------- */
 function renderSide(){
  const cnt=fn=>live().filter(fn).length;
- const nrem=Object.entries(S.rem||{}).filter(([id,r])=>!r.done&&note(id)&&!note(id).deletedAt).length,nmine=mine().length,ntr=trashed().length;
- const item=(key,icon,label,n)=>`<button class="nav ${V.f===key?'on':''}" data-f="${key}">${icon}<span>${esc(label)}</span><span class="n">${n}</span></button>`;
- const fl=S.folders.map(f=>V.edit?`<div class="edrow"><button class="dot" style="background:${f.color}" data-cyc="f:${f.id}" aria-label="${T('Renk değiştir')}"></button><input value="${esc(f.name)}" data-ren="f:${f.id}"><button class="ib" data-del="f:${f.id}" aria-label="${T('Sil')}">${I('trash')}</button></div>`:item('f:'+f.id,`<span class="dot" style="background:${f.color}"></span>`,f.name,cnt(n=>n.folderId===f.id))).join('');
+ const nrem=Object.entries(S.rem||{}).filter(([id,r])=>!r.done&&note(id)&&!note(id).deletedAt).length,ntr=trashed().length;
+ const todCnt=calEvents(+d0(Date.now()),+d0(Date.now())+DAY).filter(e=>!e.ok).length;
+ const calCnt=calEvents(+d0(Date.now()),Date.now()+7*DAY).length;
+ const tile=(key,icon,label,n)=>`<button class="mtile ${V.f===key?'on':''}" data-f="${key}"><div class="mtop"><span class="mico">${icon}</span><span class="mcnt">${n}</span></div><span class="mlbl">${esc(label)}</span></button>`;
+ const item=(key,icon,label,n)=>`<button class="nav ${V.f===key?'on':''}" data-f="${key}"><span class="nico">${icon}</span><span>${esc(label)}</span><span class="n">${n}</span></button>`;
+ const fl=S.folders.map(f=>V.edit?`<div class="edrow"><button class="dot" style="background:${f.color}" data-cyc="f:${f.id}" aria-label="${T('Renk değiştir')}"></button><input value="${esc(f.name)}" data-ren="f:${f.id}"><button class="ib" data-del="f:${f.id}" aria-label="${T('Sil')}">${I('trash')}</button></div>`:item('f:'+f.id,`<span style="font-size:15px">${esc(f.icon||'📓')}</span>`,f.name,cnt(n=>n.folderId===f.id))).join('');
  const tl=S.tags.map(t=>V.edit?`<div class="edrow"><button class="dot" style="background:${t.color};border-radius:50%" data-cyc="t:${t.id}" aria-label="${T('Renk değiştir')}"></button><input value="${esc(t.name)}" data-ren="t:${t.id}"><button class="ib" data-del="t:${t.id}" aria-label="${T('Sil')}">${I('trash')}</button></div>`:item('t:'+t.id,`<span class="hash">#</span>`,t.name,cnt(n=>n.tagIds.includes(t.id)))).join('');
- const th=ls.get('theme')||'auto';
- $('#side').innerHTML=`<div class="brand"><b></b>Noteberry</div>
-  ${item('today',I('bell'),T('Bugün'),calEvents(+d0(Date.now()),+d0(Date.now())+DAY).filter(e=>!e.ok).length)}${item('all',I('all'),T('Tüm notlar'),live().length)}${item('cal',I('cal'),T('Takvim'),calEvents(+d0(Date.now()),Date.now()+7*DAY).length)}${item('pinned',I('pin'),T('Sabitlenenler'),cnt(n=>n.pinned))}${item('rem',I('bell'),T('Hatırlatıcılar'),nrem)}${me?item('mine',I('check'),T('Bana atananlar'),nmine):''}${item('arch',I('arch'),T('Arşiv'),arch().length)}${item('trash',I('trash'),T('Çöp kutusu'),ntr)}
-  <div class="navh">${T('Klasörler')}<button data-edit>${V.edit?T('Bitti'):T('Düzenle')}</button></div>${fl}
-  <form class="addf" data-add="f"><input placeholder="${T('+ Yeni klasör')}" aria-label="${T('Yeni klasör adı')}"></form>
-  ${S.tags.length?`<div class="navh">${T('Etiketler')}</div>${tl}`:''}
-  <form class="addf" data-add="t"><input placeholder="${T('+ Yeni etiket')}" aria-label="${T('Yeni etiket adı')}"></form>
-  <div class="navh">${T('Ortak alanlar')}</div>${me?SH.spaces.map(sp=>item('s:'+sp.id,I('users'),sp.name,liveSp(sp.id).length)).join('')+`<form class="addf" data-add="s"><input placeholder="${T('+ Yeni ortak alan')}" aria-label="${T('Yeni ortak alan adı')}"></form>`:''}${sharedHint()}
+ $('#side').innerHTML=`<div class="mhead"><b></b><div class="mt"><strong>Noteberry</strong><small>${EN?pl(live().length,'note','notes'):live().length+' not'} · ${S.folders.length} ${EN?'notebooks':'defter'} · ${EN?pl(todCnt,'task','tasks'):todCnt+' görev'}</small></div></div>
+  <div class="mtiles">${tile('today',I('bell'),T('Bugün'),todCnt)}${tile('all',I('all'),T('Tüm notlar'),live().length)}${tile('books',I('folder'),EN?'Notebooks':'Defterler',S.folders.length)}${tile('cal',I('cal'),T('Takvim'),calCnt)}</div>
+  <div class="navgrp">${item('pinned',I('pin'),T('Sabitlenenler'),cnt(n=>n.pinned))}${item('rem',I('bell'),T('Hatırlatıcılar'),nrem)}<button class="nav" data-msum="1"><span class="nico">${I('chart')}</span><span>${T('Özet Raporu')}</span><span class="n">›</span></button>${item('arch',I('arch'),T('Arşiv'),arch().length)}${item('trash',I('trash'),T('Çöp kutusu'),ntr)}</div>
+  <div class="navh">${EN?'Notebooks':'Defterlerim'}<button data-edit>${V.edit?T('Bitti'):T('Düzenle')}</button></div>
+  <div class="navgrp">${fl}<button class="nav" data-newbook="1"><span class="nico">${I('plus')}</span><span>${EN?'New notebook':'Yeni defter oluştur'}</span></button></div>
+  <div class="navh">${T('Etiketler')}</div>
+  <div class="navgrp">${tl}<form class="addf" data-add="t"><input placeholder="${T('+ Yeni etiket')}" aria-label="${T('Yeni etiket adı')}"></form></div>
   `;
 }
 $('#side').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if('signin'in b.dataset)return signIn();
+ if(b.dataset.msum){closeDrawer();closeSheet();return summarySheet()}
+ if(b.dataset.newbook){closeDrawer();closeSheet();return newBookSheet()}
  if(b.dataset.f){V.f=b.dataset.f;closeDrawer();renderAll();$('#main').scrollTo({top:0})}
  else if('edit'in b.dataset){V.edit=!V.edit;renderSide();}
  else if(b.dataset.th){applyTheme(b.dataset.th);renderSide();}
@@ -585,6 +878,45 @@ function applyTheme(t){ls.set('theme',t);if(t==='auto')document.documentElement.
  let m=document.querySelector('meta[name=color-scheme]');if(!m){m=document.createElement('meta');m.name='color-scheme';document.head.appendChild(m)}m.content='light dark'}
 const PALS=[['kum',T('Kum'),'#ee8f72','#f4b87a'],['nane',T('Nane'),'#43ab8b','#5bb8d6'],['lavanta',T('Lavanta'),'#8a70d6','#d27ab8'],['gok',T('Gök'),'#4f88d8','#7d70e0'],['seftali',T('Şeftali'),'#e07a8f','#f0a070'],['gul',T('Gül'),'#d9718f','#b77ad6'],['zeytin',T('Zeytin'),'#7f9a5a','#c4a35a'],['okyanus',T('Okyanus'),'#2f9fb0','#4f7fd8'],['grafit',T('Grafit'),'#6b7a99','#9a8fb8']];
 function applyPal(k){ls.set('pal',k);if(k==='kum')document.documentElement.removeAttribute('data-pal');else document.documentElement.dataset.pal=k}
+const ACCS=[['',EN?'Default':'Varsayılan','var(--grad)'],['mercan',EN?'Coral':'Mercan','#ff6b4a'],['zumrut',EN?'Emerald':'Zümrüt','#10b981'],['safir',EN?'Sapphire':'Safir','#3b82f6'],['mor',EN?'Violet':'Mor','#8b5cf6'],['altin',EN?'Amber':'Altın','#f59e0b'],['pembe',EN?'Pink':'Pembe','#ec4899']];
+function applyAcc(k){ls.set('accpal',k);if(!k)document.documentElement.removeAttribute('data-acc');else document.documentElement.dataset.acc=k}
+function applyBdr(k){ls.set('bdr',k);if(!k||k==='soft')document.documentElement.removeAttribute('data-bdr');else document.documentElement.dataset.bdr=k}
+const NB_EMOS=['📓','📐','📖','🧪','💼','🏠','✈️','💡','🎨','🎵','🏋️','🌱'];
+function newBookSheet(){
+ S.nbCats=S.nbCats||[];
+ let ic='📓',col=FCOL[S.folders.length%FCOL.length],cat='';
+ const drawCats=()=>{const box=$('#nbcats');if(!box)return;box.innerHTML=S.nbCats.map(c=>`<button type="button" data-nbcat="${esc(c)}" class="${cat===c?'on':''}">${esc(c)}</button>`).join('')};
+ sheet(`<h4>${EN?'New Notebook':'Yeni Defter Oluştur'}</h4>
+  <form class="shf" id="nbf"><input id="nbname" placeholder="${EN?'Notebook name':'Defter adı'}" maxlength="40" autocomplete="off" required>
+   <div class="hint">${EN?'Category (optional — add your own)':'Kategori (isteğe bağlı — kendi kategorini ekle)'}</div>
+   <div class="nbcat-row" id="nbcats"></div>
+   <div class="nbcat-add"><input id="newcatin" placeholder="${EN?'New category…':'Yeni kategori yaz…'}" maxlength="24"><button type="button" data-addcat="1">+ ${T('Ekle')}</button></div>
+   <div class="hint">${EN?'Icon (pick or type any emoji)':'Simge (seç ya da kendi simgeni yaz)'}</div>
+   <div class="emo-row" id="nbem">${NB_EMOS.map(e=>`<button type="button" data-nbe="${e}" class="${e===ic?'on':''}">${e}</button>`).join('')}</div>
+   <div class="emo-add"><input id="custemo" placeholder="✨" maxlength="4" value=""><small>${EN?'Type any emoji or symbol':'Klavyeden istediğin emoji veya harfi yaz'}</small></div>
+   <div class="hint">${T('Renk')}</div>
+   <div class="fcols" id="nbcl">${FCOL.map(c=>`<button type="button" data-nbc="${c}" class="${c===col?'on':''}" style="background:${c}"></button>`).join('')}</div>
+   <label class="cpick">${I('palette')}${T('Kendi rengini seç')}<input type="color" id="nbccol" value="${col}"></label>
+   <button class="pbtn">${T('Oluştur')}</button></form>`,
+ b=>{
+  if(b.dataset.nbcat!==undefined){cat=cat===b.dataset.nbcat?'':b.dataset.nbcat;drawCats();return}
+  if(b.dataset.addcat){const inp=$('#newcatin'),v=inp.value.trim();if(!v)return;if(!S.nbCats.includes(v))S.nbCats.push(v);cat=v;inp.value='';save();drawCats();return}
+  if(b.dataset.nbe){ic=b.dataset.nbe;$('#custemo').value='';$('#nbem').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b.dataset.nbc){col=b.dataset.nbc;$('#nbccol').value=col;$('#nbcl').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
+ });
+ drawCats();
+ $('#custemo').oninput=e=>{const v=e.target.value.trim();if(v){ic=v;$('#nbem').querySelectorAll('button').forEach(x=>x.classList.remove('on'))}};
+ $('#nbccol').oninput=e=>{col=e.target.value;$('#nbcl').querySelectorAll('button').forEach(x=>x.classList.remove('on'))};
+ $('#nbf').onsubmit=e=>{e.preventDefault();const v=$('#nbname').value.trim();if(!v)return;
+  const f={id:uid(),name:v,color:col,icon:ic,cat};S.folders.push(f);save();closeSheet();V.f='f:'+f.id;renderAll();toast(`${ic} ${v} ${EN?'created':'oluşturuldu'}`)};
+ setTimeout(()=>$('#nbname')?.focus(),120);
+}
+function renderBooks(){
+ const cnt=fid=>live().filter(n=>n.folderId===fid).length;
+ const cards=S.folders.map(f=>`<div class="nbcard" style="--nbc:${f.color}" data-f="f:${f.id}"><span class="nbico">${esc(f.icon||'📓')}</span><b>${esc(f.name)}</b>${f.cat?`<span class="nbcat">${esc(f.cat)}</span>`:''}<small>${EN?pl(cnt(f.id),'note','notes'):cnt(f.id)+' not'}</small><button class="nbed" data-cedit="f:${f.id}" aria-label="${T('Düzenle')}">${I('pen')}</button></div>`).join('');
+ $('#home').innerHTML=`<div class="home-hero" style="flex-direction:row;align-items:center"><div><h1>📚 ${EN?'Notebooks':'Defterlerim'}</h1><p class="hsub">${S.folders.length?`${S.folders.length} ${EN?'notebooks':'defter'} · ${EN?pl(live().length,'note','notes'):live().length+' not'}`:(EN?'Create your own personal notebooks':'Kendi kişisel defterlerini oluştur')}</p></div><button class="hkpi hot" style="width:auto;padding:10px 16px" data-newbook="1"><b>+</b><span>${EN?'New':'Yeni'}</span></button></div>
+  <div class="nbgrid">${cards}<button class="nbcard nbnew" data-newbook="1"><span class="nbico">${I('plus')}</span><b>${EN?'New Notebook':'Yeni Defter'}</b><small>${EN?'Create your own':'Kendi defterini oluştur'}</small></button></div>`;
+}
 /* not renkleri: anahtar ya da #hex */
 const PAL={y:['#e8c04f','#fff6d6','#ffe1c9'],o:['#eaa07c','#ffe8dc','#ffdbe6'],c:['#ee9a8a','#fde3de','#fbe1f1'],p:['#e79ab5','#fce4ee','#ece3fb'],u:['#cf9ad8','#f6e5fb','#e3e7fd'],v:['#a993e3','#ebe5fb','#ddebfb'],b:['#86aee6','#e0ebfb','#dcf3f3'],a:['#78c2e2','#dbf1fa','#e1f6e8'],m:['#6fc4b4','#d9f4ee','#edf6da'],g:['#7cc49a','#dff4e6','#f6f3d6'],l:['#a9c86a','#edf6da','#fff2d2'],k:['#c9ad84','#f4ebdf','#fbe4da'],n:['#a7acb8','#eef0f3','#e6eaf7']};
 const colVars=c=>{if(!c)return'';const[t,a,b]=c[0]==='#'?[c,`color-mix(in srgb,${c} 28%,#fff)`,`color-mix(in srgb,${c} 16%,#f1ecff)`]:PAL[c]||[];if(!t)return'';
@@ -601,14 +933,17 @@ function sketchSVG(b){
 }
 function cardHTML(n){
  const f=folder(n.folderId),txt=plain(n),d=n.blocks.find(b=>b.type==='draw'&&b.strokes.length),a=n.blocks.filter(b=>b.type==='audio');
+ const ck=n.blocks.find(b=>b.type==='check'&&b.items?.some(i=>i.t?.trim()));
+ const ckHTML=ck?`<div class="ckprev">${ord(ck).map(j=>ck.items[j]).filter(i=>i.t?.trim()).slice(0,4).map(i=>`<span class="${i.d?'d':''}"><i>${i.d?'✓':''}</i><em>${esc(i.t)}</em></span>`).join('')}</div>`:'';
  const tn=tint(n);return`<button class="card${tn.cls}"${tn.st} data-open="${n.id}">${n.pinned?`<span class="pin">${I('pin')}</span>`:''}
-  <h3>${esc(n.title||T('Başlıksız not'))}</h3>${n.locked?`<span class="lk">${I('lock')}${T('Kilitli not')}</span>`:`${d?sketchSVG(d):''}${txt?`<p>${esc(txt.slice(0,260))}</p>`:''}`}
+  <h3>${esc(n.title||T('Başlıksız not'))}</h3>${n.locked?`<span class="lk">${I('lock')}${T('Kilitli not')}</span>`:`${d?sketchSVG(d):''}${ckHTML||(txt?`<p>${esc(txt.slice(0,220))}</p>`:'')}`}
   ${a.length?`<span class="aud">${I('wave')} ${EN?pl(a.length,'recording','recordings'):a.length+' ses kaydı'} · ${fmtDur(a.reduce((s,x)=>s+(x.dur||0),0))}</span>`:''}
-  <span class="meta">${n.spaceId?`<span class="chip">${av(n.createdBy?.email,n.createdBy?.name)}${esc(n.createdBy?.name||'')}</span>`:''}${f?`<span class="chip"><i style="background:${f.color}"></i>${esc(f.name)}</span>`:''}${n.tagIds.map(tag).filter(Boolean).map(t=>`<span class="chip">#${esc(t.name)}</span>`).join('')}${rem(n.id)&&!n.deletedAt?`<span class="chip ${rem(n.id).done?'':'remc'}">${I('bell')}${fmtWhen(rem(n.id).at)}</span>`:''}${n.blocks.some(b=>b.type==='file')?`<span class="chip">${I('clip')}${n.blocks.filter(b=>b.type==='file').length}${EN?' attached':' ek'}</span>`:''}<span>${n.deletedAt?T('silindi ')+ago(n.deletedAt):ago(n.updated)}</span></span></button>`;
+  <span class="meta">${n.spaceId?`<span class="chip">${av(n.createdBy?.email,n.createdBy?.name)}${esc(n.createdBy?.name||'')}</span>`:''}${f?`<span class="chip"><i style="background:${f.color}"></i>${esc(f.name)}</span>`:''}${n.tagIds.map(tag).filter(Boolean).map(t=>`<span class="chip">#${esc(t.name)}</span>`).join('')}${rem(n.id)&&!n.deletedAt?`<span class="chip ${rem(n.id).done?'':'remc'}">${I('bell')}${fmtWhen(rem(n.id).at)}</span>`:''}${(S.locs||{})[n.id]&&!n.deletedAt?`<span class="chip locc">${I('loc')}${esc(S.locs[n.id].label)}</span>`:''}${n.blocks.some(b=>b.type==='file')?`<span class="chip">${I('clip')}${n.blocks.filter(b=>b.type==='file').length}${EN?' attached':' ek'}</span>`:''}<span>${n.deletedAt?T('silindi ')+ago(n.deletedAt):ago(n.updated)}</span></span></button>`;
 }
 function renderHome(){
- document.querySelectorAll('#tabbar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===(V.f==='cal'?'cal':'home')));
+ document.querySelectorAll('#tabbar [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===(V.f==='cal'?'cal':(V.f==='books'||V.f.startsWith('f:'))?'books':'home')));
  if(V.f==='cal')return renderCal();
+ if(V.f==='books')return renderBooks();
  if(V.f==='today')return renderToday();
  const q=V.q.trim().toLocaleLowerCase(LANG);
  const ord=n=>n.pos??n.updated;let list=live().sort((a,b)=>ord(b)-ord(a));
@@ -621,21 +956,70 @@ function renderHome(){
  else if(V.f==='trash'){title=T('Çöp kutusu');list=trashed().sort((a,b)=>b.deletedAt-a.deletedAt)}
  else if(V.f==='rem'){title=T('Hatırlatıcılar');list=Object.keys(S.rem||{}).map(note).filter(n=>n&&!n.deletedAt).sort((a,b)=>rem(a.id).at-rem(b.id).at)}
  else if(V.f==='mine'){title=T('Bana atananlar');list=mine()}
+ else if(V.f.startsWith('day:')){return renderDayView(+V.f.slice(4))}
  const sortable=V.f==='all'||V.f==='pinned'||V.f==='arch'||/^[fts]:/.test(V.f);if(sortable&&sortKey()!=='manual')sortList(list);
  if(q)list=list.filter(n=>(n.title+' '+(n.locked?'':plain(n))+' '+n.tagIds.map(id=>tag(id)?.name).join(' ')+' '+(folder(n.folderId)?.name||'')).toLocaleLowerCase(LANG).includes(q));
  const pinned=(V.f==='all'||sp)&&!q?list.filter(n=>n.pinned):[];
  const rest=(V.f==='all'||sp)&&!q?list.filter(n=>!n.pinned):list;
  sub=q?(EN?`${pl(list.length,'result','results')} for “${esc(V.q)}”`:`“${esc(V.q)}” için ${list.length} sonuç`):(EN?pl(list.length,'note','notes'):`${list.length} not`);
- const sec=(h,arr,k)=>arr.length?`${h?`<h2>${h}</h2>`:''}<div class="grid" data-sec="${pinned.length?k:''}">${arr.map(cardHTML).join('')}</div>`:'';
+ const listMode=ls.get('grid')==='list';
+ const sec=(h,arr,k)=>{if(!arr.length)return'';const open=!k||ls.get('coll_'+k)!=='1';return`${h?`<button class="secbar${open?' open':''}" data-coll="${k}">${h}<span class="scnt">${arr.length}</span><span class="schv">${I('chev')}</span></button>`:''}<div class="secwrap${open?'':' closed'}"><div class="grid${listMode?' list':''}" data-sec="${pinned.length?k:''}">${arr.map(cardHTML).join('')}</div></div>`};
  const body=list.length?sec(pinned.length?I('pin')+T('Sabitlenmiş'):'',pinned,'pin')+sec(pinned.length?T('Diğer notlar'):'',rest,'rest')
   :`<div class="empty">${q?T('Eşleşen not yok. Başka bir kelime dene.'):(V.f==='trash'?T('Çöp kutusu boş. Silinen notlar 30 gün burada kalır.'):V.f==='arch'?T('Arşiv boş. Bir nota uzun basıp “Arşivle” dersen burada saklanır.'):V.f==='rem'?T('Hatırlatıcı yok. Not ekranındaki zil ile kurabilirsin.'):V.f==='mine'?T('Sana atanmış açık görev yok. Ortak listelerde @adın yazılan maddeler burada çıkar.'):sp?T('Bu alanda henüz not yok. + ile ilk notu ekle, herkes görsün.'):T('Burada henüz not yok. + ile hemen bir not oluştur.'))}</div>`;
+ const showStrip=ls.get('daystrip')!=='0';
  const chip=(k,l,dot)=>`<button data-f="${k}" class="${V.f===k?'on':''}">${dot||''}${esc(l)}</button>`;
- const chips=`<div class="chips" id="chips">${chip('today',T('Bugün'),'☀️ ')}${chip('all',T('Tümü'))}${chip('pinned',T('Sabitli'),I('pin'))}${SH.spaces.map(x=>chip('s:'+x.id,x.name,I('users'))).join('')}${S.folders.map(f=>chip('f:'+f.id,f.name,`<span class="dot" style="background:${f.color}"></span>`)).join('')}${S.tags.map(t=>chip('t:'+t.id,'#'+t.name)).join('')}</div>`;
+ const chips=`<div class="chips" id="chips">${chip('today',T('Bugün'),'☀️ ')}${chip('all',T('Tümü'),'✨ ')}${chip('pinned',T('Sabitli'),I('pin'))}${chip('rem',T('Hatırlatıcılar'),I('bell'))}<button data-togstrip="1" class="${showStrip?'on':''}" style="${showStrip?'background:color-mix(in srgb,var(--hot) 18%,var(--card));color:var(--hot);border-color:color-mix(in srgb,var(--hot) 35%,var(--line))':''}">📅 ${EN?'Days':'Günler'}</button>${SH.spaces.map(x=>chip('s:'+x.id,x.name,I('users'))).join('')}${S.folders.map(f=>chip('f:'+f.id,f.name,`<span class="dot" style="background:${f.color}"></span>`)).join('')}${S.tags.map(t=>chip('t:'+t.id,'#'+t.name)).join('')}</div>${showStrip&&!q?dateStripHTML():''}`;
  const sc=fbState==='out'&&V.f==='all'&&!q?`<div class="signcard" id="signcard"><div class="stx"><b>${T('Ailenle ve arkadaşlarınla ortak not')}</b><span>${T('Tek dokunuşla giriş yap, alışveriş listesini birlikte tutun.')}</span></div><button class="gbtn" data-signin>${GLOGO}${T('Google ile devam et')}</button></div>`:'';
  const rn=sp?'s:'+sp.id:/^[ft]:/.test(V.f)?V.f:'';
- $('#home').innerHTML=`${chips}<h1${rn?` class="rnh" data-rn="${rn}"`:''}>${esc(title)}${rn?I('pen'):''}</h1>${sp?`<div class="spbar"><span class="avs">${sp.members.slice(0,5).map(e=>av(e)).join('')}</span><span class="sub0">${EN?pl(sp.members.length,'person','people'):sp.members.length+' kişi'} · ${sub}${canEdit(sp)?'':T(' · sadece görüntüleme')}</span><button class="pill" data-members="${sp.id}">${I('users')}${sp.owner===me?.uid?T('Ad, üyeler ve davet'):T('Üyeler ve davet')}</button></div>`:/^[ft]:/.test(V.f)?`<div class="spbar"><span class="sub0">${sub}</span><button class="pill" data-cedit="${V.f}">${I('pen')}${T('Düzenle ya da sil')}</button></div>`:`<div class="subrow"><p class="sub">${sub}</p></div>`}${sc}${body}`;
- if(sortable){const sb=`<button class="pill sortb" data-sort>${I('sort')}${T(SORTS.find(x=>x[0]===sortKey())[1])}</button>`;($('#home .spbar')||$('#home .subrow'))?.insertAdjacentHTML('beforeend',sb)}
+ const isHero=V.f==='all'&&!q;
+ const todN=isHero?calEvents(+d0(Date.now()),+d0(Date.now())+DAY).filter(e=>!e.ok).length:0;
+ const nowH=new Date(),grH=nowH.getHours()<6?T('İyi geceler'):nowH.getHours()<12?T('Günaydın'):nowH.getHours()<18?T('İyi günler'):T('İyi akşamlar');
+ const heroHTML=isHero?`<div class="home-hero"><div><h1>${grH}${me?', '+esc(me.name.split(' ')[0]):''}</h1><p class="hsub">${nowH.toLocaleDateString(LOC,{day:'numeric',month:'long',weekday:'long'})} · ${sub}</p></div><div class="hero-kpis"><button class="hkpi hot" data-f="today"><b>${todN}</b><span>${T('Bugün')}</span></button><button class="hkpi" data-hfocus="1"><b>⏱</b><span>${T('Odaklan')}</span></button><button class="hkpi" data-hsum="1"><b>📊</b><span>${T('Özet')}</span></button></div></div>${assistHTML()}`:`<h1${rn?` class="rnh" data-rn="${rn}"`:''}>${esc(title)}${rn?I('pen'):''}</h1>`;
+ $('#home').innerHTML=`${chips}${heroHTML}${sp?`<div class="spbar"><span class="avs">${sp.members.slice(0,5).map(e=>av(e)).join('')}</span><span class="sub0">${EN?pl(sp.members.length,'person','people'):sp.members.length+' kişi'} · ${sub}${canEdit(sp)?'':T(' · sadece görüntüleme')}</span><button class="pill" data-members="${sp.id}">${I('users')}${sp.owner===me?.uid?T('Ad, üyeler ve davet'):T('Üyeler ve davet')}</button></div>`:/^[ft]:/.test(V.f)?`<div class="spbar"><span class="sub0">${sub}</span>${V.f.startsWith('f:')?`<button class="pill" data-addinf="1" style="background:var(--grad);color:#fff">${I('plus')}${EN?'Add note':'Not ekle'}</button>`:''}<button class="pill" data-cedit="${V.f}">${I('pen')}${T('Düzenle')}</button></div>`:`<div class="${isHero?'toolbar':'subrow'}"><p class="sub">${isHero?T('Tüm notlar'):sub}</p></div>`}${sc}${body}`;
+ if(sortable){const sb=`<button class="vtoggle" data-vmode="1" title="${listMode?'Grid':'Liste'}">${listMode?I('all'):I('list')}</button><button class="pill sortb" data-sort>${I('sort')}${T(SORTS.find(x=>x[0]===sortKey())[1])}</button>`;($('#home .spbar')||$('#home .toolbar')||$('#home .subrow'))?.insertAdjacentHTML('beforeend',sb)}
+ if(V.f==='trash'&&list.length){($('#home .subrow'))?.insertAdjacentHTML('beforeend',`<button class="pill" data-emptytrash style="color:var(--danger)">${I('trash')}${T('Çöp kutusunu boşalt')}</button>`)}
  $('#chips .on')?.scrollIntoView({inline:'nearest',block:'nearest'});
+ $('.dpill.on,.dpill.tod')?.scrollIntoView({inline:'center',block:'nearest'});
+}
+let stripOff=0;
+function dateStripHTML(){
+ const t0=+d0(Date.now()),base=t0+stripOff*DAY,from=base-3*DAY,to=base+15*DAY;
+ const bd=byDay(calEvents(from,to));
+ const selTs=V.f.startsWith('day:')?+V.f.slice(4):(V.f==='today'?t0:null);
+ const curM=new Date(selTs||base).toLocaleDateString(LOC,{month:'long',year:'numeric'});
+ const showBack=stripOff!==0||(selTs!=null&&!isToday(selTs));
+ let pills='';
+ for(let i=-3;i<=14;i++){
+  const c=new Date(base+i*DAY),ts=+c,k=dk(c),has=!!(bd[k]?.length),tod=isToday(c),on=selTs!=null&&dk(selTs)===k;
+  pills+=`<button class="dpill${tod?' tod':''}${on?' on':''}${has?' has':''}" data-daypick="${ts}"><small>${TRW[(c.getDay()+6)%7]}</small><b>${c.getDate()}</b><i></i></button>`;
+ }
+ return`<div class="dstrip-wrap"><div class="dstrip-head"><b>📅 ${esc(curM)}</b><div class="dstrip-ctl">${showBack?`<button class="dtod" data-daytod="1">${EN?'Today':'Bugüne dön'}</button>`:''}<button class="darr" data-daysh="-7" aria-label="${T('Önceki')}">${I('back')}</button><button class="darr nxt" data-daysh="7" aria-label="${T('Sonraki')}">${I('back')}</button><button data-togstrip="1">${EN?'Hide':'Gizle'}</button></div></div><div class="dstrip" id="dstrip">${pills}</div></div>`;
+}
+function assistHTML(){
+ const t0=+d0(Date.now()),evs=calEvents(t0,t0+DAY).filter(e=>!e.ext),pend=evs.filter(e=>!e.ok);
+ if(pend.length){
+  const nx=pend[0];
+  return`<div class="assist"><div class="assist-top"><span class="assist-tag">✨ ${EN?'Up next for you':'Sırada ne var?'}</span><small style="color:var(--mute);font-size:12px">${evs.length-pend.length}/${evs.length} ${T('görev bitti')}</small></div>
+   <div class="assist-row"><div class="atxt"><b>${esc(nx.n.title||T('Görev'))}</b><small>${hm(nx.t)}${nx.r.rep?' · '+repL(nx.r.rep):''}${nx.r.rep&&streak(nx.r)?' · 🔥 '+streak(nx.r):''}</small></div>
+   <div class="assist-acts"><button class="abtn" data-aok="${nx.n.id}" data-t="${nx.t}">${I('check')}${EN?'Done':'Bitir'}</button><button class="abtn hot" data-afoc="${nx.n.id}" data-t="${nx.t}">${I('play')}${T('Odaklan')}</button></div></div></div>`;
+ }
+ return`<div class="assist"><div class="assist-top"><span class="assist-tag">✨ ${EN?'Ready for today':'Güne hazırsın'}</span></div>
+  <div class="assist-row"><div class="atxt"><b>${evs.length?(EN?'All tasks for today are done! 🎉':'Bugünkü tüm görevler bitti! 🎉'):(EN?'No tasks planned for today yet':'Bugün için henüz bir planın yok')}</b><small>${EN?'Add a quick task or start a focus session':'Hızlı bir görev ekle ya da odaklanmaya başla'}</small></div>
+  <div class="assist-acts"><button class="abtn hot" data-tadd2="1">${I('plus')}${T('Görev ekle')}</button></div></div></div>`;
+}
+function renderDayView(ts){
+ const day=d0(ts),t0=+day,t1=t0+DAY,evs=calEvents(t0,t1);
+ const dayNotes=allLiveNotes().filter(n=>dk(n.updated)===dk(t0)||dk(n.created)===dk(t0));
+ const showStrip=ls.get('daystrip')!=='0';
+ const chip=(k,l,dot)=>`<button data-f="${k}" class="${V.f===k?'on':''}">${dot||''}${esc(l)}</button>`;
+ const chips=`<div class="chips" id="chips">${chip('today',T('Bugün'),'☀️ ')}${chip('all',T('Tümü'),'✨ ')}${chip('pinned',T('Sabitli'),I('pin'))}${chip('rem',T('Hatırlatıcılar'),I('bell'))}<button data-togstrip="1" class="${showStrip?'on':''}" style="${showStrip?'background:color-mix(in srgb,var(--hot) 18%,var(--card));color:var(--hot);border-color:color-mix(in srgb,var(--hot) 35%,var(--line))':''}">📅 ${EN?'Days':'Günler'}</button>${SH.spaces.map(x=>chip('s:'+x.id,x.name,I('users'))).join('')}${S.folders.map(f=>chip('f:'+f.id,f.name,`<span class="dot" style="background:${f.color}"></span>`)).join('')}${S.tags.map(t=>chip('t:'+t.id,'#'+t.name)).join('')}</div>${showStrip?dateStripHTML():''}`;
+ $('#home').innerHTML=`${chips}<div class="tday"><h1 style="margin:4px 0 4px">${day.toLocaleDateString(LOC,{day:'numeric',month:'long',weekday:'long'})}</h1>
+  <p class="sub">${isToday(day)?T('Bugün')+' · ':''}${EN?pl(evs.length,'task','tasks'):evs.length+' görev'}</p>
+  <h2>📅 ${EN?'Tasks & Schedule':'Görevler ve Plan'}</h2>
+  <div class="dlist">${evs.map(evRow).join('')||`<div class="hint">${T('Bu gün için görev yok.')}</div>`}</div>
+  <button class="srow dayadd" data-dadd="${t0}">${I('plus')}${T('Bu güne görev ekle')}</button>
+  ${dayNotes.length?`<h2>📝 ${EN?'Notes on this day':'Bu günün notları'}</h2><div class="grid">${dayNotes.map(cardHTML).join('')}</div>`:''}</div>`;
+ $('.dpill.on')?.scrollIntoView({inline:'center',block:'nearest'});
 }
 /* ---------- takvim ---------- */
 const CV={v:ls.get('calv')||'m',d:new Date()};CV.d.setHours(0,0,0,0);
@@ -647,9 +1031,20 @@ const hm=t=>new Date(t).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}
 const isToday=t=>dk(t)===dk(Date.now());
 const prevAt=(t,r)=>{const d=new Date(t);if(r==='d')d.setDate(d.getDate()-1);else if(r==='w')d.setDate(d.getDate()-7);else if(r==='m')d.setMonth(d.getMonth()-1);return d.getTime()};
 /* görev kaydı: ortak notta n.due (herkes görür), kişiselde S.rem */
-function remOf(n){if(n.spaceId&&n.due)return{at:n.due,rep:n.dueRep||'',ok:!!n.ok,log:n.log||[],sh:true};return rem(n.id)||null}
+function remOf(n){if(n.spaceId&&n.due)return{at:n.due,rep:n.dueRep||'',ok:!!n.ok,log:n.log||[],freeze:n.freeze||[],sh:true};return rem(n.id)||null}
 const occOk=(r,t)=>r.rep?(r.log||[]).includes(dk(t)):!!r.ok;
-function streak(r){if(!r?.rep)return 0;const lg=new Set(r.log||[]);let t=r.at,i=0;while(t>Date.now()&&i++<500)t=prevAt(t,r.rep);if(!lg.has(dk(t)))t=prevAt(t,r.rep);let n=0;while(lg.has(dk(t))&&n<999){n++;t=prevAt(t,r.rep)}return n}
+const occFrz=(r,t)=>r?.rep&&(r.freeze||[]).includes(dk(t));
+function streak(r){if(!r?.rep)return 0;const lg=new Set(r.log||[]),fr=new Set(r.freeze||[]);let t=r.at,i=0;while(t>Date.now()&&i++<500)t=prevAt(t,r.rep);if(!lg.has(dk(t))&&!fr.has(dk(t)))t=prevAt(t,r.rep);let n=0,s=0;while((lg.has(dk(t))||fr.has(dk(t)))&&s++<999){if(lg.has(dk(t)))n++;t=prevAt(t,r.rep)}return n}
+function bestStreak(r){if(!r?.rep)return 0;const lg=new Set(r.log||[]),fr=new Set(r.freeze||[]);const all=[...lg,...fr].sort((a,b)=>a-b);if(!all.length)return 0;let best=0,curS=0,last=null;for(const k of all){const y=Math.floor(k/1e4),m=Math.floor(k%1e4/100),d=k%100,ts=+new Date(y,m,d);if(last!=null){const gap=Math.round((ts-last)/DAY);const step=r.rep==='d'?1:r.rep==='w'?7:31;if(gap>step+1)curS=0}if(lg.has(k))curS++;if(curS>best)best=curS;last=ts}return Math.max(best,streak(r))}
+function toggleFreeze(n,dayTs){
+ const r=remOf(n);if(!r?.rep)return;const k=dk(dayTs||Date.now()),ym=Math.floor(k/100);
+ const arr=r.sh?(n.freeze=n.freeze||[]):(S.rem[n.id].freeze=S.rem[n.id].freeze||[]);
+ const idx=arr.indexOf(k);
+ if(idx>=0){arr.splice(idx,1);if(r.sh)shWrite(n,true);else save();return toast(T('Kaydedildi'))}
+ const used=arr.filter(x=>Math.floor(x/100)===ym).length;
+ if(used>=2)return toast(T('Bu ay dondurma hakkın doldu (2/2)'));
+ arr.push(k);if(r.sh)shWrite(n,true);else save();toast(T('Seri dondurma aktif ❄️'));
+}
 function toggleOcc(n,t){const r=remOf(n);if(!r)return;const k=dk(t);let done;
  if(r.sh){if(r.rep){const lg=new Set(n.log||[]);done=!lg.has(k);done?lg.add(k):lg.delete(k);n.log=[...lg].slice(-400)}else{n.ok=done=!n.ok}n.okBy=done?me?.name:'';shWrite(n,true)}
  else{const x=S.rem[n.id];if(x.rep){const lg=new Set(x.log||[]);done=!lg.has(k);done?lg.add(k):lg.delete(k);x.log=[...lg].slice(-400)}else x.ok=done=!x.ok;save()}
@@ -658,11 +1053,12 @@ function calEvents(from,to){const out=[],seen=new Set();
  const add=(n,r)=>{let t=r.at,i=0;if(r.rep){while(t<from&&i++<3000)t=nextAt(t,r.rep);while(t<to&&i++<3400){out.push({n,t,r,ok:occOk(r,t)});t=nextAt(t,r.rep)}}else if(t>=from&&t<to)out.push({n,t,r,ok:!!r.ok})};
  if(me)SH.spaces.forEach(sp=>liveSp(sp.id).forEach(n=>{if(n.due){seen.add(n.id);add(n,remOf(n))}}));
  for(const id in S.rem||{}){if(seen.has(id))continue;const n=note(id);if(!n||n.deletedAt)continue;add(n,S.rem[id])}
+ (S.extCal||[]).forEach(ev=>{if(ev.start>=from&&ev.start<to)out.push({n:{id:'',title:ev.title,color:'b',ext:true},t:ev.start,r:{at:ev.start,rep:'',ext:true},ok:false,ext:ev})});
  return out.sort((a,b)=>a.t-b.t)}
 const byDay=ev=>{const m={};ev.forEach(e=>(m[dk(e.t)]=m[dk(e.t)]||[]).push(e));return m};
 const cst=n=>colVars(n.color)||'--tint:var(--hot);--pas:var(--soft);--pas2:var(--soft)';
-const cchip=(e,time)=>`<button class="cchip${e.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)}">${time?`<i>${hm(e.t)}</i>`:''}${e.n.spaceId?'👥 ':''}${esc(e.n.title||T('Başlıksız'))}</button>`;
-const evRow=e=>{const st=e.r.rep?streak(e.r):0,sp=e.n.spaceId&&space(e.n.spaceId);return`<div class="drow"><button class="dck${e.ok?' on':''}" data-ok="${e.n.id}" data-t="${e.t}" aria-label="${T('Tamamlandı')}">${I('check')}</button><button class="dti${e.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)}"><b>${esc(e.n.title||T('Başlıksız'))}</b><span>${hm(e.t)}${e.r.rep?' · '+repL(e.r.rep):''}${st?` · 🔥 ${st}`:''}${sp?' · 👥 '+esc(sp.name):''}${e.ok&&e.n.okBy&&e.r.sh?' · ✓ '+esc(e.n.okBy):''}</span></button></div>`};
+const cchip=(e,time)=>e.ext?`<span class="cchip ext" style="${cst(e.n)}">${time?`<i>${hm(e.t)}</i>`:''}🗓 ${esc(e.n.title)}</span>`:`<button class="cchip${e.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)}">${time?`<i>${hm(e.t)}</i>`:''}${e.n.spaceId?'👥 ':''}${esc(e.n.title||T('Başlıksız'))}</button>`;
+const evRow=e=>{if(e.ext)return`<div class="drow"><span class="dck" style="border-style:dashed;color:var(--mute)">🗓</span><div class="dti" style="${cst(e.n)}"><b>${esc(e.n.title)}</b><span>${hm(e.t)} · .ics</span></div></div>`;const st=e.r.rep?streak(e.r):0,sp=e.n.spaceId&&space(e.n.spaceId);return`<div class="drow"><button class="dck${e.ok?' on':''}" data-ok="${e.n.id}" data-t="${e.t}" aria-label="${T('Tamamlandı')}">${I('check')}</button><button class="dti${e.ok?' ok':''}" data-open="${e.n.id}" style="${cst(e.n)}"><b>${esc(e.n.title||T('Başlıksız'))}</b><span>${hm(e.t)}${e.r.rep?' · '+repL(e.r.rep):''}${st?` · 🔥 ${st}`:''}${sp?' · 👥 '+esc(sp.name):''}${e.ok&&e.n.okBy&&e.r.sh?' · ✓ '+esc(e.n.okBy):''}</span></button>${e.ok?'':`<button class="dfoc" data-focus="${e.n.id}" data-t="${e.t}" title="${T('Odaklan')}" aria-label="${T('Odaklan')}">${I('play')}</button>`}</div>`};
 function renderCal(){
  const keep=CV.v==='d'&&CV.scrolled?$('.tlw')?.scrollTop:null;
  const v=CV.v,d=CV.d,y=d.getFullYear(),m=d.getMonth();let label='',body='';
@@ -686,7 +1082,7 @@ function renderCal(){
  else{label=String(y);const st=new Date(y,0,1),en=new Date(y+1,0,1),bd=byDay(calEvents(+st,+en));
   body=`<div class="ygrid">${Array.from({length:12},(_,mi)=>{const f=new Date(y,mi,1),off=(f.getDay()+6)%7,nd=new Date(y,mi+1,0).getDate();
    return`<div class="ym"><button class="ymh" data-mon="${mi}">${TRM(mi)}</button><div class="ymd">${TRW.map(w=>`<i>${w[0]}</i>`).join('')}${'<span></span>'.repeat(off)}${Array.from({length:nd},(_,k)=>{const c=new Date(y,mi,k+1);return`<button data-goday="${+c}" class="${bd[dk(c)]?'has':''}${isToday(c)?' today':''}">${k+1}</button>`}).join('')}</div></div>`}).join('')}</div>`}
- $('#home').innerHTML=`<div class="calh"><h1>${esc(label)}</h1><div class="calnav"><button class="ib" data-nav="-1" aria-label="${T('Önceki')}">${I('back')}</button><button class="tbtn" data-nav="0">${T('Bugün')}</button><button class="ib nxt" data-nav="1" aria-label="${T('Sonraki')}">${I('back')}</button></div></div>
+ $('#home').innerHTML=`<div class="calh"><h1>${esc(label)}</h1><div class="calnav"><button class="ib" data-ics="1" title="${T('Takvim eşitle (.ics)')}" aria-label="${T('Takvim eşitle (.ics)')}">${I('rep')}</button><button class="ib" data-nav="-1" aria-label="${T('Önceki')}">${I('back')}</button><button class="tbtn" data-nav="0">${T('Bugün')}</button><button class="ib nxt" data-nav="1" aria-label="${T('Sonraki')}">${I('back')}</button></div></div>
  <div class="seg">${[['d',T('Gün')],['w',T('Hafta')],['m',T('Ay')],['y',T('Yıl')]].map(([k,l])=>`<button data-cv="${k}" class="${v===k?'on':''}">${l}</button>`).join('')}</div><div class="calb cv-${v}">${body}</div>`;
  if(keep!=null&&$('.tlw'))$('.tlw').scrollTop=keep;
  if(v==='d'&&!CV.scrolled){CV.scrolled=1;const h=isToday(d)?Math.max(0,new Date().getHours()-1):8;requestAnimationFrame(()=>{const t=$('.tlw');if(t)t.scrollTop=h*56-10})}
@@ -694,7 +1090,8 @@ function renderCal(){
 function calNav(k){const d=CV.d,v=CV.v;CV.scrolled=0;
  if(!k){CV.d=d0(Date.now())}else if(v==='m'){CV.d=new Date(d.getFullYear(),d.getMonth()+k,1)}else if(v==='w'){d.setDate(d.getDate()+7*k)}else if(v==='d'){d.setDate(d.getDate()+k)}else CV.d=new Date(d.getFullYear()+k,d.getMonth(),1);
  renderCal()}
-function calClick(e){const b=e.target.closest('[data-cv],[data-nav],[data-goday],[data-mon],[data-day],[data-hr]');if(!b||e.target.closest('[data-open]'))return false;
+function calClick(e){const b=e.target.closest('[data-cv],[data-nav],[data-goday],[data-mon],[data-day],[data-hr],[data-ics]');if(!b||e.target.closest('[data-open]'))return false;
+ if(b.dataset.ics){icsSyncSheet();return true}
  if(b.dataset.cv){CV.v=b.dataset.cv;ls.set('calv',CV.v);CV.scrolled=0;renderCal()}
  else if(b.dataset.nav)calNav(+b.dataset.nav);
  else if(b.dataset.goday){CV.d=d0(+b.dataset.goday);CV.v='d';ls.set('calv','d');CV.scrolled=0;renderCal();$('#main').scrollTo({top:0})}
@@ -717,6 +1114,7 @@ function daySheet(ts,hour){
   if(b.dataset.rp!==undefined){rep=b.dataset.rp;$('#crep').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(b.dataset.ds!==undefined){dest=daySheet.dest=b.dataset.ds;$('#cdst').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(b.dataset.ok){const n=note(b.dataset.ok);if(n)toggleOcc(n,+b.dataset.t);daySheet(ts,hour);renderAll();return}
+  if(b.dataset.focus){const n=note(b.dataset.focus);closeSheet();return openFocus(n,+b.dataset.t||ts)}
   if(b.dataset.open){closeSheet();openNote(b.dataset.open);return}
   if(b.dataset.goday){closeSheet();V.f='cal';CV.v='d';ls.set('calv','d');CV.d=day;CV.scrolled=0;renderAll();$('#main').scrollTo({top:0});return}
   if('cadd'in b.dataset)add()});
@@ -731,8 +1129,8 @@ function daySheet(ts,hour){
   if(typ==='check'){closeSheet();openNote(n.id);setTimeout(()=>$('.ck input[type=text]')?.focus(),300);return}
   daySheet(ts,hour);renderAll()}
 }
-function todayChips(){const chip=(k,l,dot)=>`<button data-f="${k}" class="${V.f===k?'on':''}">${dot||''}${esc(l)}</button>`;
- return`<div class="chips" id="chips">${chip('today',T('Bugün'),'☀️ ')}${chip('all',T('Tümü'))}${chip('pinned',T('Sabitli'),I('pin'))}${SH.spaces.map(x=>chip('s:'+x.id,x.name,I('users'))).join('')}${S.folders.map(f=>chip('f:'+f.id,f.name,`<span class="dot" style="background:${f.color}"></span>`)).join('')}${S.tags.map(t=>chip('t:'+t.id,'#'+t.name)).join('')}</div>`}
+function todayChips(){const showStrip=ls.get('daystrip')!=='0',chip=(k,l,dot)=>`<button data-f="${k}" class="${V.f===k?'on':''}">${dot||''}${esc(l)}</button>`;
+ return`<div class="chips" id="chips">${chip('today',T('Bugün'),'☀️ ')}${chip('all',T('Tümü'),'✨ ')}${chip('pinned',T('Sabitli'),I('pin'))}${chip('rem',T('Hatırlatıcılar'),I('bell'))}<button data-togstrip="1" class="${showStrip?'on':''}" style="${showStrip?'background:color-mix(in srgb,var(--hot) 18%,var(--card));color:var(--hot);border-color:color-mix(in srgb,var(--hot) 35%,var(--line))':''}">📅 ${EN?'Days':'Günler'}</button>${SH.spaces.map(x=>chip('s:'+x.id,x.name,I('users'))).join('')}${S.folders.map(f=>chip('f:'+f.id,f.name,`<span class="dot" style="background:${f.color}"></span>`)).join('')}${S.tags.map(t=>chip('t:'+t.id,'#'+t.name)).join('')}</div>${showStrip?dateStripHTML():''}`}
 function renderToday(){const t0=+d0(Date.now()),t1=t0+DAY,now=new Date();
  const today=calEvents(t0,t1),late=calEvents(t0-14*DAY,t0).filter(e=>!e.ok&&!e.r.rep),habits=[];const hs=new Set();
  calEvents(t0,t0+7*DAY).forEach(e=>{if(e.r.rep&&!hs.has(e.n.id)){hs.add(e.n.id);habits.push(e)}});
@@ -741,11 +1139,140 @@ function renderToday(){const t0=+d0(Date.now()),t1=t0+DAY,now=new Date();
  const sec=(h,html)=>html?`<h2>${h}</h2>${html}`:'';
  $('#home').innerHTML=`${todayChips()}<h1>${greet}${me?', '+esc(me.name.split(' ')[0]):''}</h1><p class="sub">${now.toLocaleDateString(LOC,{day:'numeric',month:'long',weekday:'long'})}${today.length?` · ${done}/${today.length} ${T('görev bitti')}`:''}</p>
  ${today.length?`<div class="tprog"><i style="width:${Math.round(done/today.length*100)}%"></i></div>`:''}
+ <div class="tacts"><button class="tact hot" data-focus="">${I('play')}${T('Odaklan')}</button><button class="tact" data-sum="1">${I('chart')}${T('Özet')}</button></div>
  <div class="tday">${sec(T('⏰ Geciken'),late.length?`<div class="dlist">${late.map(evRow).join('')}</div>`:'')}
  ${sec(T('📅 Bugün'),`<div class="dlist">${today.map(evRow).join('')||('<div class="hint">'+T('Bugün için görev yok.')+'</div>')}</div><button class="srow dayadd" data-tadd>${I('plus')}${T('Bugüne görev ekle')}</button>`)}
- ${sec(T('🔥 Alışkanlıklar'),habits.length?`<div class="habs">${habits.map(e=>{const st=streak(e.r);return`<button class="hab" data-open="${e.n.id}" style="${cst(e.n)}"><b>${st}</b><span>${esc(e.n.title||T('Alışkanlık'))}</span><small>${repL(e.r.rep)} ${T('· seri')}</small></button>`}).join('')}</div>`:'')}
+ ${sec(T('🔥 Alışkanlıklar'),habits.length?`<div class="habs">${habits.map(e=>{const st=streak(e.r);return`<button class="hab" data-hab="${e.n.id}" style="${cst(e.n)}"><b>${st}</b><span>${esc(e.n.title||T('Alışkanlık'))}</span><small>${repL(e.r.rep)} ${T('· seri')}${occFrz(e.r,Date.now())?' · ❄️':''}</small></button>`}).join('')}</div>`:'')}
  ${sec(T('📌 Sana atananlar'),asg.length?`<div class="grid">${asg.map(cardHTML).join('')}</div>`:'')}
  ${sec(I('pin')+T(' Sabitli notlar'),pins.length?`<div class="grid">${pins.map(cardHTML).join('')}</div>`:'')}</div>`}
+/* ---------- Pomodoro / Odak Modu ---------- */
+let pomoT=null;
+function chime(){try{const ac=new(window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.001,ac.currentTime+i*0.14);g.gain.exponentialRampToValueAtTime(0.18,ac.currentTime+i*0.14+0.03);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+i*0.14+0.35);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+i*0.14);o.stop(ac.currentTime+i*0.14+0.36)})}catch(e){}}
+function openFocus(n,taskTs){
+ clearInterval(pomoT);pomoT=null;
+ const mMin=n?.title?.match(/(\d{1,3})\s*(dk|dak|min)/i);
+ let totalMin=mMin?Math.min(120,Math.max(1,+mMin[1])):25,remSec=totalMin*60,running=false,isBreak=false;
+ const R=88,C=2*Math.PI*R;
+ const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+ const draw=()=>{
+  const pt=$('#ptime'),fg=$('#pfg'),pb=$('#pgo');if(!pt)return;
+  pt.textContent=fmt(remSec);
+  if(fg)fg.style.strokeDashoffset=C*(1-remSec/(totalMin*60));
+  if(pb)pb.innerHTML=(running?I('pause')+T('Duraklat'):I('play')+(remSec<totalMin*60?T('Devam'):T('Başlat')));
+ };
+ sheet(`<h4>${T('Odak Modu')}</h4><div class="pomo">
+  <div class="pring"><svg viewBox="0 0 200 200"><circle class="bgc" cx="100" cy="100" r="${R}"/><circle class="fgc" id="pfg" cx="100" cy="100" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div><div class="ptime" id="ptime">${fmt(remSec)}</div><div class="psub">${esc(n?.title||T('Odaklan'))}</div></div></div>
+  <div class="ppres" id="ppres">${[15,20,25,45,5].map(m=>`<button data-pm="${m}" class="${m===totalMin?'on':''}">${m===5?'5 '+T('Mola'):m+' dk'}</button>`).join('')}</div>
+  <div class="pctrl"><button class="pbtn" id="pgo" data-pa="go">${I('play')}${T('Başlat')}</button><button class="sbtn" data-pa="rst">${T('Sıfırla')}</button></div>
+ </div>`,
+ b=>{
+  if(b.dataset.pm){clearInterval(pomoT);pomoT=null;running=false;totalMin=+b.dataset.pm;isBreak=totalMin===5;remSec=totalMin*60;$('#ppres').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw();return}
+  if(b.dataset.pa==='rst'){clearInterval(pomoT);pomoT=null;running=false;remSec=totalMin*60;draw();return}
+  if(b.dataset.pa==='go'){
+   if(running){clearInterval(pomoT);pomoT=null;running=false;draw();return}
+   running=true;draw();
+   pomoT=setInterval(()=>{
+    remSec--;draw();
+    if(remSec<=0){
+     clearInterval(pomoT);pomoT=null;running=false;chime();navigator.vibrate?.([120,80,120]);
+     if(!isBreak){S.focusLog=S.focusLog||[];S.focusLog.push({at:Date.now(),min:totalMin,noteId:n?.id||'',title:n?.title||''});if(S.focusLog.length>400)S.focusLog=S.focusLog.slice(-400);save();
+      if(n){const r=remOf(n);if(r&&!occOk(r,taskTs||Date.now()))toggleOcc(n,taskTs||Date.now())}}
+     toast(T('Odak süresi tamamlandı!'));renderAll();draw();
+    }
+   },1000);
+  }
+ },()=>{clearInterval(pomoT);pomoT=null});
+}
+/* ---------- Alışkanlık İstatistikleri & Seri Dondurma ---------- */
+function habitSheet(n){
+ const r=remOf(n);if(!r)return openNote(n.id);
+ const st=streak(r),bs=bestStreak(r),lg=new Set(r.log||[]),fr=new Set(r.freeze||[]);
+ const t0=d0(Date.now()),cells=[];let done35=0;
+ for(let i=34;i>=0;i--){const d=new Date(+t0-i*DAY),k=dk(d),isD=lg.has(k),isF=fr.has(k);if(isD)done35++;cells.push(`<div class="hcell${isD?' done':isF?' frz':''}${i===0?' tod':''}">${isF?'❄️':d.getDate()}</div>`)}
+ const rate=Math.round(done35/35*100),frzTod=occFrz(r,Date.now());
+ sheet(`<h4>${esc(n.title||T('Alışkanlık'))}</h4>
+  <div class="hstats"><div class="hstat"><b>${st} 🔥</b><span>${T('Mevcut seri')}</span></div><div class="hstat"><b>${bs} 🏆</b><span>${T('En uzun seri')}</span></div><div class="hstat"><b>%${rate}</b><span>${T('Son 35 gün')}</span></div></div>
+  <div class="hint">${T('Son 35 gün')}</div>
+  <div class="hmap">${TRW.map(w=>`<span class="hd">${w[0]}</span>`).join('')}${cells.join('')}</div>
+  <button class="srow" data-hf="frz">${I('snow')}${frzTod?T('Bugün donduruldu'):T('Seriyi dondur')}<span class="chk">❄️</span></button>
+  <button class="srow" data-hf="foc">${I('play')}${T('Odaklan')}</button>
+  <button class="srow" data-hf="ed">${I('pen')}${T('Notu düzenle')}</button>`,
+ b=>{
+  if(b.dataset.hf==='frz'){toggleFreeze(n,Date.now());habitSheet(n);renderAll();return}
+  if(b.dataset.hf==='foc'){closeSheet();return openFocus(n,Date.now())}
+  if(b.dataset.hf==='ed'){closeSheet();return openNote(n.id)}
+ });
+}
+/* ---------- Haftalık / Aylık Özet Raporu ---------- */
+function summarySheet(mode='w'){
+ const days=mode==='w'?7:30,t0=+d0(Date.now()),from=t0-(days-1)*DAY,to=t0+DAY;
+ const evs=calEvents(from,to).filter(e=>!e.ext),doneTasks=evs.filter(e=>e.ok).length;
+ const fMin=(S.focusLog||[]).filter(x=>x.at>=from&&x.at<to).reduce((s,x)=>s+(x.min||0),0);
+ const editedNotes=allLiveNotes().filter(n=>n.updated>=from&&n.updated<to).length;
+ let maxSt=0;calEvents(t0,t0+7*DAY).forEach(e=>{if(e.r.rep)maxSt=Math.max(maxSt,streak(e.r))});
+ const buckets=[];
+ if(mode==='w'){for(let i=6;i>=0;i--){const d=new Date(t0-i*DAY),k=dk(d),c=evs.filter(e=>e.ok&&dk(e.t)===k).length;buckets.push({l:TRW[(d.getDay()+6)%7],c})}}
+ else{for(let w=3;w>=0;w--){const s=t0-(w*7+6)*DAY,e2=s+7*DAY,c=evs.filter(x=>x.ok&&x.t>=s&&x.t<e2).length;buckets.push({l:'H'+(4-w),c})}}
+ const mx=Math.max(1,...buckets.map(x=>x.c));
+ const shareTxt=EN?`Noteberry ${mode==='w'?'Weekly':'Monthly'} Summary:\n✅ ${doneTasks} tasks completed\n🔥 Best streak: ${maxSt}\n⏱ ${fMin} min focused\n📝 ${editedNotes} notes edited`:`Noteberry ${mode==='w'?'Haftalık':'Aylık'} Özetim:\n✅ ${doneTasks} görev tamamlandı\n🔥 En uzun seri: ${maxSt}\n⏱ ${fMin} dk odaklanma\n📝 ${editedNotes} not düzenlendi`;
+ sheet(`<h4>${T('Özet Raporu')}</h4>
+  <div class="repc"><button data-sm="w" class="${mode==='w'?'on':''}">${T('Bu Hafta')}</button><button data-sm="m" class="${mode==='m'?'on':''}">${T('Bu Ay')}</button></div>
+  <div class="sumgrid">
+   <div class="sumcard"><b>${doneTasks}</b><span>${T('Tamamlanan görev')}</span></div>
+   <div class="sumcard"><b>${maxSt} 🔥</b><span>${T('En uzun seri')}</span></div>
+   <div class="sumcard"><b>${fMin} dk</b><span>${T('Odaklanma')}</span></div>
+   <div class="sumcard"><b>${editedNotes}</b><span>${T('Düzenlenen not')}</span></div>
+  </div>
+  <div class="sumbars" style="grid-template-columns:repeat(${buckets.length},minmax(0,1fr))">${buckets.map(b=>`<div class="sumcol"><i style="height:${Math.max(6,Math.round(b.c/mx*72))}px" title="${b.c}"></i><span>${b.l}</span></div>`).join('')}</div>
+  <button class="pbtn wide" data-sshare="1">${I('share')}${T('Özeti paylaş')}</button>`,
+ async b=>{
+  if(b.dataset.sm)return summarySheet(b.dataset.sm);
+  if(b.dataset.sshare){
+   if(navigator.share){try{await navigator.share({title:'Noteberry',text:shareTxt});return}catch(e){if(e.name==='AbortError')return}}
+   try{await navigator.clipboard.writeText(shareTxt);toast(T('Kopyalandı'))}catch(e){toast(shareTxt)}
+  }
+ });
+}
+/* ---------- ICS Takvim İçe/Dışa Aktarma ---------- */
+function parseICSDate(v){
+ const m=v.match(/(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?/);if(!m)return null;
+ if(m[7])return Date.UTC(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0));
+ return +new Date(+m[1],+m[2]-1,+m[3],+(m[4]||9),+(m[5]||0),+(m[6]||0));
+}
+function importICS(text){
+ const out=[],blocks=text.replace(/\r\n[ \t]/g,'').split('BEGIN:VEVENT').slice(1);
+ blocks.forEach(bl=>{
+  const end=bl.split('END:VEVENT')[0];
+  const get=k=>{const m=end.match(new RegExp('^'+k+'(?:;[^:]*)?:(.*)$','m'));return m?m[1].trim():''};
+  const title=get('SUMMARY').replace(/\\,/g,',').replace(/\\n/g,' '),ds=get('DTSTART');
+  const st=parseICSDate(ds);if(!st||!title)return;
+  out.push({id:uid(),title,start:st,end:parseICSDate(get('DTEND'))||st+1800e3});
+ });
+ if(!out.length)return toast(T('Eşleşen not yok. Başka bir kelime dene.'));
+ S.extCal=[...(S.extCal||[]),...out].slice(-500);save();renderAll();
+ toast(`${out.length} ${T('etkinlik içe aktarıldı')}`);
+}
+function exportICS(){
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Noteberry//TR'];
+ const f=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+ const evs=calEvents(Date.now()-30*DAY,Date.now()+365*DAY).filter(e=>!e.ext);
+ evs.forEach(e=>{lines.push('BEGIN:VEVENT','UID:'+e.n.id+'-'+e.t+'@noteberry','DTSTART:'+f(e.t),'DTEND:'+f(e.t+1800e3),'SUMMARY:'+(e.n.title||'Noteberry').replace(/[\r\n]/g,' '),'END:VEVENT')});
+ lines.push('END:VCALENDAR');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar'}));a.download='noteberry-takvim.ics';a.click();
+ toast(T('Kaydedildi'));
+}
+function icsSyncSheet(){
+ const cnt=(S.extCal||[]).length;
+ sheet(`<h4>${T('Takvim eşitle (.ics)')}</h4>
+  <button class="srow" data-ic="imp">${I('down')}${T('Takvim içe aktar (.ics)')}</button>
+  <button class="srow" data-ic="exp">${I('share')}${T('Takvimi dışa aktar (.ics)')}</button>
+  ${cnt?`<button class="srow red" data-ic="clr">${I('trash')}${T('Harici etkinlikleri temizle')} (${cnt})</button>`:''}`,
+ b=>{
+  if(b.dataset.ic==='imp'){const i=document.createElement('input');i.type='file';i.accept='.ics,text/calendar';i.onchange=async()=>{const f=i.files[0];if(!f)return;importICS(await f.text());closeSheet()};i.click()}
+  else if(b.dataset.ic==='exp'){exportICS();closeSheet()}
+  else if(b.dataset.ic==='clr'){S.extCal=[];save();closeSheet();renderAll();toast(T('Kaydedildi'))}
+ });
+}
 function renderMainShell(){
  $('#main').innerHTML=`<div class="top">
   <label class="search">${I('search')}<input id="q" type="search" enterkeyhint="search" placeholder="${T('Notlarda ara')}" value="${esc(V.q)}"></label>
@@ -788,7 +1315,7 @@ function renderMainShell(){
  let swx=0,swy=0;home.addEventListener('touchstart',e=>{swx=e.touches[0].clientX;swy=e.touches[0].clientY},{passive:true});
  home.addEventListener('touchend',e=>{if(V.f!=='cal')return;const dx=e.changedTouches[0].clientX-swx,dy=e.changedTouches[0].clientY-swy;if(Math.abs(dx)>70&&Math.abs(dy)<50)calNav(dx<0?1:-1)},{passive:true});
  home.addEventListener('contextmenu',e=>{const c=e.target.closest('[data-open]');if(!c)return;e.preventDefault();if(!lpFired){cancel();V.f==='trash'?trashSheet(note(c.dataset.open)):noteMenu(c.dataset.open)}});
- home.addEventListener('click',e=>{if(e.target.closest('[data-sort]'))return sortSheet();if(V.f==='cal'&&calClick(e))return;if(V.f==='today'){const ok=e.target.closest('[data-ok]');if(ok){const n=note(ok.dataset.ok);if(n)toggleOcc(n,+ok.dataset.t);return renderAll()}if(e.target.closest('[data-tadd]'))return daySheet(Date.now())}const ce=e.target.closest('[data-cedit]');if(ce)return catSheet(ce.dataset.cedit);const rn=e.target.closest('[data-rn]');if(rn)return rn.dataset.rn[0]==='s'?spaceRename(rn.dataset.rn.slice(2)):catSheet(rn.dataset.rn);const m=e.target.closest('[data-members]');if(m)return membersSheet(m.dataset.members);if(e.target.closest('[data-signin]'))return signIn();
+ home.addEventListener('click',e=>{const cl=e.target.closest('[data-coll]');if(cl&&cl.dataset.coll){const k='coll_'+cl.dataset.coll;ls.set(k,ls.get(k)==='1'?'0':'1');return renderHome()}if(e.target.closest('[data-newbook]'))return newBookSheet();if(e.target.closest('[data-addinf]'))return newNote('text',true);const ds=e.target.closest('[data-daysh]');if(ds){stripOff+=+ds.dataset.daysh;return renderHome()}if(e.target.closest('[data-daytod]')){stripOff=0;V.f=V.f.startsWith('day:')?'today':'all';return renderAll()}if(e.target.closest('[data-togstrip]')){ls.set('daystrip',ls.get('daystrip')==='0'?'1':'0');return renderHome()}const dp=e.target.closest('[data-daypick]');if(dp){V.f='day:'+dp.dataset.daypick;return renderAll()}const da=e.target.closest('[data-dadd]');if(da)return daySheet(+da.dataset.dadd);const aok=e.target.closest('[data-aok]');if(aok){const n=note(aok.dataset.aok);if(n)toggleOcc(n,+aok.dataset.t);return renderAll()}const afoc=e.target.closest('[data-afoc]');if(afoc){const n=note(afoc.dataset.afoc);return openFocus(n,+afoc.dataset.t||Date.now())}if(e.target.closest('[data-tadd2]'))return daySheet(Date.now());if(e.target.closest('[data-vmode]')){ls.set('grid',ls.get('grid')==='list'?'grid':'list');return renderHome()}if(e.target.closest('[data-hfocus]'))return openFocus(null,Date.now());if(e.target.closest('[data-hsum]'))return summarySheet();if(e.target.closest('[data-emptytrash]')){const tr=trashed();if(!tr.length)return;tr.forEach(purgeNote);renderAll();return toast(T('Çöp kutusu boşaltıldı'))}if(e.target.closest('[data-sort]'))return sortSheet();if(V.f==='cal'&&calClick(e))return;if(V.f==='today'||V.f.startsWith('day:')){const ok=e.target.closest('[data-ok]');if(ok){const n=note(ok.dataset.ok);if(n)toggleOcc(n,+ok.dataset.t);return renderAll()}const fc=e.target.closest('[data-focus]');if(fc){const n=note(fc.dataset.focus);return openFocus(n,+fc.dataset.t||Date.now())}const hb=e.target.closest('[data-hab]');if(hb){const n=note(hb.dataset.hab);if(n)return habitSheet(n)}if(e.target.closest('[data-sum]'))return summarySheet();if(e.target.closest('[data-tadd]'))return daySheet(Date.now())}const ce=e.target.closest('[data-cedit]');if(ce)return catSheet(ce.dataset.cedit);const rn=e.target.closest('[data-rn]');if(rn)return rn.dataset.rn[0]==='s'?spaceRename(rn.dataset.rn.slice(2)):catSheet(rn.dataset.rn);const m=e.target.closest('[data-members]');if(m)return membersSheet(m.dataset.members);if(e.target.closest('[data-signin]'))return signIn();
   const f=e.target.closest('[data-f]');if(f){if(lpFired){lpFired=false;return}V.f=f.dataset.f;renderAll();return}
   const c=e.target.closest('[data-open]');if(!c)return;if(lpFired){lpFired=false;return}if(V.f==='trash')return trashSheet(note(c.dataset.open));openNote(c.dataset.open)});
 }
@@ -806,14 +1333,32 @@ function sheet(html,onClick,onClose){
 }
 function closeSheet(fromPop){const bg=$('#sheetbg');if(!bg)return;bg._close&&bg._close();bg.remove();if(!fromPop&&bg._hist)dropLayer()}
 function quickSheet(){
+ const allT=[...(S.templates||[]),...TPL];
  sheet(`<h4>${T('Yeni not')}</h4><div class="qgrid">
   <button class="qbtn" data-q="text">${I('text')}${T('Yazı')}</button><button class="qbtn" data-q="check">${I('list')}${T('Liste')}</button><button class="qbtn" data-q="draw">${I('pen')}${T('Çizim')}</button>
   <button class="qbtn" data-q="rec">${I('rec')}${T('Ses kaydı')}</button><button class="qbtn hot" data-q="dict">${I('mic')}${T('Sesle yaz')}</button><button class="qbtn" data-q="ocr">${I('scan')}${T('Fotoğraftan yazı')}</button></div>
-  <button class="srow tplrow" data-q="tpl">${I('tpl')}${T('Şablondan başla')}<span class="chk">${TPL.length} ${EN?'templates':'şablon'} ›</span></button>
-  <button class="srow tplrow shrow" data-q="space">${I('users')}${T('Ortak alan oluştur ve davet et')}<span class="chk">›</span></button>
-  ${me?SH.spaces.filter(canEdit).map(sp=>`<button class="srow" data-qs="${sp.id}">${I('users')}${EN?'Add a note to '+esc(sp.name):esc(sp.name)+' alanına not ekle'}<span class="chk">${EN?pl(sp.members.length,'person','people'):sp.members.length+' kişi'}</span></button>`).join(''):''}`,
- b=>{if(b.dataset.qs){closeSheet();V.f='s:'+b.dataset.qs;renderAll();return newNote('text',true)}const t=b.dataset.q;if(!t)return;if(t==='tpl')return tplSheet();if(t==='space')return spaceNewSheet();closeSheet();
+  <div class="qsec">${EN?'Quick Actions & Rich Blocks':'Hızlı Başlat & Zengin Bloklar'}</div>
+  <div class="qchips">
+   <button class="qchip" data-q="book">${I('folder')}${EN?'New notebook':'Yeni defter'}</button>
+   <button class="qchip" data-q="task">${I('cal')}${T('Görev ekle')}</button>
+   <button class="qchip" data-q="habit">${I('rep')}${T('Alışkanlık')}</button>
+   <button class="qchip" data-q="focus">${I('play')}${T('Odaklan')}</button>
+   <button class="qchip" data-q="journal">${I('doc')}${EN?'Daily journal':'Günlük'}</button>
+   <button class="qchip" data-q="table">${I('table')}${T('Tablo')}</button>
+   <button class="qchip" data-q="toggle">${I('chev')}${T('Akordiyon')}</button>
+   <button class="qchip" data-q="code">${I('code')}${T('Kod')}</button>
+   <button class="qchip" data-q="locnote">${I('loc')}${EN?'Location note':'Konum notu'}</button>
+   <button class="qchip" data-q="sum">${I('chart')}${T('Özet')}</button>
+  </div>
+  <div class="qsec">${T('Şablonlar')}</div>
+  <div class="qchips">${allT.slice(0,8).map(t=>`<button class="qchip" data-qtp="${t.k}"><span class="dot" style="${colVars(t.color)};background:linear-gradient(135deg,var(--pas),var(--tint))"></span>${esc(t.name)}</button>`).join('')}<button class="qchip" data-q="tpl">${I('tpl')}${EN?'All':'Tümü'} (${allT.length}) ›</button></div>`,
+ b=>{if(b.dataset.qs){closeSheet();V.f='s:'+b.dataset.qs;renderAll();return newNote('text',true)}
+  if(b.dataset.qtp){const t=allT.find(x=>x.k===b.dataset.qtp);if(!t)return;closeSheet();return newNote('text',false,t)}
+  const t=b.dataset.q;if(!t)return;if(t==='tpl')return tplSheet();if(t==='book')return newBookSheet();if(t==='task'||t==='habit'){closeSheet();daySheet(V.f.startsWith('day:')?+V.f.slice(4):Date.now());if(t==='habit')setTimeout(()=>$('#crep [data-rp="d"]')?.click(),60);return}if(t==='focus'){closeSheet();return openFocus(null,Date.now())}if(t==='sum'){closeSheet();return summarySheet()}closeSheet();
+  if(t==='journal'){const dt=new Date().toLocaleDateString(LOC,{day:'numeric',month:'long',weekday:'long'});return newNote('text',false,{color:'o',title:dt,blocks:[txb(EN?'How was today?\n':'Bugün nasıl geçti?\n'),{type:'toggle',title:EN?'Gratitude & highlights':'İyi gidenler & notlar',body:'',open:true},ck([EN?'Tomorrow’s top priority':'Yarının ilk önceliği'])]})}
+  if(t==='locnote'){newNote('text',true);return setTimeout(()=>locSheet(cur),150)}
   if(t==='ocr'){newNote('text',false);return ocrInto(cur)}
+  if(t==='table'||t==='toggle'||t==='code'){newNote('text',true);cur.blocks=[];addBlock(t);return}
   newNote(t==='check'||t==='draw'?t:'text',t==='text'||t==='blank');
   if(t==='dict')toggleDict();else if(t==='rec')startRec();});
 }
@@ -831,6 +1376,7 @@ function noteMenu(id){
   ${isTWA()?`<button class="srow" data-m="widget">${I('plus')}${T('Ana ekrana widget olarak ekle')}</button>`:''}
   ${n.spaceId?'':`<button class="srow" data-m="lock">${I('lock')}${n.locked?T('Kilidi kaldır'):T('Notu kilitle')}</button>`}
   <button class="srow" data-m="rem">${I('bell')}${T('Hatırlatıcı')}${rem(n.id)&&!rem(n.id).done?`<span class="chk">${fmtWhen(rem(n.id).at)}</span>`:''}</button>
+  <button class="srow" data-m="tpl">${I('tpl')}${T('Şablon olarak kaydet')}</button>
   <button class="srow" data-m="arch">${I('arch')}${n.archived?T('Arşivden çıkar'):T('Arşivle')}</button>
   <button class="srow red" data-m="del">${I('trash')}${T('Çöp kutusuna taşı')}</button>`,
  b=>{
@@ -839,6 +1385,7 @@ function noteMenu(id){
   else if(b.dataset.mf!==undefined)n.folderId=b.dataset.mf;
   else if(b.dataset.mc!==undefined)n.color=b.dataset.mc;
   else if(b.dataset.m==='rem'){return remindSheet(n)}
+  else if(b.dataset.m==='tpl'){saveAsTemplate(n);closeSheet();return}
   else if(b.dataset.m==='lock'){return toggleLock(n)}
   else if(b.dataset.m==='widget'){closeSheet();return sendWidget(n,'pin')}
   else if(b.dataset.m==='del'){trashNote(n);closeSheet();renderAll();return}
@@ -865,6 +1412,10 @@ function settingsSheet(){
   ${[['auto',T('Otomatik (telefona uyar)')],['light',EN?'Light':'Açık'],['dark',T('Koyu')]].map(([k,l])=>`<button class="srow" data-th="${k}">${l}${th===k?'<span class="chk">✓</span>':''}</button>`).join('')}
   <div class="hint">${T('Renk teması')}</div>
   <div class="pals">${PALS.map(([k,l,h,bg])=>`<button data-pal="${k}" class="${(ls.get('pal')||'kum')===k?'on':''}"><i style="background:linear-gradient(135deg,${h},${bg})"></i>${l}</button>`).join('')}</div>
+  <div class="hint">${EN?'Accent theme (highlights & borders)':'Vurgu teması (yazı ve kutu kenarları)'}</div>
+  <div class="acgrid">${ACCS.map(([k,l,c])=>`<button data-acc="${k}" title="${l}" class="${(ls.get('accpal')||'')===k?'on':''}" style="background:${c}"></button>`).join('')}</div>
+  <div class="hint">${EN?'Box border style':'Kutu çerçeve stili'}</div>
+  <div class="repc">${[['soft',EN?'Soft':'Yumuşak'],['bold',EN?'Bold':'Belirgin'],['glow',EN?'Glow':'Işıltılı']].map(([k,l])=>`<button data-bdr="${k}" class="${(ls.get('bdr')||'soft')===k?'on':''}">${l}</button>`).join('')}</div>
   <div class="hint">${T('Bildirimler')}</div>
   ${NTOK?(ls.get('nperm')==='0'?('<div class="hint">'+T('Noteberry\'nin bildirim izni kapalı. Telefonun ')+'<b>'+T('Ayarlar → Uygulamalar → Noteberry → Bildirimler')+'</b>'+(EN?'':' ')+T('bölümünden aç, sonra Noteberry\'yi kapatıp yeniden aç.')+'</div>'):('<div class="hint">'+T('Açık: bildirimler doğrudan Noteberry uygulamasına gelir (uygulama kapalıyken de).')+'</div>'+'<button class="srow" data-s="pushchk">')+I('bell')+(T('Bildirim kaydını kontrol et')+'</button>')):!('Notification'in window)?('<div class="hint">'+T('Bu tarayıcı bildirim desteklemiyor.')+'</div>'):Notification.permission==='granted'?('<div class="hint">'+T('Açık: yeni ortak notlar, yorumlar ve hatırlatıcılar için bildirim gelir.')+'</div>'+'<button class="srow" data-s="pushchk">')+I('bell')+(T('Uygulama kapalıyken bildirimi kontrol et')+'</button>'):Notification.permission==='denied'?('<div class="hint">'+T('Bildirim izni kapalı. Telefonun ')+'<b>'+T('Ayarlar → Uygulamalar → Noteberry → Bildirimler')+'</b>'+(EN?'':' ')+T('bölümünden aç, sonra uygulamayı kapatıp yeniden aç.')+'</div>'):`<button class="srow" data-s="notify">${I('bell')}${T('Bildirimleri aç')}</button>`}
   <div class="hint">${T('Bulut eşitleme')}</div><div class="srow syncrow">${I('up')}<span id="syncst">${syncLine()}</span></div>
@@ -874,10 +1425,11 @@ function settingsSheet(){
   <div class="hint">${T('Google Takvim')}</div>
   <button class="srow" data-s="gcal">${I('cal')}${T('Hatırlatıcıları Google Takvime de ekle')}<span class="chk">${ls.get('gcal')==='1'?T('Açık'):T('Kapalı')}</span></button>
   <div class="hint">${T('Açıkken her hatırlatıcıda takvim dolu açılır, Kaydet’e basarsın. Tek tek eklemek için hatırlatıcı ekranındaki düğmeyi kullan.')}</div>
-  <div class="hint">${T('Hesap ve ortak alanlar')}</div>
-  ${me?`<div class="hint">${esc(me.name)} · ${esc(me.email)}</div><button class="srow" data-s="signout">${I('out')}${T('Çıkış yap')}</button>`:sharedHint().replace('class="nav"','class="srow"')}
+  ${me?`<div class="hint">${T('Hesap')}</div><div class="hint">${esc(me.name)} · ${esc(me.email)}</div><button class="srow" data-s="signout">${I('out')}${T('Çıkış yap')}</button>`:''}
   <div class="hint">${T('Uygulama')}</div>
-  <div class="hint">${T('Tarayıcı:')} ${/SamsungBrowser/.test(navigator.userAgent)?'Samsung Internet':/Chrome\//.test(navigator.userAgent)?'Chrome':T('diğer')} · ${EN?'version':'sürüm'} 2026-12-12</div>
+  <button class="srow" data-s="arch">${I('arch')}${T('Arşiv')}<span class="chk">${arch().length}</span></button>
+  <button class="srow" data-s="trash">${I('trash')}${T('Çöp kutusu')}<span class="chk">${trashed().length}</span></button>
+  <div class="hint">${T('Tarayıcı:')} ${/SamsungBrowser/.test(navigator.userAgent)?'Samsung Internet':/Chrome\//.test(navigator.userAgent)?'Chrome':T('diğer')} · ${EN?'version':'sürüm'} 2026-12-24</div>
   ${standalone?('<div class="hint">'+T('Uygulama olarak yüklü.')+'</div>'):installEv?`<button class="srow" data-s="install">${I('down')}${T('Ana ekrana yükle')}</button>`:`<div class="hint">${ios?T('Safari’de Paylaş → “Ana Ekrana Ekle” ile uygulama gibi kurabilirsin.'):T('Chrome menüsünden “Ana ekrana ekle / Uygulamayı yükle” ile kurabilirsin.')}</div>`}
   <div class="hint">${T('Kişisel notların bu cihazda saklanır. Ortak alan notları bulutta durur, her cihazdan açılır.')}</div>`,
  async b=>{
@@ -886,16 +1438,20 @@ function settingsSheet(){
   if(b.dataset.s==='notify'){closeSheet();const ok=await askNotify();toast(ok?T('Bildirimler açıldı'):T('Bildirim izni verilmedi'));return}
   if(b.dataset.s==='pin'){return pinSetup()}
   if(b.dataset.s==='bio'){if(S.lock.cred){delete S.lock.cred;save();b.querySelector('.chk').textContent=T('Kapalı');return}const ok=await bioSetup();b.querySelector('.chk').textContent=ok?T('Açık'):T('Kapalı');return}
+  if(b.dataset.s==='arch'){closeSheet();V.f='arch';renderAll();return}
+  if(b.dataset.s==='trash'){closeSheet();V.f='trash';renderAll();return}
   if(b.dataset.s==='gcal'){const on=ls.get('gcal')!=='1';ls.set('gcal',on?'1':'0');b.querySelector('.chk').textContent=on?T('Açık'):T('Kapalı');toast(on?T('Hatırlatıcılar Google Takvime de eklenecek'):T('Google Takvim kapatıldı'));return}
   if(b.dataset.s==='signout'){closeSheet();try{google.accounts.id.disableAutoSelect()}catch(e){}auth?.signOut();return}
   if(b.dataset.pal){applyPal(b.dataset.pal);document.querySelectorAll('.pals button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b.dataset.acc!==undefined){applyAcc(b.dataset.acc);document.querySelectorAll('.acgrid button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b.dataset.bdr){applyBdr(b.dataset.bdr);b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(b.dataset.lang){if(b.dataset.lang!==LANG){ls.set('lang',b.dataset.lang);location.reload()}return}
   if(b.dataset.th){applyTheme(b.dataset.th);closeSheet();renderAll();if(cur)renderBlocks()}
   else if(b.dataset.s==='install'&&installEv){installEv.prompt();installEv=null;closeSheet()}
  });
 }
 $('#tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const t=b.dataset.tab;
- if(t==='new'){if(V.f==='cal')daySheet(CV.v==='d'||CV.d.getMonth()!==new Date().getMonth()?+CV.d:Date.now());else quickSheet()}else if(t==='folders')foldersSheet();else if(t==='settings')settingsSheet();
+ if(t==='new'){if(V.f==='cal')daySheet(CV.v==='d'||CV.d.getMonth()!==new Date().getMonth()?+CV.d:Date.now());else quickSheet()}else if(t==='books'){V.f='books';V.q='';$('#q').value='';renderAll();$('#main').scrollTo({top:0})}else if(t==='folders')foldersSheet();else if(t==='settings')settingsSheet();
  else if(t==='cal'){if(V.f==='cal'){CV.d=d0(Date.now());CV.scrolled=0}V.f='cal';V.q='';$('#q').value='';renderAll();$('#main').scrollTo({top:0})}
  else{V.f='all';V.q='';$('#q').value='';renderAll();$('#main').scrollTo({top:0,behavior:'smooth'})}});
 const renderAll=()=>{renderSide();renderHome()};
@@ -964,15 +1520,37 @@ const TPL=[
  {k:'lesson',name:T('Ders notu'),color:'u',title:T('Ders: '),blocks:[txb(T('Konu:')),txb(T('Önemli noktalar:')),ck([T('Tekrar et'),T('Soru çöz')]),txb(T('Sorular:'))]},
  {k:'travel',name:T('Seyahat çantası'),color:'o',title:T('Çanta listesi'),blocks:[ck([T('Kimlik / pasaport'),T('Şarj aleti'),T('Kıyafet'),T('Diş fırçası'),T('İlaçlar'),T('Kulaklık')])]},
  {k:'recipe',name:T('Tarif'),color:'y',title:T('Tarif: '),blocks:[txb(T('Kaç kişilik:  · Süre: ')),txb(T('Malzemeler:')),ck(['']),txb(T('Yapılışı:\n1. '))]},
- {k:'goal',name:T('Hedef takibi'),color:'m',title:T('Hedefim'),blocks:[txb(T('Neden önemli:')),ck([T('1. adım'),T('2. adım'),T('3. adım')]),txb(T('Son tarih:'))]}];
+ {k:'goal',name:T('Hedef takibi'),color:'m',title:T('Hedefim'),blocks:[txb(T('Neden önemli:')),ck([T('1. adım'),T('2. adım'),T('3. adım')]),txb(T('Son tarih:'))]},
+ {k:'journal',name:EN?'Daily journal':'Günlük',color:'o',title:EN?'Daily Journal':'Günlüğüm',blocks:[txb(EN?'Today’s thoughts:':'Bugünden notlar:'),{type:'toggle',title:EN?'3 things I’m grateful for':'İyi ki dediklerim',body:'1. \n2. \n3. ',open:true},txb(EN?'Tomorrow’s focus:':'Yarın için niyetim:')]},
+ {k:'budget',name:EN?'Budget & expenses':'Bütçe / Harcama',color:'g',title:EN?'Monthly Budget':'Aylık Bütçe',blocks:[{type:'table',rows:[[EN?'Item':'Kalem',EN?'Category':'Kategori',EN?'Amount':'Tutar'],['','',''],['','','']]}]},
+ {k:'exam',name:EN?'Study & exam plan':'Sınav / Çalışma planı',color:'v',title:EN?'Study Plan':'Çalışma Planım',blocks:[{type:'table',rows:[[EN?'Subject':'Ders',EN?'Topic':'Konu',EN?'Status':'Durum'],['','',''],['','','']]},ck([EN?'Solve practice test':'Deneme çöz',EN?'Review mistakes':'Yanlışları tekrar et'])]},
+ {k:'workout',name:EN?'Workout log':'Spor programı',color:'c',title:EN?'Workout':'Antrenman',blocks:[{type:'table',rows:[[EN?'Exercise':'Hareket',EN?'Sets':'Set',EN?'Reps':'Tekrar'],['','',''],['','','']]},ck([EN?'Warm-up 10 min':'10 dk ısınma',EN?'Stretching':'Esneme'])]},
+ {k:'media',name:EN?'Books & movies':'Kitap / Film listesi',color:'p',title:EN?'Watch & Read List':'İzleme & Okuma Listesi',blocks:[{type:'table',rows:[[EN?'Title':'Ad',EN?'Type':'Tür',EN?'Rating':'Puan'],['','',''],['','','']]}]},
+ {k:'project',name:EN?'Project plan':'Proje planı',color:'b',title:EN?'Project: ':'Proje: ',blocks:[{type:'toggle',title:EN?'Goal & scope':'Amaç ve kapsam',body:'',open:true},{type:'toggle',title:EN?'Notes & links':'Notlar ve kaynaklar',body:'',open:false},ck([EN?'Research':'Araştırma',EN?'Draft':'Taslak',EN?'Review':'Son kontrol'])]}];
 const tplBlocks=t=>JSON.parse(JSON.stringify(t.blocks)).map(b=>({id:uid(),...b}));
-function tplSheet(){sheet(`<h4>${T('Şablonlar')}</h4>${TPL.map(t=>`<button class="srow" data-tp="${t.k}"><span class="dot" style="${colVars(t.color)};background:linear-gradient(135deg,var(--pas),var(--tint))"></span>${t.name}</button>`).join('')}`,
- b=>{const t=TPL.find(x=>x.k===b.dataset.tp);if(!t)return;closeSheet();newNote('text',false,t)})}
+function saveAsTemplate(n){
+ if(!n)return;S.templates=S.templates||[];
+ const blks=JSON.parse(JSON.stringify(n.blocks.filter(b=>b.type!=='audio'&&b.type!=='file'))).map(({id,...r})=>r);
+ if(!blks.length)blks.push({type:'text',text:''});
+ const nm=(n.title||'').trim()||T('Başlıksız not');
+ S.templates.unshift({k:'u_'+uid(),name:nm,color:n.color||rcol(),title:nm,blocks:blks,custom:true});
+ save();toast(T('Şablon kaydedildi'));
+}
+function tplSheet(){
+ const ut=S.templates||[];
+ sheet(`<h4>${T('Şablonlar')}</h4>
+  ${ut.length?`<div class="hint">${T('Benim şablonlarım')}</div>${ut.map(t=>`<div class="drow" style="gap:4px"><button class="srow" style="flex:1" data-tp="${t.k}"><span class="dot" style="${colVars(t.color)};background:linear-gradient(135deg,var(--pas),var(--tint))"></span>${esc(t.name)}</button><button class="ib" data-dtp="${t.k}" aria-label="${T('Sil')}">${I('trash')}</button></div>`).join('')}<div class="hint">${T('Hazır şablonlar')}</div>`:''}
+  ${TPL.map(t=>`<button class="srow" data-tp="${t.k}"><span class="dot" style="${colVars(t.color)};background:linear-gradient(135deg,var(--pas),var(--tint))"></span>${t.name}</button>`).join('')}`,
+ b=>{
+  if(b.dataset.dtp){S.templates=(S.templates||[]).filter(x=>x.k!==b.dataset.dtp);save();toast(T('Şablon silindi'));return tplSheet()}
+  const t=[...(S.templates||[]),...TPL].find(x=>x.k===b.dataset.tp);if(!t)return;closeSheet();newNote('text',false,t);
+ });
+}
 /* ---------- Android widget köprüsü ---------- */
 const isTWA=()=>ls.get('twa')==='1';
 const wList=()=>{try{return JSON.parse(ls.get('wnotes')||'[]')}catch(e){return[]}};
 function pastelHex(c){if(!c)return'#ffffff';if(c[0]!=='#')return(PAL[c]||[])[1]||'#ffffff';const v=parseInt(c.slice(1),16),m=x=>Math.round(x*.3+255*.7);return'#'+[v>>16,v>>8&255,v&255].map(m).map(x=>x.toString(16).padStart(2,'0')).join('')}
-function widgetBody(n){return n.blocks.map(b=>b.type==='text'?b.text:b.type==='check'?ord(b).map(j=>b.items[j]).map(i=>(i.d?'☑ ':'☐ ')+i.t).join('\n'):'').filter(Boolean).join('\n').slice(0,900)}
+function widgetBody(n){return n.blocks.map(b=>b.type==='text'?b.text:b.type==='check'?ord(b).map(j=>b.items[j]).map(i=>(i.d?'☑ ':'☐ ')+i.t).join('\n'):b.type==='toggle'?(b.title||'')+'\n'+(b.body||''):b.type==='code'?b.code:b.type==='table'?(b.rows||[]).map(r=>r.join(' | ')).join('\n'):'').filter(Boolean).join('\n').slice(0,900)}
 function sendWidget(n,a){
  const q=new URLSearchParams({a,id:n.id,t:n.title||T('Başlıksız not'),b:widgetBody(n),c:pastelHex(n.color)});
  if(a==='pin'){const w=wList();if(!w.includes(n.id)){w.push(n.id);ls.set('wnotes',JSON.stringify(w))}toast(T('Ana ekrana ekleniyor…'))}
@@ -1022,7 +1600,7 @@ function newNote(type='text',focusTitle=true,tpl){
 function openNote(id,focusTitle){const n=note(id);if(n&&isLocked(n))return askUnlock(n).then(ok=>ok&&openNote(id,focusTitle));
  const push=()=>{if(location.hash!=='#not-'+id)history.pushState(null,'','#not-'+id)};showEditor(id,focusTitle);if(backP){const p=backP;backP=null;p.then(push)}else push()}
 function closeNote(){
- if(rec)stopRec();stopDict();
+ if(rec)stopRec();stopDict();$('#linkpop')?.remove();
  if(cur&&cur.spaceId){if(isEmpty(cur)&&cur.createdBy?.uid===me?.uid)delShared(cur);else flushW(cur)}
  else if(cur&&isEmpty(cur)){S.notes=S.notes.filter(n=>n!==cur);save()}
  if(cur&&isTWA()&&wList().includes(cur.id)&&!cur.deletedAt&&cur._wsig!==widgetBody(cur)+cur.title+cur.color)try{sendWidget(cur,'up')}catch(e){}
@@ -1030,7 +1608,33 @@ function closeNote(){
  if(location.hash.startsWith('#not-'))history.pushState(null,'',location.pathname+location.search);
  renderAll();
 }
-const touch=()=>{if(!cur)return;cur.updated=Date.now();if(cur.spaceId)shWrite(cur);else save()};
+function snapNote(n,force){
+ if(!n||isEmpty(n))return;
+ const h=n.history=n.history||[],now=Date.now(),last=h[0];
+ const blks=JSON.parse(JSON.stringify(n.blocks.filter(b=>b.type!=='audio')));
+ const sig=JSON.stringify([n.title||'',blks]);
+ if(!force&&last&&(now-last.at<90e3||last._sig===sig))return;
+ if(last&&last._sig===sig)return;
+ h.unshift({at:now,by:me?.name||'',title:n.title||'',blocks:blks,_sig:sig});
+ if(h.length>12)h.length=12;
+}
+function historySheet(n){
+ const h=n.history||[];
+ sheet(`<h4>${T('Sürüm geçmişi')}</h4>
+  ${h.length?h.map((v,i)=>`<div class="vrow"><div class="vm"><b>${esc(v.title||T('Başlıksız not'))}</b><small>${new Date(v.at).toLocaleString(LOC,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${v.by?' · '+esc(v.by):''} · ${v.blocks.length} blok</small></div><button class="tbtn" data-rv="${i}">${T('Bu sürüme dön')}</button></div>`).join(''):`<div class="hint">${T('Henüz kayıtlı sürüm yok. Notu düzenledikçe eski sürümler burada birikir.')}</div>`}`,
+ b=>{
+  if(b.dataset.rv===undefined)return;
+  const v=h[+b.dataset.rv];if(!v)return;
+  snapNote(n,true);
+  n.title=v.title||'';
+  n.blocks=JSON.parse(JSON.stringify(v.blocks)).map(x=>({id:x.id||uid(),...x}));
+  n.updated=Date.now();
+  if(n.spaceId)shWrite(n,true);else save();
+  closeSheet();if(cur===n){$('#ttl').value=n.title;renderBlocks();renderBacklinks()}
+  toast(T('Önceki sürüme dönüldü'));
+ });
+}
+const touch=()=>{if(!cur)return;snapNote(cur,false);cur.updated=Date.now();if(cur.spaceId)shWrite(cur);else save()};
 const isRO=()=>!!(cur?.spaceId&&!canEdit(space(cur.spaceId)));
 function showEditor(id,focusTitle){
  cur=note(id);if(!cur){closeNote();return}
@@ -1046,12 +1650,13 @@ function showEditor(id,focusTitle){
    <button class="ib" data-a="more" aria-label="${T('Diğer')}">${I('dots')}</button><button class="donebtn" data-a="close" aria-label="${T('Bitti')}">${I('check')}<span>${T('Bitti')}</span></button></div>
   <div class="edbody" id="edbody"><div class="edin">
    <input class="ttl" id="ttl" placeholder="${T('Başlık')}" value="${esc(n.title)}"${ro?' readonly':''}>
-   <div class="dline" id="dline"></div>${sp?'<div class="byline" id="byline"></div>':''}<div class="tags" id="tags"${sp?' hidden':''}></div><div id="blocks"></div><div class="partial" id="partial" hidden></div>${sp?'<div id="social" class="social"></div>':''}</div></div>
+   <div class="dline" id="dline"></div>${sp?'<div class="byline" id="byline"></div>':''}<div class="tags" id="tags"${sp?' hidden':''}></div><div id="blocks"></div><div class="partial" id="partial" hidden></div><div id="blinks"></div>${sp?'<div id="social" class="social"></div>':''}</div></div>
   <div class="dock" id="dock">
    <button data-add="text">${I('text')}<span>${T('Metin')}</span></button><button data-add="check">${I('list')}<span>${T('Liste')}</span></button>
-   <button data-add="draw">${I('pen')}<span>${T('Çizim')}</span></button><button data-a="attach">${I('clip')}<span>${T('Ekle')}</span></button>${sp?'':`<button data-a="rec" id="recBtn">${I('rec')}<span>${T('Ses kaydı')}</span></button>`}
+   <button data-add="draw">${I('pen')}<span>${T('Çizim')}</span></button><button data-a="richblk">${I('blocks')}<span>${T('Bloklar')}</span></button><button data-a="attach">${I('clip')}<span>${T('Ekle')}</span></button>${sp?'':`<button data-a="rec" id="recBtn">${I('rec')}<span>${T('Ses kaydı')}</span></button>`}
    <button data-a="dict" id="dictBtn">${I('mic')}<span>${T('Dikte')}</span></button></div></div>`;
- renderDline();if(!sp)renderTags();renderBlocks();renderByline();openSocial(n);if(!ro)setTimeout(edTour,700);
+ renderDline();if(!sp)renderTags();renderBlocks();renderBacklinks();renderByline();openSocial(n);if(!ro)setTimeout(edTour,700);
+ snapNote(n,true);
  $('#ttl').oninput=e=>{n.title=e.target.value;touch()};
  const fsel=$('#fsel');if(fsel)fsel.onchange=e=>{n.folderId=e.target.value;touch()};
  $('#ed').addEventListener('click',edClick);
@@ -1072,9 +1677,14 @@ function edClick(e){
  if(a==='pin'){n.pinned=!n.pinned;$('.edtop [data-a=pin]')?.classList.toggle('on',n.pinned);if($('#pop')){$('#pop').remove();dropLayer()}touch();return}
  if(a==='more'){const ex=$('#pop');if(ex){ex.remove();dropLayer();return}pushLayer();
   const p=document.createElement('div');p.className='pop';p.id='pop';
-  p.innerHTML=`<div style="font-size:12px;color:var(--mute);padding:2px 4px">${T('Not rengi')}</div>${swatches(n,'data-col')}<button class="prow" data-a="pin">${n.pinned?T('Sabitlemeyi kaldır'):T('Sabitle')}</button><button class="prow" data-a="ocr">${T('Fotoğraftan yazı ekle')}</button>${n.spaceId?'':`<button class="prow" data-a="lock">${n.locked?T('Kilidi kaldır'):T('Notu kilitle')}</button>`}<button class="del" data-a="delnote">${T('Çöp kutusuna taşı')}</button>`;
+  p.innerHTML=`<div style="font-size:12px;color:var(--mute);padding:2px 4px">${T('Not rengi')}</div>${swatches(n,'data-col')}<button class="prow" data-a="pin">${n.pinned?T('Sabitlemeyi kaldır'):T('Sabitle')}</button><button class="prow" data-a="savetpl">${T('Şablon olarak kaydet')}</button><button class="prow" data-a="hist">${T('Sürüm geçmişi')}</button><button class="prow" data-a="locrem">${T('Konum hatırlatıcısı')}</button><button class="prow" data-a="ocr">${T('Fotoğraftan yazı ekle')}</button>${n.spaceId?'':`<button class="prow" data-a="lock">${n.locked?T('Kilidi kaldır'):T('Notu kilitle')}</button>`}<button class="del" data-a="delnote">${T('Çöp kutusuna taşı')}</button>`;
   $('#ed').appendChild(p);p.querySelector('[data-ccol]').oninput=e=>{n.color=e.target.value;touch();setEdCol(n)};return}
  if(b.dataset.col!==undefined){n.color=b.dataset.col;touch();setEdCol(n);$('#pop')?.remove();dropLayer();return}
+ if(a==='savetpl'){$('#pop')?.remove();dropLayer();return saveAsTemplate(n)}
+ if(a==='hist'){$('#pop')?.remove();dropLayer();return historySheet(n)}
+ if(a==='locrem'){$('#pop')?.remove();dropLayer();return locSheet(n)}
+ if(a==='richblk')return richBlockSheet();
+ if(b.dataset.openlink){const tn=note(b.dataset.openlink);if(tn){openNote(tn.id)}return}
  if(a==='ocr'){$('#pop')?.remove();dropLayer();return ocrInto(n)}
  if(a==='lock'){$('#pop')?.remove();dropLayer();return toggleLock(n)}
  if(a==='delnote'){trashNote(n);cur=null;closeNote();return}
@@ -1092,8 +1702,60 @@ function edClick(e){
  else if(a==='clrchk'){blk.items=blk.items.filter(x=>!x.d);if(!blk.items.length)blk.items.push({t:'',d:false});touch();renderBlocks()}
  else if(ctrls[bid])ctrls[bid].click(b);
 }
+function richBlockSheet(){
+ sheet(`<h4>${T('Blok ekle')}</h4><div class="hint">${T('Kısa not, tablo, akordiyon veya kod bloğu')}</div>
+  <button class="srow" data-rb="table">${I('table')}${T('Tablo')}</button>
+  <button class="srow" data-rb="toggle">${I('chev')}${T('Akordiyon')}</button>
+  <button class="srow" data-rb="code">${I('code')}${T('Kod')}</button>
+  <button class="srow" data-rb="link">${I('link')}${T('Not bağla')} ([[...]])</button>`,
+ b=>{const k=b.dataset.rb;if(!k)return;closeSheet();if(k==='link')return linkPickerSheet();addBlock(k)});
+}
+function allLiveNotes(){return[...live(),...SH.spaces.flatMap(sp=>liveSp(sp.id))].filter(n=>n&&!n.deletedAt)}
+function findNoteByTitle(title){const q=title.trim().toLocaleLowerCase(LANG);if(!q)return null;return allLiveNotes().find(n=>(n.title||'').trim().toLocaleLowerCase(LANG)===q)}
+function parseNoteLinks(text){const out=[],re=/\[\[([^\[\]]+)\]\]/g;let m;while((m=re.exec(text||''))!==null){const tn=findNoteByTitle(m[1]);if(tn&&tn.id!==cur?.id&&!out.some(x=>x.id===tn.id))out.push(tn)}return out}
+function renderBacklinks(){
+ const el=$('#blinks');if(!el||!cur)return;
+ const myT=(cur.title||'').trim().toLocaleLowerCase(LANG);
+ if(!myT){el.innerHTML='';return}
+ const backs=allLiveNotes().filter(n=>n.id!==cur.id&&plain(n).toLocaleLowerCase(LANG).includes('[['+myT+']]'));
+ el.innerHTML=backs.length?`<div class="blinks"><h5>${I('link')}${T('Bu nota bağlananlar')} (${backs.length})</h5><div class="nlinks">${backs.map(n=>`<button type="button" class="nlink" data-openlink="${n.id}">${I('link')}${esc(n.title||T('Başlıksız not'))}</button>`).join('')}</div></div>`:'';
+}
+function linkPickerSheet(insertCb){
+ const others=allLiveNotes().filter(n=>n.id!==cur?.id&&(n.title||'').trim()).sort((a,b)=>b.updated-a.updated).slice(0,30);
+ sheet(`<h4>${T('Not bağla')}</h4>${others.length?others.map(n=>`<button class="srow" data-ln="${n.id}">${I('link')}${esc(n.title)}</button>`).join(''):`<div class="hint">${T('Burada henüz not yok. + ile hemen bir not oluştur.')}</div>`}`,
+ b=>{const tn=note(b.dataset.ln);if(!tn)return;closeSheet();const token=`[[${tn.title.trim()}]]`;
+  if(insertCb)return insertCb(token);
+  let tb=cur.blocks.find(x=>x.id===dictTarget&&x.type==='text')||cur.blocks.slice().reverse().find(x=>x.type==='text');
+  if(!tb)tb=addBlock('text');
+  tb.text=(tb.text?tb.text.replace(/\s+$/,'')+' ':'')+token+' ';
+  touch();renderBlocks();renderBacklinks();
+ });
+}
+function showLinkAuto(ta,b,q){
+ $('#linkpop')?.remove();
+ const hits=allLiveNotes().filter(n=>n.id!==cur?.id&&(n.title||'').trim()&&n.title.toLocaleLowerCase(LANG).includes(q.toLocaleLowerCase(LANG))).slice(0,6);
+ if(!hits.length)return;
+ const p=document.createElement('div');p.id='linkpop';p.className='linkpop';
+ p.innerHTML=hits.map(n=>`<button type="button" data-at="${esc(n.title.trim())}">${I('link')}<span>${esc(n.title.trim())}</span></button>`).join('');
+ p.onmousedown=e=>e.preventDefault();
+ p.onclick=e=>{const bt=e.target.closest('button');if(!bt)return;
+  const pos=ta.selectionStart,before=ta.value.slice(0,pos),after=ta.value.slice(pos);
+  const idx=before.lastIndexOf('[[');if(idx<0)return;
+  const ins='[['+bt.dataset.at+']] ';
+  ta.value=before.slice(0,idx)+ins+after;b.text=ta.value;autosize(ta);touch();
+  p.remove();renderTextLinks(b,ta.closest('[data-bid]'));renderBacklinks();
+  const np=idx+ins.length;ta.setSelectionRange(np,np);ta.focus();
+ };
+ document.body.appendChild(p);
+}
+function renderTextLinks(b,el){
+ const box=el?.querySelector('.nlinks');if(!box)return;
+ const links=parseNoteLinks(b.text);
+ box.innerHTML=links.map(tn=>`<button type="button" class="nlink" data-openlink="${tn.id}">${I('link')}${esc(tn.title)}</button>`).join('');
+ box.hidden=!links.length;
+}
 function addBlock(type,extra){
- const b={id:uid(),type,...(type==='text'?{text:''}:type==='check'?{items:[{t:'',d:false}]}:type==='draw'?{h:560,strokes:[]}:{}),...extra};
+ const b={id:uid(),type,...(type==='text'?{text:''}:type==='check'?{items:[{t:'',d:false}]}:type==='draw'?{h:560,strokes:[]}:type==='table'?{rows:[['',''],['','']]}:type==='toggle'?{title:'',body:'',open:true}:type==='code'?{lang:'',code:''}:{}),...extra};
  cur.blocks.push(b);touch();renderBlocks();
  const el=$(`[data-bid="${b.id}"]`);el?.scrollIntoView({behavior:'smooth',block:'center'});
  el?.querySelector('textarea,input[type=text]')?.focus();return b;
@@ -1106,21 +1768,57 @@ function renderBlocks(){
  Object.values(ctrls).forEach(c=>c.destroy&&c.destroy());ctrls={};
  const ctl=`<div class="bctl"><button class="ib" data-a="bup" aria-label="${T('Yukarı')}">${I('up')}</button><button class="ib" data-a="bdown" aria-label="${T('Aşağı')}">${I('down')}</button><button class="ib" data-a="bdel" aria-label="${T('Bloğu sil')}">${I('trash')}</button></div>`;
  $('#blocks').innerHTML=cur.blocks.map(b=>`<div class="blk" data-bid="${b.id}">${b.type==='text'?'':ctl}${
-  b.type==='text'?`<textarea class="tx" rows="1" placeholder="${T('Yazmaya başla…')}">${esc(b.text)}</textarea>`:
+  b.type==='text'?`<textarea class="tx" rows="1" placeholder="${T('Yazmaya başla…')}">${esc(b.text)}</textarea><div class="nlinks" hidden></div>`:
   b.type==='check'?`<div class="cks">${ord(b).map(j=>{const it=b.items[j];return`<label class="ck ${it.d?'done':''}"><input type="checkbox" ${it.d?'checked':''} data-j="${j}"><input type="text" value="${esc(it.t)}" data-j="${j}" placeholder="${cur.spaceId?T('Madde (@isim ile ata)'):T('Madde')}">${who(it,j)}</label>`}).join('')}</div>${b.items.some(i=>i.d)?`<button class="clr" data-a="clrchk">${EN?'Clear checked':'İşaretlileri temizle'} (${b.items.filter(i=>i.d).length})</button>`:''}`:
   b.type==='draw'?`<div class="draw"></div>`:
+  b.type==='table'?`<div class="tblw"><div class="tblsc"><table class="tbl">${(b.rows||[['',''],['','']]).map((r,ri)=>`<tr>${r.map((c,ci)=>`<td><input type="text" value="${esc(c)}" data-r="${ri}" data-c="${ci}" placeholder="${ri===0?T('Başlık'):''}"></td>`).join('')}</tr>`).join('')}</table></div>${isRO()?'':`<div class="tblctl"><button type="button" data-tb="ar">${T('Satır +')}</button><button type="button" data-tb="ac">${T('Sütun +')}</button><button type="button" data-tb="dr">${T('Satır −')}</button><button type="button" data-tb="dc">${T('Sütun −')}</button></div>`}</div>`:
+  b.type==='toggle'?`<div class="tog${b.open!==false?' open':''}"><div class="togh"><button type="button" class="togbtn" data-tg="1">${I('chev')}</button><input type="text" class="togi" value="${esc(b.title||'')}" placeholder="${T('Başlık…')}"></div><div class="togb"><textarea class="togtx" rows="1" placeholder="${T('Detaylar…')}">${esc(b.body||'')}</textarea></div></div>`:
+  b.type==='code'?`<div class="codeb"><div class="codeh"><input type="text" class="codel" value="${esc(b.lang||'')}" placeholder="js / sql / not"><button type="button" class="codecopy" data-cp="1">${I('copy')}${T('Kopyala')}</button></div><textarea class="codetx" rows="3" spellcheck="false" placeholder="// ...">${esc(b.code||'')}</textarea></div>`:
   b.type==='file'?fileHTML(b):
   `<div class="au"><audio controls preload="metadata"></audio><small>${fmtDur(b.dur||0)} · ${new Date(b.at||Date.now()).toLocaleString(LOC,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small><textarea class="tr" rows="1" placeholder="${T('Yazıya dökülen metin burada görünür, düzenleyebilirsin.')}">${esc(b.transcript||'')}</textarea></div>`}</div>`).join('');
  cur.blocks.forEach(b=>{
   const el=$(`[data-bid="${b.id}"]`);
-  if(b.type==='text'){const t=el.querySelector('textarea');autosize(t);t.oninput=()=>{b.text=t.value;autosize(t);touch()};t.onfocus=()=>dictTarget=b.id}
+  if(b.type==='text'){const t=el.querySelector('textarea');autosize(t);renderTextLinks(b,el);
+   t.oninput=()=>{b.text=t.value;autosize(t);touch();renderTextLinks(b,el);
+    const before=t.value.slice(0,t.selectionStart),m=before.match(/\[\[([^\[\]]*)$/);
+    if(m)showLinkAuto(t,b,m[1]);else $('#linkpop')?.remove()};
+   t.onblur=()=>setTimeout(()=>$('#linkpop')?.remove(),160);
+   t.onfocus=()=>dictTarget=b.id}
   if(b.type==='check')wireCheck(b,el);
   if(b.type==='draw')ctrls[b.id]=drawCtl(b,el.querySelector('.draw'));
+  if(b.type==='table')wireTable(b,el);
+  if(b.type==='toggle')wireToggle(b,el);
+  if(b.type==='code')wireCode(b,el);
   if(b.type==='file')wireFile(b,el,cur);
   if(b.type==='audio'){const t=el.querySelector('.tr');autosize(t);t.oninput=()=>{b.transcript=t.value;autosize(t);touch()};
    blobGet(b.blobId).then(bl=>bl||cloudBlob(b.blobId)).then(bl=>{if(bl)el.querySelector('audio').src=URL.createObjectURL(bl);else el.querySelector('small').textContent+=T(' · ses dosyası bu cihazda yok')})}
  });
  if(isRO())$('#blocks').querySelectorAll('input,textarea').forEach(x=>x.disabled=true);
+}
+function wireTable(b,el){
+ b.rows=b.rows||[['',''],['','']];
+ el.addEventListener('input',e=>{if(e.target.dataset.r!==undefined){b.rows[+e.target.dataset.r][+e.target.dataset.c]=e.target.value;touch()}});
+ el.addEventListener('click',e=>{const bt=e.target.closest('[data-tb]');if(!bt)return;const k=bt.dataset.tb,cols=b.rows[0]?.length||2;
+  if(k==='ar')b.rows.push(Array(cols).fill(''));
+  else if(k==='ac')b.rows.forEach(r=>r.push(''));
+  else if(k==='dr'&&b.rows.length>1)b.rows.pop();
+  else if(k==='dc'&&cols>1)b.rows.forEach(r=>r.pop());
+  touch();renderBlocks();
+ });
+}
+function wireToggle(b,el){
+ const box=el.querySelector('.tog'),inp=el.querySelector('.togi'),ta=el.querySelector('.togtx');
+ autosize(ta);
+ el.querySelector('[data-tg]').onclick=()=>{b.open=b.open===false;box.classList.toggle('open',b.open);if(b.open)autosize(ta);touch()};
+ inp.oninput=()=>{b.title=inp.value;touch()};
+ ta.oninput=()=>{b.body=ta.value;autosize(ta);touch()};
+}
+function wireCode(b,el){
+ const li=el.querySelector('.codel'),ta=el.querySelector('.codetx');
+ autosize(ta);
+ li.oninput=()=>{b.lang=li.value;touch()};
+ ta.oninput=()=>{b.code=ta.value;autosize(ta);touch()};
+ el.querySelector('[data-cp]').onclick=async()=>{try{await navigator.clipboard.writeText(b.code||'');toast(T('Kopyalandı'))}catch(e){ta.select();document.execCommand('copy');toast(T('Kopyalandı'))}};
 }
 function wireCheck(b,el){
  el.addEventListener('change',e=>{const j=+e.target.dataset.j;if(e.target.type==='checkbox'){b.items[j].d=e.target.checked;if(cur?.spaceId&&me)b.items[j].dBy=e.target.checked?me.name:'';e.target.parentNode.classList.toggle('done',e.target.checked);touch();setTimeout(()=>{const ae=document.activeElement;if(cur&&$(`[data-bid="${b.id}"]`)&&!(ae&&(ae.type==='text'||ae.tagName==='TEXTAREA')))renderBlocks()},350)}});
@@ -1176,7 +1874,7 @@ function drawCtl(b,box){
  const full=()=>{bc.setTransform(1,0,0,1,0,0);bc.clearRect(0,0,base.width,base.height);bc.setTransform(dpr,0,0,dpr,0,0);b.strokes.forEach(s=>paint(bc,s,k,W,H,dpr))};
  const size=()=>{W=cv.clientWidth;k=W/1000;H=Math.round(b.h*k);cv.style.height=H+'px';dpr=Math.min(2,window.devicePixelRatio||1);
   [base,live].forEach(c=>{c.width=W*dpr;c.height=H*dpr});lc.setTransform(dpr,0,0,dpr,0,0);full()};
- const ro=new ResizeObserver(()=>{if(cv.clientWidth&&cv.clientWidth!==W)size()});ro.observe(cv);
+ const ro=new ResizeObserver(()=>requestAnimationFrame(()=>{if(cv.clientWidth&&cv.clientWidth!==W)size()}));ro.observe(cv);
  const pt=e=>{const r=cv.getBoundingClientRect();const pr=e.pointerType==='mouse'?.5:(e.pressure||.5);return[(e.clientX-r.left)/k,(e.clientY-r.top)/k,pr]};
  cv.addEventListener('pointerdown',e=>{
   if(pen.penOnly&&e.pointerType==='touch')return;if(e.button>0)return;
@@ -1271,7 +1969,7 @@ function normNote(d){
 }
 function serialize(n){
  const blocks=n.blocks.filter(b=>b.type!=='audio').map(b=>b.type==='draw'?{...b,strokes:b.strokes.map(s=>{const{pts,...r}=s;return{...r,p:pts.flat().map(v=>Math.round(v*10)/10)}})}:b);
- return JSON.parse(JSON.stringify({title:n.title,blocks,pinned:!!n.pinned,color:n.color||'',created:n.created,updated:n.updated,createdBy:n.createdBy,updatedBy:n.updatedBy,deletedAt:n.deletedAt||null,archived:n.archived||null,pos:n.pos??null,due:n.due||null,dueRep:n.dueRep||'',ok:!!n.ok,okBy:n.okBy||'',log:n.log||[]}));
+ return JSON.parse(JSON.stringify({title:n.title,blocks,pinned:!!n.pinned,color:n.color||'',created:n.created,updated:n.updated,createdBy:n.createdBy,updatedBy:n.updatedBy,deletedAt:n.deletedAt||null,archived:n.archived||null,pos:n.pos??null,due:n.due||null,dueRep:n.dueRep||'',ok:!!n.ok,okBy:n.okBy||'',log:n.log||[],freeze:n.freeze||[]}));
 }
 async function initFB(){
  if(!FB_OK)return;
@@ -1348,7 +2046,7 @@ const strokesIn=b=>b.type==='draw'?{...b,strokes:(b.strokes||[]).map(s=>{if(s.pt
 function pSer(n){return JSON.parse(JSON.stringify({title:n.title||'',blocks:n.blocks.map(strokesOut),pinned:!!n.pinned,color:n.color||'',created:n.created||0,updated:n.updated||0,pos:n.pos??null,folderId:n.folderId||'',tagIds:n.tagIds||[],locked:!!n.locked,deletedAt:n.deletedAt||null,archived:n.archived||null}))}
 const pH=n=>hsh(JSON.stringify(pSer(n)));
 function pDe(id,d){const{u,gone,...x}=d;const n={...x,id,blocks:(x.blocks||[]).map(strokesIn),tagIds:x.tagIds||[]};if(n.pos==null)delete n.pos;if(!n.deletedAt)delete n.deletedAt;if(!n.locked)delete n.locked;if(!n.archived)delete n.archived;if(id==='w1'&&/^((Defter’e|Notla’ya|Notiko’ya|Notova’ya) hoş geldin|Welcome to Notova)$/.test(n.title||''))n.title=T('Noteberry’ye hoş geldin');return n}
-const metaH=()=>JSON.stringify([S.folders,S.tags,S.rem||{}]);
+const metaH=()=>JSON.stringify([S.folders,S.tags,S.rem||{},S.templates||[],S.locs||{},S.focusLog||[]]);
 const uref=p=>fs.doc(`users/${me.uid}/${p}`);
 function cloudStop(){CS.unN&&CS.unN();CS.unM&&CS.unM();CS.unN=CS.unM=null;CS.on=false;CS.first=false;CS.mFirst=false;clearTimeout(CS.t)}
 function cloudErr(e){console.warn(e);CS.err=e.code==='permission-denied'?'rules':(e.code||'hata');renderSync()}
@@ -1373,8 +2071,8 @@ function cloudStart(){cloudStop();if(!fs||!me||!S)return;CS.on=true;CS.err='';S.
   if(ch){saveQuiet();if(!cur)renderAll();else renderSide()}
   if(server&&!CS.first){CS.first=true;S.fresh=0;cloudPush()}renderSync();
  },cloudErr);
- const applyMeta=(d,first)=>{if(first&&!S.metaU){const un=(a,b)=>[...a,...(b||[]).filter(x=>!a.some(y=>y.id===x.id))];S.folders=un(S.folders,d.folders);S.tags=un(S.tags,d.tags);S.rem={...(d.rem||{}),...(S.rem||{})};S.metaU=d.u||1}
-  else if((d.u||0)>(S.metaU||0)){S.folders=d.folders||[];S.tags=d.tags||[];S.rem=d.rem||{};S.metaU=d.u;S._mh=metaH()}else return;saveQuiet();if(!cur)renderAll();else renderSide()};
+ const applyMeta=(d,first)=>{if(first&&!S.metaU){const un=(a,b)=>[...a,...(b||[]).filter(x=>!a.some(y=>y.id===x.id))];S.folders=un(S.folders,d.folders);S.tags=un(S.tags,d.tags);S.rem={...(d.rem||{}),...(S.rem||{})};S.templates=S.templates?.length?S.templates:(d.templates||[]);S.locs={...(d.locs||{}),...(S.locs||{})};S.focusLog=S.focusLog?.length?S.focusLog:(d.focusLog||[]);S.metaU=d.u||1}
+  else if((d.u||0)>(S.metaU||0)){S.folders=d.folders||[];S.tags=d.tags||[];S.rem=d.rem||{};S.templates=d.templates||[];S.locs=d.locs||{};S.focusLog=d.focusLog||[];S.metaU=d.u;S._mh=metaH()}else return;saveQuiet();if(!cur)renderAll();else renderSide()};
  fs.doc(`users/${uidNow}/meta/main`).get({source:'server'}).then(ds=>{if(!mine())return;if(ds.exists)applyMeta(ds.data(),true);CS.mFirst=true;cloudKick()},cloudErr);
  CS.unM=fs.doc(`users/${uidNow}/meta/main`).onSnapshot(ds=>{if(!mine()||!CS.mFirst||ds.metadata.hasPendingWrites||ds.metadata.fromCache||!ds.exists)return;applyMeta(ds.data())},cloudErr);
 }
@@ -1383,7 +2081,7 @@ async function cloudPush(){if(!CS.on||!CS.first||!me||!S)return;const ps=[];
  const now=Date.now();
  for(const n of S.notes){const h=pH(n);if(h!==S.cloud[n.id]){S.cloud[n.id]=h;S.cloudU[n.id]=now;ps.push(uref('notes/'+n.id).set({...pSer(n),u:now}).catch(e=>{S.cloud[n.id]='';if(e.code==='invalid-argument'||/too large|exceeds/i.test(e.message||''))toast('“'+(n.title||T('Not'))+(EN?'” does not fit in the cloud (too large)':'” buluta sığmadı (çok büyük)'));else cloudErr(e)}));upFiles(n)}}
  const ids=new Set(S.notes.map(n=>n.id));for(const id in S.cloud)if(!ids.has(id)){delete S.cloud[id];S.cloudU[id]=now;ps.push(uref('notes/'+id).set({gone:true,u:now}).catch(cloudErr))}
- if(CS.mFirst){const h=metaH();if(h!==S._mh){S._mh=h;S.metaU=Date.now();ps.push(uref('meta/main').set(JSON.parse(JSON.stringify({folders:S.folders,tags:S.tags,rem:S.rem||{},u:S.metaU}))).catch(cloudErr))}}
+ if(CS.mFirst){const h=metaH();if(h!==S._mh){S._mh=h;S.metaU=Date.now();ps.push(uref('meta/main').set(JSON.parse(JSON.stringify({folders:S.folders,tags:S.tags,rem:S.rem||{},templates:S.templates||[],locs:S.locs||{},focusLog:S.focusLog||[],u:S.metaU}))).catch(cloudErr))}}
  if(ps.length){saveQuiet();await Promise.all(ps);CS.at=Date.now();renderSync()}}
 async function upFiles(n){for(const b of n.blocks){const fid=b.type==='file'?b.fid:b.type==='audio'?b.blobId:null;if(!fid||S.cloudF[fid])continue;
  let blob=await blobGet(fid);if(!blob)continue;if(blob.size>700*1024&&b.mime==='image')blob=await shrink(blob,650*1024)||blob;
@@ -1409,22 +2107,26 @@ async function fbPopup(){
  }
 }
 function sharedHint(){
- if(fbState==='off')return`<div class="hint">${EN?'To use shared spaces, open the app at ':'Ortak alanlar için uygulamayı '}<a href="${APP_URL}">${APP_URL.replace('https://','')}</a>${EN?'.':' adresinden aç.'}</div>`;
+ if(fbState==='off')return'';
  if(fbState==='loading')return`<div class="hint">${T('Bağlanıyor…')}</div>`;
  if(fbState==='error')return`<div class="hint">${T('Ortak alanlara bağlanılamadı. İnterneti kontrol edip sayfayı yenile.')}</div>`;
- if(fbState==='out')return`<button class="gbtn" data-signin style="margin:4px 6px">${GLOGO}${T('Google ile devam et')}</button><div class="hint">${T('Giriş yapınca ailen ya da grubunla ortak not alanı açabilirsin.')}</div>`;
+ if(fbState==='out')return`<button class="gbtn" data-signin style="margin:4px 6px">${GLOGO}${T('Google ile devam et')}</button>`;
  return'';
 }
 function catSheet(key){const[k,id]=key.split(':'),o=(k==='f'?folder:tag)(id);if(!o)return;const list=k==='f'?S.folders:S.tags,nm=k==='f'?T('Klasör'):T('Etiket');
  const used=S.notes.filter(n=>k==='f'?n.folderId===id:n.tagIds.includes(id)).length;
  sheet(`<h4>${EN?'Edit '+nm.toLowerCase():nm+'i düzenle'}</h4><div class="hint">${T('Ad')}</div><form class="shf" id="catf"><input id="catn" value="${esc(o.name)}" maxlength="40" required><button class="pbtn">${T('Kaydet')}</button></form>
+ ${k==='f'?`<div class="hint">${EN?'Icon':'Simge'}</div><div class="emo-row">${NB_EMOS.map(e=>`<button type="button" data-fe="${e}" class="${(o.icon||'📓')===e?'on':''}">${e}</button>`).join('')}</div><div class="emo-add"><input id="editcustemo" placeholder="✨" maxlength="4" value="${NB_EMOS.includes(o.icon||'📓')?'':esc(o.icon||'')}"><small>${EN?'Custom emoji or symbol':'Özel emoji veya simge'}</small></div>`:''}
  <div class="hint">${T('Renk')}</div><div class="fcols">${FCOL.map(c=>`<button data-fc="${c}" class="${o.color===c?'on':''}" style="background:${c}" aria-label="${T('Renk')}"></button>`).join('')}</div>
+ <label class="cpick">${I('palette')}${T('Kendi rengini seç')}<input type="color" id="catccol" value="${o.color||'#3a6ea5'}"></label>
  <button class="srow red" data-catdel>${I('trash')}${EN?'Delete '+nm.toLowerCase():nm+'i sil'}<span class="chk">${EN?pl(used,'note','notes'):used+' not'}</span></button><div class="hint">${EN?`Deleting it does not delete its notes, they just stay ${k==='f'?'without a folder':'untagged'}.`:`Silince içindeki notlar silinmez, sadece ${k==='f'?'klasörsüz':'etiketsiz'} kalır.`}</div>`,
- b=>{if(b.dataset.fc){o.color=b.dataset.fc;save();renderAll();document.querySelectorAll('.fcols button').forEach(x=>x.classList.toggle('on',x===b));return}
+ b=>{if(b.dataset.fe){o.icon=b.dataset.fe;save();renderAll();document.querySelectorAll('.emo-row button').forEach(x=>x.classList.toggle('on',x===b));return}if(b.dataset.fc){o.color=b.dataset.fc;save();renderAll();document.querySelectorAll('.fcols button').forEach(x=>x.classList.toggle('on',x===b));return}
   if('catdel'in b.dataset){if(!b.dataset.sure){b.dataset.sure=1;b.firstElementChild.nextSibling.textContent=`${T('Emin misin?')} ${nm} ${T('silinsin')}`;return}
    if(k==='f'){S.folders=S.folders.filter(f=>f.id!==id);S.notes.forEach(n=>{if(n.folderId===id)n.folderId=''})}else{S.tags=S.tags.filter(t=>t.id!==id);S.notes.forEach(n=>n.tagIds=n.tagIds.filter(x=>x!==id))}
    V.f='all';save();closeSheet();renderAll();toast(nm+T(' silindi'))}});
- $('#catf').onsubmit=e=>{e.preventDefault();const v=$('#catn').value.trim();if(!v)return;o.name=v;save();closeSheet();renderAll();toast(T('Kaydedildi'))}}
+ $('#catf').onsubmit=e=>{e.preventDefault();const v=$('#catn').value.trim();if(!v)return;o.name=v;save();closeSheet();renderAll();toast(T('Kaydedildi'))};
+ const ce=$('#editcustemo');if(ce)ce.oninput=e=>{const v=e.target.value.trim();if(v){o.icon=v;save();renderAll()}};
+ const cc=$('#catccol');if(cc)cc.oninput=e=>{o.color=e.target.value;save();renderAll()}}
 function spaceRename(sid){const sp=space(sid);if(!sp)return;if(sp.owner!==me?.uid)return sheet(`<h4>${esc(sp.name)}</h4><div class="hint">${EN?'Only the creator can rename or delete the space':'Adı değiştirmek ve alanı silmek sadece kuran kişide'} (${esc(sp.ownerName||(EN?'owner':'sahibi'))}).</div><button class="srow" data-mem>${I('users')}${T('Üyeler')}</button><button class="srow red" data-leave>${I('out')}${T('Alandan ayrıl')}</button>`,async b=>{if('mem'in b.dataset)return membersSheet(sid);
   if('leave'in b.dataset){if(!b.dataset.sure){b.dataset.sure=1;b.firstElementChild.nextSibling.textContent=T('Emin misin? Alandan ayrıl');return}
    await fs.doc('spaces/'+sid).update({members:sp.members.filter(x=>x!==me.email)}).catch(x=>toast(T('Olmadı: ')+x.code));closeSheet();V.f='all';renderAll();toast(T('Alandan ayrıldın'))}});
@@ -1563,8 +2265,46 @@ const localInput=t=>{const d=new Date(t),p=x=>String(x).padStart(2,'0');return`$
 const REPS=[['',T('Tekrar yok')],['d',T('Her gün')],['w',T('Her hafta')],['m',T('Her ay')]],repL=r=>({d:T('her gün'),w:T('her hafta'),m:T('her ay')})[r]||'';
 const nextAt=(t,r)=>{const d=new Date(t);if(r==='d')d.setDate(d.getDate()+1);else if(r==='w')d.setDate(d.getDate()+7);else if(r==='m')d.setMonth(d.getMonth()+1);return d.getTime()};
 function setRem(n,t,rep){if(n.spaceId&&canEdit(space(n.spaceId))){n.due=t||null;n.dueRep=t?rep||'':'';if(!t){n.ok=false;n.log=[]}shWrite(n,true)}S.rem=S.rem||{};if(t)S.rem[n.id]={at:t,done:false,...(rep?{rep}:{})};else delete S.rem[n.id];save();const b=$('.edtop [data-a=remind]');if(b)b.classList.toggle('on',!!t);renderDline()}
-function renderDline(){const d=$('#dline');if(!d||!cur)return;const r=rem(cur.id),late=r&&!r.done&&r.at<Date.now();
- d.innerHTML=isRO()?'':`<button class="chip rchip${r&&!r.done?' on':''}" data-a="remind">${I(r?'bell':'cal')}${r&&!r.done?T('Tarih: ')+fmtWhen(r.at)+(r.rep?' · '+repL(r.rep):''):T('Tarih ya da hatırlatıcı ekle')}</button>`}
+function renderDline(){const d=$('#dline');if(!d||!cur)return;const r=rem(cur.id),lc=(S.locs||{})[cur.id];
+ d.innerHTML=isRO()?'':`<button class="chip rchip${r&&!r.done?' on':''}" data-a="remind">${I(r?'bell':'cal')}${r&&!r.done?T('Tarih: ')+fmtWhen(r.at)+(r.rep?' · '+repL(r.rep):''):T('Tarih ya da hatırlatıcı ekle')}</button>${lc?` <button class="chip locc" data-a="locrem">${I('loc')}${esc(lc.label)} (${lc.radius||250}m)</button>`:''}`}
+/* ---------- konum bazlı hatırlatıcılar ---------- */
+const haversine=(a,b,c,d)=>{const R=6371e3,rad=x=>x*Math.PI/180,dLat=rad(c-a),dLon=rad(d-b),s=Math.sin(dLat/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(dLon/2)**2;return 2*R*Math.atan2(Math.sqrt(s),Math.sqrt(1-s))};
+function locSheet(n){
+ const lc=(S.locs||{})[n.id];let rad=lc?.radius||250,lat=lc?.lat||null,lng=lc?.lng||null;
+ sheet(`<h4>${T('Konum hatırlatıcısı')}</h4>
+  ${lc?`<div class="hint">${I('loc')} <b>${esc(lc.label)}</b> · ${lc.radius||250}m</div>`:''}
+  <form class="shf" id="locf"><input id="loclbl" placeholder="${T('Yer adı (ör. Market, Ev)')}" value="${esc(lc?.label||'')}" required>
+   <button type="button" class="srow" data-gps="1">${I('loc')}${T('Mevcut konumumu kullan')}<span class="chk" id="gpsst">${lat?'✓':''}</span></button>
+   <div class="repc" id="locr">${[100,250,500].map(m=>`<button type="button" data-rad="${m}" class="${rad===m?'on':''}">${m}m</button>`).join('')}</div>
+   <button class="pbtn">${T('Kaydet')}</button></form>
+  ${lc?`<button class="srow red" data-locdel="1">${I('clear')}${T('Konum hatırlatıcısı kaldırıldı').replace(/kaldırıldı|removed/i,EN?'Remove':'Kaldır')}</button>`:''}`,
+ b=>{
+  if(b.dataset.rad){rad=+b.dataset.rad;$('#locr').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b.dataset.locdel){delete S.locs[n.id];save();closeSheet();renderDline();renderAll();return toast(T('Konum hatırlatıcısı kaldırıldı'))}
+  if(b.dataset.gps){
+   if(!navigator.geolocation)return toast(T('Konum alınamadı'));
+   const st=$('#gpsst');if(st)st.textContent='…';
+   navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude;lng=p.coords.longitude;if(st)st.textContent='✓';toast(T('Kaydedildi'))},()=>{if(st)st.textContent='!';toast(T('Konum alınamadı'))},{enableHighAccuracy:true,timeout:10000});
+  }
+ });
+ $('#locf').onsubmit=e=>{e.preventDefault();const label=$('#loclbl').value.trim();if(!label)return;
+  if(lat==null||lng==null){
+   if(!navigator.geolocation)return toast(T('Konum alınamadı'));
+   navigator.geolocation.getCurrentPosition(p=>{S.locs=S.locs||{};S.locs[n.id]={label,lat:p.coords.latitude,lng:p.coords.longitude,radius:rad,firedAt:0};save();closeSheet();renderDline();renderAll();toast(T('Konum hatırlatıcısı kuruldu'))},()=>toast(T('Konum alınamadı')),{enableHighAccuracy:true,timeout:10000});
+   return;
+  }
+  S.locs=S.locs||{};S.locs[n.id]={label,lat,lng,radius:rad,firedAt:0};save();closeSheet();renderDline();renderAll();toast(T('Konum hatırlatıcısı kuruldu'));
+ };
+}
+function checkLocs(){
+ const locs=S?.locs||{};const ids=Object.keys(locs);if(!ids.length||!navigator.geolocation)return;
+ navigator.geolocation.getCurrentPosition(p=>{
+  const now=Date.now();let ch=false;
+  ids.forEach(id=>{const lc=locs[id],n=note(id);if(!n||n.deletedAt||now-(lc.firedAt||0)<3600e3)return;
+   if(haversine(p.coords.latitude,p.coords.longitude,lc.lat,lc.lng)<=(lc.radius||250)){lc.firedAt=now;ch=true;notify('📍 '+lc.label+' '+T('yakınındasın'),n.title||T('Not'),'loc-'+id)}});
+  if(ch)save();
+ },()=>{},{maximumAge:60000,timeout:8000});
+}
 function remindSheet(n){
  const r=rem(n.id),d=new Date();let rep=r?.rep||'';const at=(h,m,plus)=>{const x=new Date();x.setDate(x.getDate()+(plus||0));x.setHours(h,m,0,0);return x.getTime()};
  const opts=[[T('1 saat sonra'),Date.now()+36e5],...(d.getHours()<19?[[T('Bu akşam 20:00'),at(20,0)]]:[]),[T('Yarın 09:00'),at(9,0,1)],[T('Hafta sonu 10:00'),at(10,0,(6-d.getDay()+7)%7||7)]];
@@ -1574,8 +2314,9 @@ function remindSheet(n){
   <div class="hint">${T('Ya da tarih ve saat seç')}</div><form class="shf" id="remf"><input type="datetime-local" id="remin" value="${localInput(r?.at||at(9,0,1))}" required><button class="pbtn">${T('Kur')}</button></form>
   ${ls.get('gcal')==='1'?`<div class="hint">${I('cal')} ${T('Kurduğun hatırlatıcı Google Takvime de eklenir (Ayarlar’dan kapatabilirsin).')}</div>`:`<button class="srow" data-gcal>${I('cal')}${T('Kur ve Google Takvime de ekle')}</button>`}
   ${r?`<button class="srow red" data-rt="0">${I('clear')}${T('Hatırlatıcıyı kaldır')}</button>`:''}
+  <button class="srow" data-locopen="1">${I('loc')}${T('Konum hatırlatıcısı')}${(S.locs||{})[n.id]?`<span class="chk">${esc(S.locs[n.id].label)}</span>`:''}</button>
   <div class="hint">${T('Hatırlatıcı bu cihazda çalışır. Bildirim için uygulamanın açık ya da arka planda olması gerekir.')}</div>`,
- async b=>{if(b.dataset.rp!==undefined){rep=b.dataset.rp;document.querySelectorAll('.repc button').forEach(x=>x.classList.toggle('on',x===b));return}
+ async b=>{if(b.dataset.locopen)return locSheet(n);if(b.dataset.rp!==undefined){rep=b.dataset.rp;document.querySelectorAll('.repc button').forEach(x=>x.classList.toggle('on',x===b));return}
   if('gcal'in b.dataset){const t=new Date($('#remin').value).getTime();if(!t)return;setRem(n,t,rep);closeSheet();openGcal(n,t,rep);return}
   if(b.dataset.rt===undefined)return;const t=+b.dataset.rt;setRem(n,t,rep);closeSheet();if(t){if(ls.get('gcal')==='1')openGcal(n,t,rep);await askNotify();toast(T('Hatırlatıcı: ')+fmtWhen(t)+(rep?' · '+repL(rep):''))}});
  $('#remf').onsubmit=async e=>{e.preventDefault();const t=new Date($('#remin').value).getTime();if(!t)return;setRem(n,t,rep);closeSheet();if(ls.get('gcal')==='1')openGcal(n,t,rep);await askNotify();toast(T('Hatırlatıcı: ')+fmtWhen(t)+(rep?' · '+repL(rep):''))};
@@ -1694,7 +2435,7 @@ document.addEventListener('click',e=>{const p=$('#pop');if(p&&!p.contains(e.targ
 
 (async()=>{
  if(ls.get('themeV')!=='3'){ls.set('themeV','3');ls.set('theme','auto')}
- applyTheme(ls.get('theme')||'auto');applyPal(ls.get('pal')||'kum');
+ applyTheme(ls.get('theme')||'auto');applyPal(ls.get('pal')||'kum');applyAcc(ls.get('accpal')||'');applyBdr(ls.get('bdr')||'soft');
  if(!ls.get('lang')){await langGate();return}
  document.querySelectorAll('#tabbar button').forEach(b=>{const t=[...b.childNodes].find(x=>x.nodeType===3&&x.textContent.trim());if(t)t.textContent=T(t.textContent.trim());const al=b.getAttribute('aria-label');if(al)b.setAttribute('aria-label',T(al))});
  db=await idb();
@@ -1716,7 +2457,7 @@ async function loadState(key){
 }
 function startApp(){
  if(started){renderMainShell();renderAll();route();return}started=true;
- setInterval(checkRem,20000);setTimeout(checkRem,1500);const chkVer=()=>{if(!FB_OK||location.protocol!=='https:')return;fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v)return;const o=ls.get('ver');ls.set('ver',v);if(o&&o!==v&&!cur&&!$('#sheetbg'))location.reload()}).catch(()=>{})};setTimeout(chkVer,4000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chkVer()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkRem()});
+ setInterval(checkRem,20000);setTimeout(checkRem,1500);setInterval(checkLocs,90000);setTimeout(checkLocs,5000);const chkVer=()=>{if(!FB_OK||location.protocol!=='https:')return;fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v)return;const o=ls.get('ver');ls.set('ver',v);if(o&&o!==v&&!cur&&!$('#sheetbg'))location.reload()}).catch(()=>{})};setTimeout(chkVer,4000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chkVer()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkRem()});
  renderMainShell();renderAll();route();
 
  {const m=document.referrer.match(/^android-app:\/\/(com\.enessen\.(?:defter|noteberry))/);if(m){ls.set('twa','1');ls.set('pkg',m[1])}}
