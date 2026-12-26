@@ -2532,6 +2532,8 @@ async function initFB(){
   if(window.FB_EMU){fs.useEmulator('127.0.0.1',8080);auth.useEmulator('http://127.0.0.1:9099',{disableWarnings:true});if(window.FB_PERS)try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}}
   else{try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}}
   auth.getRedirectResult().catch(e=>toast(T('Giriş tamamlanamadı: ')+(e.code||'')));
+  if(GTOK?.t)auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(GTOK.t)).catch(e=>{toast(T('Giriş yapılamadı: ')+(e.code||''));signIn(false)});
+  else if(GTOK?.er)setTimeout(()=>signIn(false),800);
   auth.onAuthStateChanged(async u=>{
    if(u&&u.email){me={uid:u.uid,name:u.displayName||u.email.split('@')[0],email:u.email.toLowerCase()};fbState='in';
     if(KEY!=='u:'+u.uid){clearTimeout(saveT);await loadState('u:'+u.uid)}gate('hide');startApp();listenSpaces();cloudStart();setTimeout(pushSetup,3000)}
@@ -2646,8 +2648,9 @@ let gisReady=null;
 function gisInit(){if(!GIS_ID||!/github\.io$/.test(location.hostname))return Promise.resolve(false);
  return gisReady=gisReady||loadScript('https://accounts.google.com/gsi/client').then(()=>{google.accounts.id.initialize({client_id:GIS_ID,auto_select:true,use_fedcm_for_prompt:true,context:'signin',
   callback:r=>auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(r.credential)).catch(e=>{toast(T('Giriş yapılamadı: ')+(e.code||''));fbPopup()})});return true}).catch(()=>false)}
-async function signIn(){
+async function signIn(native=true){
  if(!auth)return toast(FB_OK?T('Bağlantı kurulamadı, internetini kontrol et'):T('Ortak alanlar için uygulamayı kendi adresinden aç'));
+ if(native===true&&ls.get('nsi')==='1'&&/android/i.test(navigator.userAgent)){location.href=`intent://signin#Intent;scheme=notla;package=${ls.get('pkg')||'com.enessen.noteberry'};end`;return}
  if(await gisInit()){let shown=false;google.accounts.id.prompt(n=>{if(n.isDisplayMoment?.())shown=true;if(n.isNotDisplayed?.()||(n.isSkippedMoment?.()&&!shown&&n.getSkippedReason?.()!=='user_cancel'))fbPopup()});return}
  fbPopup();
 }
@@ -2794,6 +2797,9 @@ function trashSheet(n){
 /* ---------- bildirim ---------- */
 async function askNotify(){if(!('Notification'in window))return false;if(Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}const ok=Notification.permission==='granted';if(ok)pushSetup();return ok}
 /* anlık bildirim (uygulama kapalıyken): cihaz anahtarını kaydeder */
+/* Android'in kendi Google girişi: uygulama ?nsi=1 ile açılır, giriş sonrası #gtok= ile döner */
+const GTOK=(()=>{const q=new URLSearchParams(location.search);if(q.get('nsi')){ls.set('nsi','1');ls.set('twa','1');q.delete('nsi');const r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash)}
+ const h=new URLSearchParams(location.hash.slice(1)),t=h.get('gtok'),er=h.get('gerr');if(t||er)history.replaceState(null,'',location.pathname+location.search);return t?{t}:er?{er}:null})();
 const NTOK=(()=>{const q=new URLSearchParams(location.search),t=q.get('ntok');if(t){ls.set('ntok',t);ls.set('nperm',q.get('nperm')||'1');q.delete('ntok');q.delete('nperm');const r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:''))}return ls.get('ntok')})();
 const VAPID='BCRFAXsXXO3zydgL29VgeB7MXAwnP7IPnbWnDUUQWwhedPlb_Vg2n9CM5WUuBlgQ-B9R730rwOivElB-qELLafg';const PUSH_URL=window.NOTOVA_PUSH||'https://notova.enessen071198.workers.dev';
 async function pushSetup(force){if(!me||!fs)return T('Giriş yapılmamış');
