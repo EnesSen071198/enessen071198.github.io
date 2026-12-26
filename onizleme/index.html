@@ -920,6 +920,20 @@ body{background:radial-gradient(circle at 12% 8%,color-mix(in srgb,var(--hot) 16
 .tabbar .fab{width:50px;height:50px;border-radius:17px;margin:-16px auto 0}
 .tabbar .fab svg.i{width:26px;height:26px}
 @media(max-width:360px){.tabbar button{font-size:9px}}
+.qcal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.qm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 8px 22px -18px rgb(0 0 0/.35)}
+.qm.cur{border-color:color-mix(in srgb,var(--hot) 45%,var(--line))}
+.qmh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.qmh button{font:800 17px/1.2 Manrope,sans-serif;color:var(--hot);text-transform:capitalize}
+.qmh span{font-size:12px;font-weight:700;color:var(--mute);padding:4px 9px;border-radius:99px;background:var(--soft)}
+.qm .ymd{gap:3px}.qm .ymd i{font-size:10.5px}
+.qm .ymd button{font-size:12.5px;font-weight:600;aspect-ratio:auto;height:30px;width:30px;margin:0 auto}
+.seg{grid-template-columns:repeat(5,minmax(0,1fr))!important;display:grid}
+.qm .ymd button.today{background:var(--grad);color:#fff}
+.qup{display:flex;flex-direction:column;gap:5px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.qup button{display:flex;align-items:center;gap:10px;text-align:left;font-size:13.5px;padding:4px 2px}
+.qup b{font-size:11.5px;color:var(--hot);min-width:44px}
+.qup span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 </style>
 
 <div id="gate" class="gate" hidden></div>
@@ -1310,16 +1324,23 @@ function renderCal(){
   body=`<button class="srow dayadd" data-day="${+d}">${I('plus')}${T('Bu güne görev ekle')}<span class="chk">${EN?pl(ev.length,'task','tasks'):ev.length+' görev'}</span></button>
   <div class="tlw"><div class="tl" style="height:${24*H}px">${Array.from({length:24},(_,h)=>`<div class="hr" data-hr="${h}" style="top:${h*H}px;height:${H}px"><span>${String(h).padStart(2,'0')}:00</span></div>`).join('')}
   ${isToday(d)?`<div class="nowl" style="top:${(now.getHours()+now.getMinutes()/60)*H}px"></div>`:''}${ev2}</div></div>`}
+ else if(v==='q'){const q0=Math.floor(m/3)*3,st=new Date(y,q0,1),en=new Date(y,q0+3,1),bd=byDay(calEvents(+st,+en));
+  label=`${TRM(q0)} – ${TRM(q0+2)} ${y}`;
+  body=`<div class="qcal">${[0,1,2].map(j=>{const mi=q0+j,f=new Date(y,mi,1),off=(f.getDay()+6)%7,nd=new Date(y,mi+1,0).getDate();
+   const evs=calEvents(+f,+new Date(y,mi+1,1)),up=evs.filter(e=>!e.ok&&e.t>=+d0(Date.now())).slice(0,3);
+   return`<div class="qm${new Date().getMonth()===mi&&new Date().getFullYear()===y?' cur':''}"><div class="qmh"><button data-mon="${mi}">${TRM(mi)}</button><span>${EN?pl(evs.length,'task','tasks'):evs.length+' görev'}</span></div>
+   <div class="ymd">${TRW.map(w=>`<i>${w.slice(0,2)}</i>`).join('')}${'<span></span>'.repeat(off)}${Array.from({length:nd},(_,k)=>{const c=new Date(y,mi,k+1),n=(bd[dk(c)]||[]).length;return`<button data-goday="${+c}" class="${n?'has':''}${isToday(c)?' today':''}">${k+1}</button>`}).join('')}</div>
+   ${up.length?`<div class="qup">${up.map(e=>`<button data-open="${e.n.id}"><b>${new Date(e.t).getDate()} ${TRM(new Date(e.t).getMonth()).slice(0,3)}</b><span>${esc(e.n.title||T('Görev'))}</span></button>`).join('')}</div>`:''}</div>`}).join('')}</div>`}
  else{label=String(y);const st=new Date(y,0,1),en=new Date(y+1,0,1),bd=byDay(calEvents(+st,+en));
   body=`<div class="ygrid">${Array.from({length:12},(_,mi)=>{const f=new Date(y,mi,1),off=(f.getDay()+6)%7,nd=new Date(y,mi+1,0).getDate();
    return`<div class="ym"><button class="ymh" data-mon="${mi}">${TRM(mi)}</button><div class="ymd">${TRW.map(w=>`<i>${w[0]}</i>`).join('')}${'<span></span>'.repeat(off)}${Array.from({length:nd},(_,k)=>{const c=new Date(y,mi,k+1);return`<button data-goday="${+c}" class="${bd[dk(c)]?'has':''}${isToday(c)?' today':''}">${k+1}</button>`}).join('')}</div></div>`}).join('')}</div>`}
  $('#home').innerHTML=`${calModeBar('cal')}<div class="calh"><h1>${esc(label)}</h1><div class="calnav"><button class="ib" data-ics="1" title="${T('Takvim eşitle (.ics)')}" aria-label="${T('Takvim eşitle (.ics)')}">${I('rep')}</button><button class="ib" data-nav="-1" aria-label="${T('Önceki')}">${I('back')}</button><button class="tbtn" data-nav="0">${T('Bugün')}</button><button class="ib nxt" data-nav="1" aria-label="${T('Sonraki')}">${I('back')}</button></div></div>
- <div class="seg">${[['d',T('Gün')],['w',T('Hafta')],['m',T('Ay')],['y',T('Yıl')]].map(([k,l])=>`<button data-cv="${k}" class="${v===k?'on':''}">${l}</button>`).join('')}</div><div class="calb cv-${v}">${body}</div>`;
+ <div class="seg">${[['d',T('Gün')],['w',T('Hafta')],['m',T('Ay')],['q',EN?'3 Months':'3 Ay'],['y',T('Yıl')]].map(([k,l])=>`<button data-cv="${k}" class="${v===k?'on':''}">${l}</button>`).join('')}</div><div class="calb cv-${v}">${body}</div>`;
  if(keep!=null&&$('.tlw'))$('.tlw').scrollTop=keep;
  if(v==='d'&&!CV.scrolled){CV.scrolled=1;const h=isToday(d)?Math.max(0,new Date().getHours()-1):8;requestAnimationFrame(()=>{const t=$('.tlw');if(t)t.scrollTop=h*56-10})}
 }
 function calNav(k){const d=CV.d,v=CV.v;CV.scrolled=0;
- if(!k){CV.d=d0(Date.now())}else if(v==='m'){CV.d=new Date(d.getFullYear(),d.getMonth()+k,1)}else if(v==='w'){d.setDate(d.getDate()+7*k)}else if(v==='d'){d.setDate(d.getDate()+k)}else CV.d=new Date(d.getFullYear()+k,d.getMonth(),1);
+ if(!k){CV.d=d0(Date.now())}else if(v==='m'){CV.d=new Date(d.getFullYear(),d.getMonth()+k,1)}else if(v==='w'){d.setDate(d.getDate()+7*k)}else if(v==='d'){d.setDate(d.getDate()+k)}else if(v==='q'){CV.d=new Date(d.getFullYear(),Math.floor(d.getMonth()/3)*3+3*k,1)}else CV.d=new Date(d.getFullYear()+k,d.getMonth(),1);
  renderCal()}
 function calClick(e){const b=e.target.closest('[data-cv],[data-nav],[data-goday],[data-mon],[data-day],[data-hr],[data-ics]');if(!b||e.target.closest('[data-open]'))return false;
  if(b.dataset.ics){icsSyncSheet();return true}
